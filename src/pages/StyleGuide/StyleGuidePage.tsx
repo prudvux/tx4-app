@@ -32,6 +32,7 @@ import { filterPanelStory } from './filterPanelStory'
 import { liveValueStory } from './liveValueStory'
 import { cardStory } from './cardStory'
 import { testCardStory } from './testCardStory'
+import { toolbarStory } from './toolbarStory'
 import { systemConfigurationCardStory } from './systemConfigurationCardStory'
 import { detailDrawerStory } from './detailDrawerStory'
 import { messageStory } from './messageStory'
@@ -225,6 +226,10 @@ const groups = {
           story={systemConfigurationCardStory}
         />
       ),
+    },
+    toolbar: {
+      name: toolbarStory.name,
+      Page: () => <StoryView key="toolbar" story={toolbarStory} />,
     },
     'detail-drawer': {
       name: detailDrawerStory.name,

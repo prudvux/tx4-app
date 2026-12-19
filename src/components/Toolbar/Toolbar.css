@@ -1,0 +1,232 @@
+/* The design's dark bar has no semantic surface tokens, so foundation colours. */
+.toolbar {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  border-radius: var(--radius-xxlarge) var(--radius-xxlarge) 0 0;
+  background: var(--colour-neutral-800);
+  container: toolbar / inline-size;
+}
+
+.toolbar--collapsed {
+  height: var(--spacing-300);
+}
+
+.toolbar__body {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-500);
+  padding: var(--spacing-200) var(--spacing-300);
+}
+
+.toolbar__body[hidden] {
+  display: none;
+}
+
+.toolbar__group {
+  display: flex;
+  flex: 1 1 0;
+  gap: var(--spacing-200);
+  min-width: 0;
+}
+
+.toolbar__group--leading {
+  justify-content: flex-end;
+}
+
+.toolbar__controls {
+  display: flex;
+  gap: var(--spacing-300);
+}
+
+.toolbar button {
+  border: 0;
+  font-family: var(--font-family-primary);
+  cursor: pointer;
+}
+
+.toolbar button:disabled {
+  cursor: default;
+}
+
+.toolbar button:focus-visible {
+  outline: var(--border-width-focused) solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+/* Sits half above the bar. 44px and -30px are the design's; no tokens. */
+.toolbar .toolbar__toggle {
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  translate: -50%;
+  border-radius: var(--radius-full);
+  background: var(--colour-neutral-300);
+  color: var(--colour-neutral-800);
+}
+
+.toolbar .toolbar__toggle:hover {
+  background: var(--colour-neutral-400);
+}
+
+/* Actions: 110 x 80 in the design, narrowing when the bar is short of room. */
+.toolbar__action {
+  display: flex;
+  flex: 0 1 110px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-50);
+  min-width: 0;
+  height: 80px;
+  padding: var(--spacing-50) var(--spacing-100);
+  border-radius: var(--radius-xlarge) var(--radius-xlarge) 0 0;
+  background: transparent;
+  color: var(--colour-neutral-300);
+}
+
+.toolbar__action:hover:not(:disabled) {
+  background: var(--colour-neutral-700);
+}
+
+.toolbar__action:active:not(:disabled) {
+  background: var(--colour-neutral-900);
+}
+
+.toolbar__action:disabled {
+  opacity: 0.5;
+}
+
+.toolbar__action-icon {
+  position: relative;
+  flex: none;
+  width: 44px;
+  height: 44px;
+}
+
+.toolbar__action-icon > img {
+  position: absolute;
+  display: block;
+}
+
+.toolbar__action-label {
+  max-width: 100%;
+  overflow: hidden;
+  /* A line height of 1 would clip descenders once overflow is hidden. */
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Start and Stop */
+
+.toolbar__control {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-100);
+  box-sizing: border-box;
+  width: 160px;
+  height: 80px;
+  padding: var(--spacing-250) var(--spacing-200);
+  border-radius: var(--radius-xlarge);
+  color: var(--colour-base-white);
+}
+
+.toolbar__control > svg {
+  flex: none;
+  width: 40px; /* Figma draws these at 40px; the icon sizes stop at 32px. */
+  height: 40px;
+}
+
+.toolbar__control-label {
+  /* Segoe UI draws its letters 1px below the middle of the line. */
+  position: relative;
+  top: -1px;
+}
+
+/* A pale rim on the live button: white at half strength over its fill. */
+.toolbar .toolbar__control:not(:disabled) {
+  border: var(--border-width-default) solid
+    color-mix(in srgb, var(--colour-base-white) 50%, transparent);
+}
+
+.toolbar__control--start {
+  background: var(--colour-green-600);
+}
+
+.toolbar__control--start:hover:not(:disabled) {
+  background: var(--action-success);
+}
+
+.toolbar__control--stop {
+  background: var(--colour-red-600);
+}
+
+.toolbar__control--stop:hover:not(:disabled) {
+  background: var(--action-danger);
+}
+
+.toolbar__control:disabled {
+  background: var(--colour-neutral-700);
+  opacity: 0.7;
+}
+
+/* The full design needs about 1700px. */
+@container toolbar (width < 1400px) {
+  .toolbar__body {
+    gap: var(--spacing-200);
+    padding-inline: var(--spacing-100);
+  }
+
+  .toolbar__group {
+    gap: var(--spacing-50);
+  }
+
+  .toolbar__controls {
+    gap: var(--spacing-100);
+  }
+
+  .toolbar__control {
+    width: 128px;
+  }
+
+  /* Two lines of label rather than an ellipsis. */
+  .toolbar__action {
+    gap: 0;
+    padding: 0;
+  }
+
+  .toolbar__action-label {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    line-height: 1.15;
+    text-align: center;
+    white-space: normal;
+  }
+}
+
+@container toolbar (width < 900px) {
+  .toolbar__body {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .toolbar__group {
+    flex-basis: 100%;
+    justify-content: center;
+  }
+
+  .toolbar__controls {
+    order: -1;
+  }
+}
