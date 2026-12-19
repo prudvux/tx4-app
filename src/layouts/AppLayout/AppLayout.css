@@ -1,0 +1,23 @@
+/* The app fills the window; only the content body scrolls. */
+.app-layout {
+  height: 100vh;
+  height: 100dvh;
+}
+
+.app-layout__create {
+  display: flex;
+  justify-content: center;
+  padding: 0 var(--spacing-200) var(--spacing-100);
+}
+
+.side-navigation--collapsed .app-layout__create {
+  padding-inline: 0;
+}
+
+.app-layout__create > .button:not(.button--icon-only) {
+  flex: 1;
+}
+
+.app-layout__divider {
+  padding: var(--spacing-100) var(--spacing-200);
+}

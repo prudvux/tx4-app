@@ -4,9 +4,11 @@ import {
   useId,
   useState,
   type ComponentProps,
+  type ReactElement,
   type ReactNode,
 } from 'react'
 import { Icon, type IconName } from '@/components/Icon'
+import { Tooltip } from '@/components/Tooltip'
 
 const join = (...names: (string | false | undefined)[]) =>
   names.filter(Boolean).join(' ')
@@ -16,6 +18,39 @@ export const SideNavigationContext = createContext<{
   collapsed: boolean
   expand: () => void
 }>({ collapsed: false, expand: () => {} })
+
+/** Places the fixed tooltip beside the middle of what it names. */
+function place(element: HTMLElement) {
+  const { right, top, height } = element.getBoundingClientRect()
+  element.style.setProperty('--side-navigation-tip-x', `${right}px`)
+  element.style.setProperty('--side-navigation-tip-y', `${top + height / 2}px`)
+}
+
+/**
+ * The name of an icon-only control in the collapsed navigation, on hover and
+ * focus. It renders its child alone in looks when the navigation is expanded,
+ * and stays mounted so that the child keeps focus across the change.
+ */
+export function SideNavigationTooltip({
+  label,
+  children,
+}: {
+  label: string
+  children: ReactElement<{ 'aria-describedby'?: string }>
+}) {
+  const { collapsed } = useContext(SideNavigationContext)
+  return (
+    <Tooltip
+      className="side-navigation__tooltip"
+      text={collapsed ? label : null}
+      open={collapsed ? undefined : false}
+      onPointerEnter={(event) => place(event.currentTarget)}
+      onFocus={(event) => place(event.currentTarget)}
+    >
+      {children}
+    </Tooltip>
+  )
+}
 
 type ItemOwnProps = {
   /** Visible label. Stays the accessible name when collapsed. */
@@ -89,7 +124,6 @@ export function SideNavigationItem({
     'side-navigation__row',
     selected && 'side-navigation__row--selected',
   )
-  const title = collapsed ? label : undefined
 
   return (
     <li
@@ -100,39 +134,38 @@ export function SideNavigationItem({
         className,
       )}
     >
-      {hasChildren ? (
-        <button
-          type="button"
-          className={rowClass}
-          title={title}
-          aria-label={collapsed ? label : undefined}
-          aria-expanded={showOpen}
-          aria-controls={showOpen ? listId : undefined}
-          onClick={toggle}
-        >
-          {content}
-        </button>
-      ) : href ? (
-        <a
-          href={href}
-          className={rowClass}
-          title={title}
-          aria-label={collapsed ? label : undefined}
-          aria-current={selected ? 'page' : undefined}
-        >
-          {content}
-        </a>
-      ) : (
-        <button
-          type="button"
-          className={rowClass}
-          title={title}
-          aria-label={collapsed ? label : undefined}
-          aria-current={selected ? 'page' : undefined}
-        >
-          {content}
-        </button>
-      )}
+      <SideNavigationTooltip label={label}>
+        {hasChildren ? (
+          <button
+            type="button"
+            className={rowClass}
+            aria-label={collapsed ? label : undefined}
+            aria-expanded={showOpen}
+            aria-controls={showOpen ? listId : undefined}
+            onClick={toggle}
+          >
+            {content}
+          </button>
+        ) : href ? (
+          <a
+            href={href}
+            className={rowClass}
+            aria-label={collapsed ? label : undefined}
+            aria-current={selected ? 'page' : undefined}
+          >
+            {content}
+          </a>
+        ) : (
+          <button
+            type="button"
+            className={rowClass}
+            aria-label={collapsed ? label : undefined}
+            aria-current={selected ? 'page' : undefined}
+          >
+            {content}
+          </button>
+        )}
+      </SideNavigationTooltip>
       {showOpen && (
         <ul id={listId} className="side-navigation__sub-list">
           {children}
@@ -257,26 +290,27 @@ export function SideNavigationToggle({
   ...props
 }: SideNavigationToggleProps) {
   return (
-    <button
-      type="button"
-      title={collapsed ? collapsedLabel : undefined}
-      aria-label={collapsed ? collapsedLabel : undefined}
-      aria-expanded={!collapsed}
-      {...props}
-      className={join(
-        'side-navigation__row',
-        'side-navigation__toggle',
-        className,
-      )}
-    >
-      <span className="side-navigation__icon">
-        <PanelIcon collapsed={collapsed} />
-      </span>
-      {!collapsed && (
-        <span className="side-navigation__text">
-          <span className="side-navigation__label">{label}</span>
+    <SideNavigationTooltip label={collapsedLabel}>
+      <button
+        type="button"
+        aria-label={collapsed ? collapsedLabel : undefined}
+        aria-expanded={!collapsed}
+        {...props}
+        className={join(
+          'side-navigation__row',
+          'side-navigation__toggle',
+          className,
+        )}
+      >
+        <span className="side-navigation__icon">
+          <PanelIcon collapsed={collapsed} />
         </span>
-      )}
-    </button>
+        {!collapsed && (
+          <span className="side-navigation__text">
+            <span className="side-navigation__label">{label}</span>
+          </span>
+        )}
+      </button>
+    </SideNavigationTooltip>
   )
 }

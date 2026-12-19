@@ -1,5 +1,5 @@
 import { lazy, Suspense, useSyncExternalStore } from 'react'
-import HomePage from '@/pages/HomePage'
+import { StartScreen } from '@/pages/StartScreen'
 
 // Loaded on demand, so its icon and token data stay out of the app bundle.
 const StyleGuidePage = lazy(() => import('@/pages/StyleGuide/StyleGuidePage'))
@@ -17,6 +17,6 @@ export default function App() {
       <StyleGuidePage section={route[1] ?? ''} />
     </Suspense>
   ) : (
-    <HomePage />
+    <StartScreen />
   )
 }

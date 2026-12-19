@@ -1,0 +1,86 @@
+/* Centred in the content body, and scrolling from the top when too tall. */
+.start-screen {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-400);
+  justify-content: safe center;
+  align-items: center;
+  min-height: 100%;
+  padding: var(--spacing-300);
+  font-family: var(--font-family-primary);
+
+  --start-card-width: 300px; /* Figma's card width; no token. */
+}
+
+.start-screen__greeting {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-200);
+  text-align: center;
+  text-transform: capitalize;
+}
+
+.start-screen__title {
+  margin: 0;
+  color: var(--text-default-body);
+}
+
+.start-screen__subtitle {
+  margin: 0;
+  color: var(--text-default-label-light);
+}
+
+/* The left padding matches the button, so the field itself is centred. */
+.start-screen__search {
+  box-sizing: border-box;
+  display: flex;
+  gap: var(--spacing-200);
+  align-items: center;
+  width: 100%;
+  max-width: 862px; /* Figma's 734px field with a 48px button each side. */
+  padding-left: calc(48px + var(--spacing-200));
+}
+
+.start-screen__field {
+  flex: 1;
+  min-width: 0;
+  border-radius: var(--radius-medium);
+  box-shadow: var(--shadow-level-3-dropdown);
+}
+
+.start-screen__recent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-200);
+  width: 100%;
+  /* Four cards in a row, at most. */
+  max-width: calc(4 * var(--start-card-width) + 3 * var(--spacing-200));
+}
+
+.start-screen__more {
+  align-self: flex-end;
+}
+
+.start-screen__cards {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(var(--start-card-width), 100%), var(--start-card-width))
+  );
+  gap: var(--spacing-200);
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.start-screen__cards > li {
+  display: flex;
+}
+
+@media (max-width: 800px) {
+  .start-screen__search {
+    padding-left: 0;
+  }
+}

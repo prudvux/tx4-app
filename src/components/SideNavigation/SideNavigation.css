@@ -74,6 +74,19 @@
   outline-offset: -2px;
 }
 
+/*
+ * Fixed, because the scrolling list would cut a tooltip off at the bar's edge.
+ */
+.side-navigation__tooltip {
+  display: flex;
+}
+
+.side-navigation__tooltip > .tooltip__popup {
+  position: fixed;
+  top: var(--side-navigation-tip-y);
+  left: var(--side-navigation-tip-x);
+}
+
 /* 72px cell around the 32px icon; width less the 4px indicator. */
 .side-navigation__icon {
   display: flex;

@@ -10,3 +10,4 @@ export type {
   SideNavigationSubItemProps,
   SideNavigationToggleProps,
 } from './SideNavigationParts'
+export { SideNavigationTooltip } from './SideNavigationParts'

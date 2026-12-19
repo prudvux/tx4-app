@@ -95,8 +95,13 @@ describe('SideNavigation', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Collapse' }))
     expect(onCollapsedChange).toHaveBeenCalledWith(true)
     expect(container.querySelector('.side-navigation--collapsed')).toBeTruthy()
-    expect(screen.queryByText('Users')).toBeNull()
-    expect(screen.getByRole('link', { name: 'Users' })).toBeTruthy()
+    const users = screen.getByRole('link', { name: 'Users' })
+    expect(users.textContent).toBe('')
+    // Its name shows in a tooltip on hover, and Escape puts it away.
+    fireEvent.pointerEnter(users.parentElement!)
+    expect(screen.getByRole('tooltip').textContent).toBe('Users')
+    fireEvent.keyDown(document, { key: 'Escape' })
+    expect(screen.queryByRole('tooltip')).toBeNull()
     expect(
       screen.getByRole('button', { name: 'Expand navigation' }),
     ).toBeTruthy()
