@@ -32,6 +32,7 @@ An `article` with a heading. A button appears only when its handler is given; `n
 | ------------- | ------------- | ---------- |
 | title         | string        | -          |
 | headingLevel  | `2 \| 3 \| 4` | 3          |
+| actions       | ReactNode     | -          |
 | children      | ReactNode     | -          |
 | onPrevious    | `() => void`  | -          |
 | onNext        | `() => void`  | -          |

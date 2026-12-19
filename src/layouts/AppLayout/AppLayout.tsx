@@ -26,12 +26,16 @@ const createOptions: { id: CreateOption; label: string }[] = [
   { id: 'test-program', label: 'Create new test program' },
 ]
 
+const collapsedKey = 'tx4.navigation-collapsed'
+
 export type AppLayoutProps = {
   /** Where the user is, from the top level down. */
   breadcrumb: readonly BreadcrumbItem[]
   /** Names the main landmark. */
   contentLabel: string
   defaultNavigationCollapsed?: boolean
+  /** The side navigation entry of this screen. */
+  current?: 'system-configurations'
   /** A choice from the Create New menu. */
   onCreate?: (option: CreateOption) => void
   children: ReactNode
@@ -42,10 +46,19 @@ export function AppLayout({
   breadcrumb,
   contentLabel,
   defaultNavigationCollapsed = true,
+  current,
   onCreate,
   children,
 }: AppLayoutProps) {
-  const [collapsed, setCollapsed] = useState(defaultNavigationCollapsed)
+  // Remembered, so that moving between screens does not close the navigation.
+  const [collapsed, setCollapsed] = useState(() => {
+    const saved = sessionStorage.getItem(collapsedKey)
+    return saved === null ? defaultNavigationCollapsed : saved === 'true'
+  })
+  const changeCollapsed = (next: boolean) => {
+    sessionStorage.setItem(collapsedKey, String(next))
+    setCollapsed(next)
+  }
   const plus = <Icon name="math/plus" />
 
   return (
@@ -64,7 +77,10 @@ export function AppLayout({
         </Header>
       }
       navigation={
-        <SideNavigation collapsed={collapsed} onCollapsedChange={setCollapsed}>
+        <SideNavigation
+          collapsed={collapsed}
+          onCollapsedChange={changeCollapsed}
+        >
           <li className="app-layout__create">
             <OptionsMenu
               label="Create New"
@@ -102,6 +118,8 @@ export function AppLayout({
             // The large system-testing art is broken; this is the same drawing.
             icon="navigation/testing-system"
             label="System configuration"
+            href="#/system-configurations"
+            selected={current === 'system-configurations'}
           />
           <li className="app-layout__divider">
             <Divider />

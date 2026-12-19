@@ -154,3 +154,7 @@
   font-size: var(--font-size-label-medium);
   font-weight: var(--font-weight-semi-bold);
 }
+
+.system-card__more.button[aria-expanded='true'] {
+  background: var(--button-secondary-background-pressed);
+}

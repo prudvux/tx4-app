@@ -9,6 +9,8 @@ export type StepCardProps = Omit<
 > & {
   title: string
   headingLevel?: 2 | 3 | 4
+  /** Trailing actions in the header, such as icon buttons. */
+  actions?: ReactNode
   /** The content, usually fields. */
   children?: ReactNode
   /** Shows the Previous button. */
@@ -24,6 +26,7 @@ export type StepCardProps = Omit<
 export function StepCard({
   title,
   headingLevel = 3,
+  actions,
   children,
   onPrevious,
   onNext,
@@ -38,7 +41,13 @@ export function StepCard({
       {...props}
       className={['step-card', className].filter(Boolean).join(' ')}
       colorStrip={false}
-      header={<CardHeader title={title} headingLevel={headingLevel} />}
+      header={
+        <CardHeader
+          title={title}
+          headingLevel={headingLevel}
+          actions={actions}
+        />
+      }
       footer={
         (onPrevious || onNext) && (
           <CardFooter

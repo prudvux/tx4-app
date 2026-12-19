@@ -7,6 +7,7 @@ import {
 } from 'react'
 import * as THREE from 'three'
 import { Button } from '@/components/Button'
+import { createFader } from './fade'
 import { createKit, type MachinePart } from './kit'
 import { createStudio } from './studio'
 import './PartViewer.css'
@@ -42,6 +43,8 @@ export type PartViewerProps = Omit<
   focus?: { frame: string[] | null; solid: string[] | null }
   /** A part of the model was clicked, or `null` for the space around it. */
   onPick?: (part: string | null) => void
+  /** Pixels at the foot of the view to keep the model clear of, for overlays. */
+  footroom?: number
   /** Extra content under the view. */
   footer?: ReactNode
 }
@@ -51,6 +54,13 @@ type Camera = {
   zoom: (factor: number) => void
   focus: (frame: string[] | null, solid: string[] | null) => void
 }
+
+// How long the camera takes to move to a part, in milliseconds.
+const travelTime = 900
+
+// Slow to start and to stop.
+const ease = (t: number) =>
+  t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2
 
 const keys: Record<string, [number, number]> = {
   ArrowLeft: [0.15, 0],
@@ -68,6 +78,7 @@ export function PartViewer({
   markers = [],
   focus,
   onPick,
+  footroom = 0,
   footer,
   className,
   ...props
@@ -120,22 +131,50 @@ export function PartViewer({
         : { view, theta: views[view].theta, phi: views[view].phi }
     angleRef.current = angle
     let scale = 1
+    // Where the camera is looking and from how far, as last drawn.
+    const aim = target.clone()
+    let distance = 0
+    // Set while the camera is on its way: where it left from, and how far along.
+    let travel: {
+      aim: THREE.Vector3
+      distance: number
+      progress: number
+    } | null = null
+    let frameRequest = 0
 
     const render = () => {
       // Far enough for both the height and the width, whichever needs more.
       const tan = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))
+      // Fitted into what is above the footroom, and drawn centred there.
+      const width = canvas.clientWidth
+      const height = canvas.clientHeight
+      let free = 1
+      if (footroom && height > footroom) {
+        free = (height - footroom) / height
+        camera.setViewOffset(width, height, 0, footroom / 2, width, height)
+      }
       const fit = Math.max(
-        size.y / (2 * tan),
+        size.y / (2 * tan * free),
         Math.max(size.x, size.z) / (2 * tan * camera.aspect),
       )
-      const radius = Math.max(fit * padding + size.z / 2, closest) * scale
+      const goal = Math.max(fit * padding + size.z / 2, closest)
+      if (travel) {
+        // By ratio, so that the zoom feels even from near to far.
+        distance =
+          travel.distance * Math.pow(goal / travel.distance, travel.progress)
+        aim.lerpVectors(travel.aim, target, travel.progress)
+      } else {
+        distance = goal
+        aim.copy(target)
+      }
+      const radius = distance * scale
       const flat = Math.sin(angle.phi) * radius
       camera.position.set(
-        target.x + flat * Math.sin(angle.theta),
-        target.y + Math.cos(angle.phi) * radius,
-        target.z + flat * Math.cos(angle.theta),
+        aim.x + flat * Math.sin(angle.theta),
+        aim.y + Math.cos(angle.phi) * radius,
+        aim.z + flat * Math.cos(angle.theta),
       )
-      camera.lookAt(target)
+      camera.lookAt(aim)
       renderer.render(studio.scene, camera)
       placeMarkers()
     }
@@ -161,30 +200,19 @@ export function PartViewer({
       angle.phi = THREE.MathUtils.clamp(angle.phi - dy, 0.35, 1.75)
       render()
     }
-    const faded = new THREE.MeshStandardMaterial({
-      color: 0x8d9096,
-      roughness: 1,
-      transparent: true,
-      opacity: 0.13,
-      depthWrite: false,
-    })
     const meshes = kit.group.children as THREE.Mesh[]
-    for (const mesh of meshes) {
-      mesh.userData.material = mesh.material
-      mesh.userData.cast = mesh.castShadow
-    }
+    const fader = createFader(meshes)
     let solidParts: string[] | null = null
+    // The first framing of a model is where it starts, not somewhere to go.
+    let placed = false
     const focusOn = (frame: string[] | null, solid: string[] | null) => {
+      cancelAnimationFrame(frameRequest)
+      const from = { aim: aim.clone(), distance: distance * scale }
       solidParts = solid
+      fader.aim((id) => !!solid && !solid.includes(id ?? ''))
       const box = new THREE.Box3()
       for (const mesh of meshes) {
-        const id: string | undefined = mesh.userData.part
-        const fade = !!solid && !solid.includes(id ?? '')
-        mesh.material = fade ? faded : mesh.userData.material
-        mesh.castShadow = !fade && mesh.userData.cast
-        // Anything that is not a part, such as the floor, is hidden instead.
-        mesh.visible = !fade || !!id
-        if (frame?.includes(id ?? '')) box.expandByObject(mesh)
+        if (frame?.includes(mesh.userData.part)) box.expandByObject(mesh)
       }
       const framed = !box.isEmpty()
       const shown = framed ? box : bounds
@@ -193,7 +221,30 @@ export function PartViewer({
       padding = framed ? 1.5 : 1.15
       closest = framed ? 5 : 0
       scale = 1
-      render()
+
+      const still =
+        !placed ||
+        !from.distance ||
+        window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+      placed = true
+      if (still) {
+        travel = null
+        fader.step(1)
+        render()
+        return
+      }
+      travel = { ...from, progress: 0 }
+      let start: number | undefined
+      const move = (now: number) => {
+        start ??= now
+        const t = Math.min((now - start) / travelTime, 1)
+        travel!.progress = ease(t)
+        fader.step(travel!.progress)
+        render()
+        if (t < 1) frameRequest = requestAnimationFrame(move)
+        else travel = null
+      }
+      frameRequest = requestAnimationFrame(move)
     }
     const raycaster = new THREE.Raycaster()
     const pick = (e: PointerEvent) => {
@@ -308,20 +359,20 @@ export function PartViewer({
       canvas.removeEventListener('wheel', onWheel)
       canvas.removeEventListener('keydown', onKey)
       cameraRef.current = null
-      for (const mesh of meshes) mesh.material = mesh.userData.material
-      faded.dispose()
+      cancelAnimationFrame(frameRequest)
+      fader.dispose()
       kit.dispose()
       studio.dispose()
       renderer.dispose()
     }
-  }, [part, view])
+  }, [part, view, footroom])
 
   // After the effect above, so that a rebuilt model is focused again.
   const focusKey = JSON.stringify(focus ?? null)
   useEffect(() => {
     const next = JSON.parse(focusKey) as PartViewerProps['focus'] | null
     cameraRef.current?.focus(next?.frame ?? null, next?.solid ?? null)
-  }, [part, view, focusKey])
+  }, [part, view, footroom, focusKey])
 
   return (
     <figure

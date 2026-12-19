@@ -1,0 +1,401 @@
+/*
+ * One 12-column grid for the whole page: the live values, the panel and the
+ * drawer sit on the columns of `.layout-grid`.
+ *
+ * The page is exactly as tall as the window: the panel and the drawer take what
+ * the live values and the toolbar leave, so they give way when it opens. Only
+ * a window shorter than the panel's minimum scrolls.
+ */
+.new-configuration {
+  height: 100%;
+  grid-template-rows: auto minmax(20rem, 1fr) auto; /* No token. */
+}
+
+/*
+ * This screen has no white body: the live values, the panel and the toolbar lie
+ * on the canvas, each with its own shape.
+ */
+.app-layout .app-shell__content:has(> .new-configuration) {
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+/* 16px between everything; the shell already leaves 16px on each side. */
+.new-configuration.layout-grid {
+  gap: 1rem;
+  padding-inline: 0;
+}
+
+.new-configuration > * {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+.new-configuration__values.live-value-row {
+  display: grid;
+  grid-template-columns: repeat(
+    3,
+    minmax(0, 1fr)
+  ); /* Equal shares of the row. */
+  gap: 1rem;
+}
+
+.new-configuration__values > * {
+  min-height: 93px; /* The design's height; no token. */
+}
+
+.new-configuration__panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-radius: var(--radius-xxlarge);
+  background: var(--surface-workspace);
+  container: configuration / inline-size;
+}
+
+.new-configuration__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-300);
+  min-height: 80px; /* The design's height; no token. */
+  padding: var(--spacing-150) var(--spacing-300);
+  border-bottom: var(--border-width-default) solid var(--card-border-default);
+}
+
+.new-configuration__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-200);
+}
+
+.inline-title {
+  display: flex;
+  flex: 1 1 500px; /* The actions wrap below before the title gets narrower. */
+  align-items: center;
+  gap: var(--spacing-100);
+  min-width: 0;
+  margin: 0;
+}
+
+/* Segoe UI sits ~1px low: raise the text so it looks centred. */
+.inline-title__text {
+  position: relative;
+  top: -1px;
+  margin: 0;
+  overflow: hidden;
+  color: var(--text-default-heading);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.inline-title__field {
+  flex: 0 1 480px; /* Room for the generated name; no token. */
+  min-width: 0;
+}
+
+.inline-title__hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Two containers side by side: the parameters, and the machine. */
+.new-configuration__content {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  /* So the card can be sized to the height there is. */
+  container: configuration-body / size;
+}
+
+/* The card sits at the top left, 64px in from each side. */
+.new-configuration__params {
+  display: flex;
+  flex: 0 0 min(38rem, 50%); /* The 480px card and its padding. */
+  align-items: stretch;
+  overflow: auto; /* For a window too short even for the compact card. */
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 4rem;
+}
+
+/*
+ * Up to the step card's 480 by 540px, shrinking with the panel but never below
+ * what is in it, so the card itself does not scroll.
+ */
+.new-configuration__parameters.card.step-card {
+  flex: 1;
+  min-width: 0;
+  min-height: max-content;
+  max-height: 540px;
+  overflow: visible; /* The unit menu may open past the card's edge. */
+  box-shadow: none;
+}
+
+.new-configuration__parameters.card .card__header {
+  padding: var(--spacing-200);
+  border-bottom: var(--border-width-default) solid var(--card-border-default);
+}
+
+.new-configuration__parameters .card__body {
+  gap: 0;
+  padding: var(--spacing-300);
+}
+
+.new-configuration__parameter {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 140px; /* The design's field width. */
+  align-items: center;
+  gap: var(--spacing-200);
+  min-height: 65px; /* The design's row; no token. */
+  padding-block: var(--spacing-100);
+  border-bottom: var(--border-width-default) solid var(--border-light);
+}
+
+/* Keeps the unit menu inside the design's 140px field. */
+.new-configuration__parameter .input-text__control {
+  min-width: 0;
+}
+
+/*
+ * The machine's container fills the rest of the panel, with the zoom buttons
+ * inside it, over the foot of the view.
+ */
+.new-configuration__machine.part-viewer {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  border-radius: 0 0 var(--radius-xxlarge) 0;
+  background: transparent;
+}
+
+/*
+ * The canvas takes its size from the stage and never pushes it: otherwise it
+ * would keep its last size when the window shrinks.
+ */
+.new-configuration__machine .part-viewer__stage {
+  flex: 1;
+  min-height: 0;
+}
+
+.new-configuration__machine .part-viewer__canvas {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+
+.new-configuration__machine .testing-machine__zoom {
+  position: absolute;
+  right: 0;
+  bottom: 2rem;
+  left: 0;
+}
+
+/* The drawer: its own column of the page grid, as tall as the panel. */
+.new-configuration > .new-configuration__panel,
+.new-configuration > .new-configuration__drawer {
+  grid-row: 2;
+}
+
+.new-configuration > .new-configuration__toolbar {
+  grid-row: 3;
+}
+
+.new-configuration--drawer > .new-configuration__panel {
+  grid-column: span 9;
+}
+
+.new-configuration > .new-configuration__drawer.detail-drawer {
+  grid-column: 10 / -1;
+  width: auto;
+  border: 0;
+  border-radius: var(--radius-xxlarge);
+}
+
+.periphery__heading,
+.periphery li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-100);
+}
+
+.periphery__heading h3 {
+  margin: 0;
+}
+
+.periphery {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.periphery li {
+  min-height: 72px; /* The design's row; no token. */
+  border-bottom: var(--border-width-default) solid var(--border-light);
+}
+
+/* Its toggle reaches up over the panel. */
+.new-configuration__toolbar.toolbar {
+  z-index: 5;
+}
+
+@container app-content (width < 1360px) {
+  .new-configuration--drawer > .new-configuration__panel {
+    grid-column: span 8;
+  }
+
+  .new-configuration > .new-configuration__drawer.detail-drawer {
+    grid-column: 9 / -1;
+  }
+}
+
+/* No room beside the panel: the drawer lies over its right side. */
+@container app-content (width < 1000px) {
+  .new-configuration--drawer > .new-configuration__panel {
+    grid-column: 1 / -1;
+  }
+
+  .new-configuration > .new-configuration__drawer.detail-drawer {
+    grid-column: 1 / -1;
+    justify-self: end;
+    width: min(100%, 462px); /* The drawer's own small width. */
+    z-index: 4;
+    box-shadow: var(--shadow-level-3-dropdown);
+  }
+}
+
+/* Less room than the design's: the padding gives way to the machine. */
+@container configuration (width < 1000px) {
+  .new-configuration__params {
+    flex-basis: 45%;
+    padding: 1.5rem;
+  }
+}
+
+/* Beside an open drawer: the header stays on one line. */
+@container configuration (width < 900px) {
+  .new-configuration__header {
+    gap: var(--spacing-200);
+  }
+
+  .new-configuration__actions {
+    gap: var(--spacing-100);
+  }
+
+  .inline-title {
+    flex-basis: 240px;
+  }
+}
+
+/* Short windows, such as a laptop: less air, so the machine gets the height. */
+@media (height < 900px) {
+  .new-configuration__values .live-value {
+    min-height: 0;
+    padding-block: var(--spacing-50);
+  }
+
+  .new-configuration__values .live-value__value {
+    font-size: var(--font-size-h1);
+  }
+
+  .new-configuration__header {
+    min-height: 0;
+    padding-block: var(--spacing-50);
+  }
+}
+
+/* Narrower than the grid goes (840px): stacked, and everything readable. */
+@container app-content (width < 600px) {
+  /* Stacked, the page takes the height it needs and scrolls. */
+  .new-configuration {
+    height: auto;
+    grid-template-rows: auto auto auto;
+  }
+
+  .new-configuration__values.live-value-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .new-configuration__content {
+    flex-direction: column;
+    container-type: normal;
+  }
+
+  .new-configuration__params {
+    flex-basis: auto;
+    align-items: stretch;
+    padding: 0.5rem;
+  }
+
+  .inline-title {
+    flex-basis: 100%;
+    flex-wrap: wrap;
+  }
+
+  .inline-title__field {
+    flex-basis: 100%;
+  }
+
+  .inline-title__text {
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+
+  .new-configuration__parameter {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-50);
+  }
+
+  .new-configuration__machine .part-viewer__stage {
+    min-height: 420px;
+  }
+}
+
+/* A lower panel, as when the toolbar is open: less air around the card. */
+@container configuration-body (height < 510px) {
+  .new-configuration__params {
+    padding-block: 1rem;
+  }
+}
+
+/* Lower still: the card's own rows close up, so that Save stays in sight. */
+@container configuration-body (height < 420px) {
+  .new-configuration__parameters.card .card__header,
+  .new-configuration__parameters .card__footer {
+    padding-block: var(--spacing-50);
+  }
+
+  .new-configuration__parameters .card__body {
+    padding-block: 0;
+  }
+
+  .new-configuration__parameter {
+    min-height: 0;
+    padding-block: var(--spacing-50);
+  }
+}
+
+/* A laptop with the toolbar open. */
+@container configuration-body (height < 340px) {
+  .new-configuration__params {
+    padding: 0.25rem 1rem;
+  }
+
+  .new-configuration__parameters .card__footer .button {
+    padding-block: var(--spacing-50);
+  }
+
+  .new-configuration__parameters .card__body .input-text__field {
+    height: 36px; /* No token. */
+  }
+}

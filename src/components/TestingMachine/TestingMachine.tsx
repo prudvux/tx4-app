@@ -28,6 +28,12 @@ export type TestingMachineProps = Omit<
     selected?: MachinePartId | null
     defaultSelected?: MachinePartId | null
     onSelectedChange?: (part: MachinePartId | null) => void
+    /**
+     * Zooms to these parts together, over any selection, such as the parts a
+     * form field is about. Clear it in `onZoomChange` and `onSelectedChange`,
+     * which report the user moving on.
+     */
+    focusedParts?: MachinePartId[]
     /** The unlink button next to a part was pressed. */
     onUnlinkedClick?: (part: LinkablePart) => void
   }
@@ -48,6 +54,7 @@ export function TestingMachine({
   selected,
   defaultSelected = null,
   onSelectedChange,
+  focusedParts,
   onUnlinkedClick,
   view = 'front',
   controls = false,
@@ -84,8 +91,11 @@ export function TestingMachine({
 
   // A part that has been taken off the machine can no longer be selected.
   const wanted = selected === undefined ? ownSelected : selected
-  const current = wanted && fitted.includes(wanted) ? wanted : null
-  const currentZoom = zoom ?? ownZoom
+  const named = focusedParts?.filter((id) => fitted.includes(id)) ?? []
+  const current =
+    !named.length && wanted && fitted.includes(wanted) ? wanted : null
+  const currentZoom = named.length ? 'focus' : (zoom ?? ownZoom)
+  const shownSelected = current ? [current] : named
 
   const changeZoom = (next: MachineZoom) => {
     setOwnZoom(next)
@@ -115,9 +125,11 @@ export function TestingMachine({
   const focus =
     currentZoom === 'full'
       ? { frame: null, solid: null }
-      : current
-        ? { frame: [current], solid: withSpecimen }
-        : { frame: testArea, solid: null }
+      : named.length
+        ? { frame: named, solid: named }
+        : current
+          ? { frame: [current], solid: withSpecimen }
+          : { frame: testArea, solid: null }
 
   const markers = unlinked.map((id) => {
     const label = `${allParts[id].name} is not linked`
@@ -159,7 +171,7 @@ export function TestingMachine({
               <li key={id}>
                 <button
                   type="button"
-                  aria-pressed={current === id}
+                  aria-pressed={shownSelected.includes(id)}
                   onClick={() => select(current === id ? null : id)}
                 >
                   {allParts[id].name}
@@ -168,7 +180,9 @@ export function TestingMachine({
             ))}
           </ul>
           <p className="testing-machine__status" role="status">
-            {current ? `${allParts[current].name} selected` : ''}
+            {shownSelected.length
+              ? `${shownSelected.map((id) => allParts[id].name).join(' and ')} selected`
+              : ''}
           </p>
           <div
             className="testing-machine__zoom"

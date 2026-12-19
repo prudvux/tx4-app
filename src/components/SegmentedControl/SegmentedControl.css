@@ -1,0 +1,62 @@
+.segmented {
+  display: inline-flex;
+  font-family: var(--font-family-primary);
+}
+
+.segmented__item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-50);
+  box-sizing: border-box;
+  min-width: 80px;
+  min-height: 42px;
+  padding: var(--spacing-100) var(--spacing-200);
+  border: var(--border-width-default) solid var(--border-light);
+  background: var(--actions-surface-default);
+  color: var(--text-default-label-light);
+  font: inherit;
+  font-size: var(--font-size-action-small);
+  cursor: pointer;
+}
+
+/* Joined: one border between neighbours. */
+.segmented__item + .segmented__item {
+  margin-left: -1px;
+}
+
+.segmented__item:first-child {
+  border-radius: var(--radius-medium) 0 0 var(--radius-medium);
+}
+
+.segmented__item:last-child {
+  border-radius: 0 var(--radius-medium) var(--radius-medium) 0;
+}
+
+.segmented__item > [aria-hidden] {
+  display: flex;
+}
+
+.segmented__label {
+  /* Segoe UI draws its letters 1px below the middle of the line. */
+  position: relative;
+  top: -1px;
+}
+
+.segmented__item:hover:not([aria-pressed='true']) {
+  background: var(--button-secondary-background-hover);
+}
+
+.segmented__item[aria-pressed='true'] {
+  position: relative;
+  border-color: var(--button-secondary-border-deafult);
+  background: var(--button-secondary-background-hover);
+  color: var(--button-secondary-text-text);
+  font-weight: var(--font-weight-semi-bold);
+}
+
+.segmented__item:focus-visible {
+  position: relative;
+  outline: var(--border-width-focused) solid var(--border-focus);
+  outline-offset: 2px;
+}

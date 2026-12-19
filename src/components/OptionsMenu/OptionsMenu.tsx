@@ -15,6 +15,10 @@ export type OptionsMenuOption = {
   id: string
   label: string
   disabled?: boolean
+  /** Drawn in red, for actions such as delete. */
+  danger?: boolean
+  /** Draws a line above this option. */
+  separated?: boolean
 }
 
 /** Spread these onto the button that opens the menu. */
@@ -30,6 +34,11 @@ export type OptionsMenuProps = {
   /** Names the menu for screen readers. */
   label: string
   options: readonly OptionsMenuOption[]
+  /**
+   * `right`: beside the button, tops aligned. `bottom-end`: under it, right
+   * edges aligned, or above it when there is no room below.
+   */
+  placement?: 'right' | 'bottom-end'
   onSelect?: (id: string) => void
   /** Draws the button. `open` helps to hide things such as its tooltip. */
   children: (trigger: OptionsMenuTriggerProps, open: boolean) => ReactNode
@@ -42,6 +51,7 @@ export type OptionsMenuProps = {
 export function OptionsMenu({
   label,
   options,
+  placement = 'right',
   onSelect,
   children,
 }: OptionsMenuProps) {
@@ -49,7 +59,7 @@ export function OptionsMenu({
   const trigger = useRef<HTMLButtonElement>(null)
   const menu = useRef<HTMLDivElement>(null)
   // Where the menu is, and with it whether the menu is open.
-  const [position, setPosition] = useState<{ top: number; left: number }>()
+  const [position, setPosition] = useState<CSSProperties>()
   const open = position !== undefined
 
   const items = () => [
@@ -88,8 +98,21 @@ export function OptionsMenu({
 
   function toggle() {
     if (open) return close()
-    const { top, right } = trigger.current!.getBoundingClientRect()
-    setPosition({ top, left: right })
+    const button = trigger.current!.getBoundingClientRect()
+    if (placement === 'right') {
+      setPosition({
+        top: button.top,
+        '--options-menu-left': `${button.right}px`,
+      } as CSSProperties)
+      return
+    }
+    const height = options.length * 41 + 40 // Near enough to pick a side.
+    const right = window.innerWidth - button.right
+    setPosition(
+      button.bottom + height > window.innerHeight
+        ? { bottom: window.innerHeight - button.top + 4, right }
+        : { top: button.bottom + 4, right },
+    )
   }
 
   function onKeyDown(event: KeyboardEvent) {
@@ -130,23 +153,28 @@ export function OptionsMenu({
           <div
             ref={menu}
             id={id}
-            className="options-menu"
+            className={`options-menu options-menu--${placement}`}
             role="menu"
             aria-label={label}
-            // The stylesheet keeps the menu inside the window.
-            style={
-              {
-                top: position.top,
-                '--options-menu-left': `${position.left}px`,
-              } as CSSProperties
-            }
-            onKeyDown={onKeyDown}
+            style={position}
+            // React bubbles portal events to whatever holds the button.
+            onClick={(event) => event.stopPropagation()}
+            onKeyDown={(event) => {
+              event.stopPropagation()
+              onKeyDown(event)
+            }}
           >
             {options.map((option) => (
               <button
                 key={option.id}
                 type="button"
-                className="options-menu__item"
+                className={[
+                  'options-menu__item',
+                  option.danger && 'options-menu__item--danger',
+                  option.separated && 'options-menu__item--separated',
+                ]
+                  .filter(Boolean)
+                  .join(' ')}
                 role="menuitem"
                 tabIndex={-1}
                 disabled={option.disabled}

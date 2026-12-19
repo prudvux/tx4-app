@@ -9,3 +9,4 @@ export type {
   MachinePartId,
   PartState,
 } from './testingMachineModel'
+export { machinePartNames } from './testingMachineModel'

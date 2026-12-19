@@ -171,3 +171,8 @@ export function testingMachine(states: MachineStates): MachinePart {
     },
   }
 }
+
+/** The names of the parts, for places outside the view. */
+export const machinePartNames = Object.fromEntries(
+  Object.entries(allParts).map(([id, part]) => [id, part.name]),
+) as Record<MachinePartId, string>

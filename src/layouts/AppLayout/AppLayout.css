@@ -71,3 +71,34 @@
     display: none;
   }
 }
+
+/* The first level is short: the longer ones give up the room. */
+.app-layout .breadcrumb__item:first-child {
+  flex: none;
+}
+
+/* No room for the levels between: keep the way home and where the user is. */
+@media (width < 1024px) {
+  .app-layout .header {
+    gap: var(--spacing-200);
+  }
+
+  .app-layout .breadcrumb__item:not(:first-child, :last-child) {
+    display: none;
+  }
+}
+
+/* A short window: tighter rows, so the navigation needs no scrolling. */
+@media (height < 800px) {
+  .app-layout .side-navigation {
+    padding-block: var(--spacing-150);
+  }
+
+  .app-layout .side-navigation__row {
+    min-height: 56px;
+  }
+
+  .app-layout .side-navigation__icon {
+    height: 56px;
+  }
+}

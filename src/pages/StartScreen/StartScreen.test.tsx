@@ -17,7 +17,7 @@ test('greets the user and offers a search and recent tests', () => {
 test('expands and collapses the side navigation', () => {
   render(<StartScreen />)
   const nav = within(screen.getByRole('navigation', { name: 'Main' }))
-  const item = nav.getByRole('button', { name: 'System configuration' })
+  const item = nav.getByRole('link', { name: 'System configuration' })
   expect(item).not.toHaveTextContent('System configuration')
   fireEvent.pointerEnter(item.parentElement!)
   expect(nav.getByRole('tooltip')).toHaveTextContent('System configuration')

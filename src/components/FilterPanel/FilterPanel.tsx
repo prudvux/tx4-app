@@ -16,6 +16,8 @@ export type FilterPanelProps = Omit<ComponentProps<'section'>, 'title'> & {
   onApply?: () => void
   clearLabel?: string
   applyLabel?: string
+  clearDisabled?: boolean
+  applyDisabled?: boolean
   /** Optional extra action at the start of the footer, such as "Save filter". */
   extraAction?: { label: string; onClick: () => void }
   backLabel?: string
@@ -37,6 +39,8 @@ export function FilterPanel({
   onApply,
   clearLabel = 'Clear all',
   applyLabel = 'Apply',
+  clearDisabled,
+  applyDisabled,
   extraAction,
   backLabel = 'Back',
   closeLabel = 'Close',
@@ -100,6 +104,7 @@ export function FilterPanel({
             severity="secondary"
             size="medium"
             className="filter-panel__action"
+            disabled={clearDisabled}
             onClick={onClear}
           >
             {clearLabel}
@@ -108,6 +113,7 @@ export function FilterPanel({
             severity="primary"
             size="medium"
             className="filter-panel__action"
+            disabled={applyDisabled}
             onClick={onApply}
           >
             {applyLabel}

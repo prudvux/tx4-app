@@ -1,6 +1,11 @@
 import { useEffect, useState, type ComponentProps } from 'react'
 import { Button } from '@/components/Button'
 import { Icon } from '@/components/Icon'
+import {
+  OptionsMenu,
+  type OptionsMenuProps,
+  type OptionsMenuTriggerProps,
+} from '@/components/OptionsMenu'
 import type {
   Extensometer,
   PartState,
@@ -35,6 +40,8 @@ export type SystemConfigurationCardProps = Omit<
   onOpen?: () => void
   /** Shows the "More" button. */
   onMore?: () => void
+  /** The actions behind the "More" button, which it then opens. */
+  menu?: Pick<OptionsMenuProps, 'options' | 'onSelect'>
   /** Level of the heading element. */
   headingLevel?: 2 | 3 | 4 | 5 | 6
 }
@@ -69,6 +76,7 @@ export function SystemConfigurationCard({
   highlight = extensometer === 'none' ? 'testArea' : extensometer,
   onOpen,
   onMore,
+  menu,
   headingLevel = 3,
   className,
   ...props
@@ -97,6 +105,18 @@ export function SystemConfigurationCard({
   }, [key, specimen, loadCell, extensometer, highlight])
 
   const thumbnail = drawn?.key === key ? drawn.thumbnail : undefined
+  const moreLabel = `More actions for ${title}`
+  const more = (trigger?: OptionsMenuTriggerProps) => (
+    <Button
+      onClick={onMore}
+      {...trigger}
+      iconOnly
+      severity="tertiary"
+      className="system-card__more"
+      aria-label={moreLabel}
+      icon={<Icon name="misc/ellipsis-vertical" />}
+    />
+  )
 
   return (
     <article
@@ -118,15 +138,12 @@ export function SystemConfigurationCard({
             <span aria-hidden="true">•</span>
             <span className="system-card__author">{author}</span>
           </p>
-          {onMore && (
-            <Button
-              iconOnly
-              severity="tertiary"
-              className="system-card__more"
-              aria-label={`More actions for ${title}`}
-              icon={<Icon name="misc/ellipsis-vertical" />}
-              onClick={onMore}
-            />
+          {menu ? (
+            <OptionsMenu {...menu} label={moreLabel} placement="bottom-end">
+              {more}
+            </OptionsMenu>
+          ) : (
+            onMore && more()
           )}
         </div>
         <div

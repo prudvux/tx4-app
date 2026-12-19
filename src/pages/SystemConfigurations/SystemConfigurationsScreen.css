@@ -1,0 +1,335 @@
+/* On the OneX grid; see `.layout-grid` for margins and gutters. */
+.configurations {
+  box-sizing: border-box;
+  align-content: start;
+  padding-block: var(--spacing-100) var(--spacing-300);
+  row-gap: var(--spacing-300);
+  font-family: var(--font-family-primary);
+}
+
+.configurations__bar,
+.configurations__controls,
+.configurations__results {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+/* Named for screen readers; the breadcrumb shows it to everyone else. */
+.configurations__heading {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.configurations__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-200);
+  border-bottom: var(--border-width-default) solid var(--border-light);
+}
+
+.configurations__bar > .tabs {
+  max-width: 100%;
+  margin-bottom: -1px;
+}
+
+/* "My System Configurations" is longer than a tab's usual 240px. */
+.configurations__bar .tabs__tab {
+  max-width: none;
+}
+
+.configurations__views {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-200);
+  align-items: center;
+  padding-bottom: var(--spacing-100);
+}
+
+.configurations__sort {
+  width: 180px; /* Figma's 170px, and room for the icon; no token. */
+}
+
+.configurations__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-200);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.configurations__find {
+  display: flex;
+  flex: 0 1 596px; /* Figma's 540px field, the gap and the button. */
+  gap: var(--spacing-200);
+  align-items: center;
+  min-width: min(100%, 280px);
+}
+
+/* Search */
+
+.configuration-search {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.configuration-search__panel,
+.configuration-filter__panel {
+  position: absolute;
+  z-index: 10;
+  border: var(--border-width-default) solid var(--border-light);
+  border-radius: var(--radius-medium);
+  background: var(--actions-surface-default);
+  box-shadow: var(--shadow-level-3-dropdown);
+}
+
+.configuration-search__panel {
+  top: calc(100% + var(--spacing-100));
+  right: 0;
+  left: 0;
+  padding: var(--spacing-150) var(--spacing-100);
+}
+
+.configuration-search__heading {
+  margin: 0;
+  padding: var(--spacing-50) var(--spacing-100) var(--spacing-100);
+  font-size: var(--font-size-label-small);
+  font-weight: var(--font-weight-semi-bold);
+  text-transform: uppercase;
+}
+
+.configuration-search__list {
+  max-height: 320px; /* Four results, as designed, then scroll. */
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.configuration-search__result {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-50);
+  padding: var(--spacing-100);
+  border-radius: var(--radius-medium);
+  cursor: pointer;
+}
+
+.configuration-search__result[aria-selected='true'] {
+  background: var(--input-fields-surface-hovered);
+}
+
+.configuration-search__title {
+  color: var(--actions-text-heading);
+  font-size: var(--font-size-label-medium);
+  overflow-wrap: anywhere;
+}
+
+.configuration-search__meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--spacing-100);
+  color: var(--text-default-label-light);
+  font-size: var(--font-size-label-small);
+}
+
+.configuration-search__none {
+  margin: 0;
+  padding: var(--spacing-100);
+  color: var(--text-default-label-light);
+}
+
+/* Filter */
+
+.configuration-filter {
+  position: relative;
+  flex: none;
+}
+
+.configuration-filter__button[aria-expanded='true'] {
+  background: var(--button-secondary-background-pressed);
+}
+
+/*
+ * FilterPanel is a full-height drawer; here it is a popover. It opens back
+ * under the search field, as designed.
+ */
+.configuration-filter__panel.filter-panel {
+  top: calc(100% + var(--spacing-100));
+  right: 0;
+  width: min(485px, 100vw - 140px); /* Figma's; no token. */
+  max-width: none; /* Not the width of the button it hangs from. */
+  height: auto;
+}
+
+.configuration-filter__panel .filter-panel__header {
+  padding: var(--spacing-200) var(--spacing-200) 0;
+  border: 0;
+}
+
+.configuration-filter__panel .filter-panel__title {
+  font-size: var(--font-size-label-medium);
+}
+
+.configuration-filter__panel .filter-panel__body {
+  display: flex;
+  flex: none; /* As tall as its fields; in a drawer it takes what is left. */
+  flex-direction: column;
+  gap: var(--spacing-200);
+  padding: var(--spacing-200);
+  overflow: visible; /* The select lists open over the panel's edge. */
+}
+
+.configuration-filter__panel .filter-panel__footer {
+  padding: var(--spacing-150) var(--spacing-200);
+}
+
+.configuration-filter__field {
+  display: grid;
+  grid-template-columns: minmax(0, 148px) minmax(0, 1fr);
+  gap: var(--spacing-200);
+  align-items: center;
+  font-size: var(--font-size-label-small);
+}
+
+.configuration-filter__field > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Cards: whole columns each, as on the start screen. */
+
+.configurations__cards {
+  display: grid;
+  grid-template-columns: subgrid;
+  row-gap: var(--layout-gutter);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.configurations__cards > li {
+  display: flex;
+  grid-column: span 12;
+  min-width: 0;
+}
+
+.configurations__cards .system-card {
+  min-width: 0;
+  max-width: none;
+  container: system-card / inline-size;
+}
+
+/* A column-sized card can be under Figma's width: stack what will not fit. */
+@container system-card (width < 310px) {
+  .configurations__cards .system-card__meta {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .configurations__cards .system-card__meta > [aria-hidden],
+  .configurations__cards .system-card__specs > [aria-hidden] {
+    display: none;
+  }
+
+  .configurations__cards .system-card__specs {
+    flex-direction: column;
+    gap: var(--spacing-50);
+  }
+}
+
+@container app-content (width >= 600px) {
+  .configurations__cards > li {
+    grid-column: span 6;
+  }
+}
+
+@container app-content (width >= 1040px) {
+  .configurations__cards > li {
+    grid-column: span 3;
+  }
+}
+
+@container app-content (width >= 1600px) {
+  .configurations__cards > li {
+    grid-column: span 2;
+  }
+}
+
+/* List */
+
+.configurations__person {
+  display: inline-flex;
+  gap: var(--spacing-100);
+  align-items: center;
+}
+
+.configurations__avatar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-full);
+  color: var(--colour-base-white);
+  font-size: 0.625rem; /* Figma's 10px initials; no token. */
+  font-weight: var(--font-weight-semi-bold);
+}
+
+.configurations__avatar--0 {
+  background: var(--colour-blue-500);
+}
+
+.configurations__avatar--1 {
+  background: var(--colour-teal-700);
+}
+
+.configurations__avatar--2 {
+  background: var(--colour-purple-600);
+}
+
+.configurations__avatar--3 {
+  background: var(--colour-orange-700);
+}
+
+/*
+ * Tabs and search stay put; only the results below them scroll. A small window
+ * has no room to spare, so there the whole body scrolls.
+ */
+@media (width >= 840px) and (height >= 500px) {
+  .configurations {
+    height: 100%;
+    grid-template-rows: auto auto minmax(0, 1fr);
+    padding-bottom: 0;
+  }
+
+  /* The margin and padding give card focus rings room inside the scroller. */
+  /*
+   * Its own twelve columns, not the page's: a scrollbar then narrows them
+   * instead of pushing the last card out sideways.
+   */
+  .configurations__cards {
+    grid-template-columns: repeat(var(--layout-columns), minmax(0, 1fr));
+    column-gap: var(--layout-gutter);
+    align-content: start;
+    grid-auto-rows: max-content;
+    margin: calc(-1 * var(--spacing-50));
+    padding: var(--spacing-50) var(--spacing-50) var(--spacing-300);
+    overflow-y: auto;
+  }
+
+  /* The table scrolls its own rows, under its column headings. */
+  .configurations .data-table.configurations__results {
+    align-self: start;
+    max-height: calc(100% - var(--spacing-200));
+  }
+}

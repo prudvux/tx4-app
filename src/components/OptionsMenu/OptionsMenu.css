@@ -6,7 +6,16 @@
   display: flex;
   flex-direction: column;
   gap: var(--spacing-50);
-  /* The design's width; no token. */
+  padding: var(--spacing-150);
+  border: var(--border-width-default) solid var(--border-light);
+  border-radius: var(--radius-medium);
+  background: var(--actions-surface-default);
+  box-shadow: var(--shadow-level-3-dropdown);
+  font-family: var(--font-family-primary);
+}
+
+/* 353px and 198px are the designs' widths; no tokens. */
+.options-menu--right {
   width: min(353px, 100vw - var(--spacing-200));
   left: max(
     var(--spacing-100),
@@ -15,12 +24,10 @@
       100vw - 353px - var(--spacing-100)
     )
   );
-  padding: var(--spacing-150);
-  border: var(--border-width-default) solid var(--border-light);
-  border-radius: var(--radius-medium);
-  background: var(--actions-surface-default);
-  box-shadow: var(--shadow-level-3-dropdown);
-  font-family: var(--font-family-primary);
+}
+
+.options-menu--bottom-end {
+  width: 198px;
 }
 
 .options-menu__item {
@@ -59,4 +66,20 @@
 .options-menu__item:disabled {
   color: var(--actions-text-disabled);
   cursor: default;
+}
+
+.options-menu__item--danger {
+  color: var(--text-danger);
+}
+
+.options-menu__item--separated {
+  position: relative;
+  margin-top: var(--spacing-100);
+}
+
+.options-menu__item--separated::before {
+  position: absolute;
+  inset: calc(-1 * var(--spacing-100) + 1px) var(--spacing-100) auto;
+  border-top: var(--border-width-default) solid var(--border-light);
+  content: '';
 }
