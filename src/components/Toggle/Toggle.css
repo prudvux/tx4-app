@@ -1,0 +1,123 @@
+/* 35x20 track and 14px handle, as in Figma; no tokens. */
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-100);
+  min-height: 24px;
+  cursor: pointer;
+}
+
+.toggle__switch {
+  position: relative;
+  flex: none;
+  width: 35px;
+  height: 20px;
+}
+
+/* The real checkbox: invisible, on top, and a little taller to be easy to hit. */
+.toggle__switch > input {
+  position: absolute;
+  z-index: 1;
+  inset: -2px 0;
+  width: 100%;
+  height: calc(100% + 4px);
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.toggle__track {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-full);
+  background: var(--colour-neutral-300);
+}
+
+.toggle__track::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: var(--spacing-50);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--colour-base-white);
+  transition: transform 120ms;
+}
+
+input:checked + .toggle__track {
+  background: var(--actions-surface-selected);
+}
+
+input:checked + .toggle__track::after {
+  transform: translateX(13px);
+}
+
+.toggle:hover input:not(:disabled) + .toggle__track {
+  background: var(--colour-neutral-500);
+}
+
+.toggle:hover input:checked:not(:disabled) + .toggle__track {
+  background: var(--button-primary-background-hover);
+}
+
+/* 2px gap, then the ring. */
+input:focus-visible + .toggle__track {
+  outline: var(--border-width-default) solid var(--actions-border-focus);
+  outline-offset: 2px;
+}
+
+.toggle:has(input:disabled) {
+  cursor: default;
+}
+
+input:disabled + .toggle__track {
+  background: var(--colour-neutral-200);
+}
+
+input:disabled + .toggle__track::after {
+  background: var(--colour-neutral-400);
+}
+
+input:checked:disabled + .toggle__track {
+  background: var(--colour-teal-200);
+}
+
+input:checked:disabled + .toggle__track::after {
+  background: var(--colour-teal-50);
+}
+
+.toggle__label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--actions-text-heading);
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-label-medium);
+}
+
+.toggle:has(input:disabled) .toggle__label {
+  color: var(--actions-text-disabled);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toggle__track::after {
+    transition: none;
+  }
+}
+
+/* Backgrounds are dropped in high contrast, so draw the shapes. */
+@media (forced-colors: active) {
+  .toggle__track {
+    border: 1px solid CanvasText;
+  }
+
+  .toggle__track::after {
+    top: 2px;
+    background: CanvasText;
+  }
+
+  input:checked + .toggle__track {
+    background: Highlight;
+  }
+}

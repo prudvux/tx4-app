@@ -1,0 +1,189 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-1000);
+  box-sizing: border-box;
+  min-height: 84px; /* No token. */
+  background: var(--surface-canvas);
+  font-family: var(--font-family-primary);
+}
+
+.header--type-1 {
+  padding: var(--spacing-200) var(--spacing-600) var(--spacing-200)
+    var(--spacing-300);
+}
+
+.header--type-2 {
+  padding: var(--spacing-300);
+}
+
+.header__start {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--spacing-1000);
+  min-width: 0;
+}
+
+.header__organisation {
+  display: flex;
+  flex: none;
+  /* The width of the side navigation it sits above; no token. */
+  width: 250px;
+  align-items: center;
+  gap: var(--spacing-400);
+}
+
+.header__product {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--spacing-150);
+  min-width: 0;
+}
+
+.header__product-logo {
+  flex: none;
+}
+
+/* The wordmark sits 4px low in its row, as drawn. */
+.header--type-2 .header__product-logo {
+  margin-top: var(--spacing-50);
+}
+
+/* Type 1 sets the breadcrumb further from the logo. */
+.header--type-1 .header__product {
+  gap: var(--spacing-600);
+}
+
+.header__breadcrumb {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* One line; the breadcrumb shortens with maxItems. */
+.header__breadcrumb .breadcrumb__list {
+  flex-wrap: nowrap;
+}
+
+.header__end {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--spacing-300);
+}
+
+/* Round buttons: 36px, with a 32px icon. */
+.header-icon-button {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px; /* No token. */
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--icon-default);
+  cursor: pointer;
+}
+
+.header-icon-button--large > svg {
+  width: 36px; /* Drawn at the full 36px. */
+  height: 36px;
+}
+
+.header-icon-button:hover,
+.header-language:hover {
+  background: var(--surface-navigation-hovered);
+}
+
+.header-icon-button:active,
+.header-icon-button[aria-expanded='true'] {
+  background: var(--surface-navigation-pressed);
+  color: var(--colour-teal-700);
+}
+
+.header-language {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--spacing-50);
+  box-sizing: border-box;
+  height: 36px;
+  padding: 0 var(--spacing-100);
+  border: var(--border-width-default) solid var(--border-dark);
+  border-radius: 999px;
+  background: none;
+  color: var(--colour-neutral-800);
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.header-language:active,
+.header-language[aria-expanded='true'] {
+  border-color: var(--colour-teal-700);
+  background: var(--surface-navigation-pressed);
+  color: var(--colour-teal-700);
+}
+
+.header-language__code {
+  position: relative;
+  top: -1px; /* Segoe UI draws its letters below the middle. */
+  font-size: var(--font-size-h3);
+  font-weight: var(--font-weight-semi-bold);
+  line-height: 24px;
+}
+
+.header-avatar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 32px; /* No token. */
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--colour-blue-500);
+  color: var(--colour-base-white);
+  font-family: inherit;
+  font-size: var(--font-size-action-small);
+  font-weight: var(--font-weight-semi-bold);
+  cursor: pointer;
+}
+
+.header-avatar > span {
+  position: relative;
+  top: -1px; /* Segoe UI draws its letters below the middle. */
+}
+
+.header-avatar:hover {
+  /* Not designed: a ring, so that it can be seen to react. */
+  box-shadow: 0 0 0 2px var(--surface-navigation-hovered);
+}
+
+.header-divider {
+  flex: none;
+  align-self: stretch;
+  width: 0;
+  max-height: 36px;
+  border-left: var(--border-width-default) solid var(--border-light);
+}
+
+.header-icon-button:focus-visible,
+.header-language:focus-visible,
+.header-avatar:focus-visible {
+  outline: var(--border-width-focused) solid var(--actions-border-focus);
+  outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+  .header-icon-button[aria-expanded='true'],
+  .header-language[aria-expanded='true'] {
+    outline: var(--border-width-focused) solid Highlight;
+  }
+}

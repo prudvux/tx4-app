@@ -1,0 +1,12 @@
+{
+  "source": "OneX Figma, Foundations > Grid system & Layout (node 313-5266), read 2026-12-17",
+  "columns": 12,
+  "sideNav": { "collapsed": 76, "expanded": 340 },
+  "breakpoints": [
+    { "name": "small", "minWidth": 0, "margin": 16, "gutter": 12 },
+    { "name": "standard", "minWidth": 1920, "margin": 24, "gutter": 16 },
+    { "name": "large", "minWidth": 1921, "margin": 32, "gutter": 24 },
+    { "name": "extra-large", "minWidth": 2561, "margin": 48, "gutter": 24 }
+  ],
+  "spans": [12, 8, 6, 4, 3]
+}

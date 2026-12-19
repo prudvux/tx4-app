@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Universal Testing Machine – 3D Viewer</title>
+<style>
+  :root{color-scheme:light;--line:#dcdde0;--text:#191b1e;--muted:#4d4f50;--accent:#d20919;--hover:#f2f2f3;--tint:#fdecee;--shadow:0 6px 24px rgba(25,27,30,.10);--r-lg:16px;--r:10px}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:#fff;color:var(--text);font:14px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;overflow:hidden}
+  main{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 45%,#fff 45%,#eeeff1 100%)}
+  canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab;outline-offset:-3px}
+  .float{position:absolute;left:16px;right:16px;z-index:3;background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow)}
+  header{top:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px 10px 16px;flex-wrap:wrap}
+  .title{display:flex;align-items:center;gap:12px;min-width:0}
+  .title::before{content:"";width:5px;height:32px;border-radius:3px;background:var(--accent);flex:none}
+  h1{font-size:16px;font-weight:650;line-height:1.25}
+  header p{color:var(--muted);font-size:12px}
+  .actions{display:flex;gap:6px;align-items:center;max-width:100%;overflow-x:auto;padding:2px}
+  .sep{width:1px;height:24px;background:var(--line);margin:0 4px;flex:none}
+  button{font:inherit;color:var(--text);background:#fff;border:1px solid var(--line);border-radius:var(--r);cursor:pointer;white-space:nowrap;flex:none}
+  button:hover{background:var(--hover)}
+  button:disabled{opacity:.4;cursor:default}
+  button:focus-visible{outline:2px solid var(--text);outline-offset:1px}
+  .actions button{height:36px;min-width:36px;padding:0 12px;display:flex;align-items:center;justify-content:center;gap:6px}
+  .actions button.icon{padding:0}
+  svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  footer{bottom:16px;padding:8px}
+  #list{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+  #list button{padding:7px 14px}
+  #list button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+  #leader{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;display:none}
+  #info{position:absolute;left:0;top:0;z-index:2;width:290px;background:#fff;border:1.5px solid var(--accent);border-radius:14px;box-shadow:var(--shadow);padding:12px 40px 12px 14px;display:none}
+  #info h2{font-size:14px;margin-bottom:4px}
+  #info p{color:var(--muted);font-size:13px}
+  #close{position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:8px;font-size:18px;line-height:1}
+  #tip{position:absolute;z-index:4;pointer-events:none;background:#191b1e;color:#fff;border-radius:8px;padding:4px 10px;font-size:12px;white-space:nowrap;display:none}
+  #err{display:none;position:absolute;inset:0;place-items:center;text-align:center;padding:24px;color:var(--muted)}
+  @media (max-width:720px){
+    .float{left:8px;right:8px}
+    header{top:8px;padding:8px;gap:8px}
+    footer{bottom:8px;padding:6px}
+    h1{font-size:14px}
+    .actions{width:100%;gap:4px;flex-wrap:wrap}
+    .sep{display:none}
+    .actions button{height:34px;min-width:32px;padding:0 8px;font-size:13px}
+    .actions button.icon{padding:0}
+    #list{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;padding:2px}
+    #info{width:min(290px,calc(100% - 24px))}
+  }
+</style>
+</head>
+<body>
+<main id="stage">
+  <canvas id="c" tabindex="0" aria-label="3D machine view. Drag or use arrow keys to rotate, scroll or plus and minus to zoom, Escape to show all."></canvas>
+  <header class="float" id="head">
+    <div class="title"><div><h1>Universal Testing Machine</h1><p>Material Testing System 2020 · dummy model</p></div></div>
+    <div class="actions" role="toolbar" aria-label="View controls">
+      <button id="front">Front</button>
+      <button id="iso">3/4</button>
+      <button id="side">Side</button>
+      <span class="sep"></span>
+      <button id="rotl" class="icon" aria-label="Rotate left" title="Rotate left"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6"/><path d="M5 10a8 8 0 1 1-1 5"/></svg></button>
+      <button id="rotr" class="icon" aria-label="Rotate right" title="Rotate right"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4v6h-6"/><path d="M19 10a8 8 0 1 0 1 5"/></svg></button>
+      <button id="zin" class="icon" aria-label="Zoom in" title="Zoom in"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M8 11h6M11 8v6"/></svg></button>
+      <button id="zout" class="icon" aria-label="Zoom out" title="Zoom out"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M8 11h6"/></svg></button>
+      <span class="sep"></span>
+      <button id="all" disabled>Show all</button>
+    </div>
+  </header>
+  <svg id="leader" aria-hidden="true">
+    <defs><marker id="head-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d20919"/></marker></defs>
+    <line id="line" stroke="#d20919" stroke-width="2" marker-end="url(#head-arrow)"/>
+  </svg>
+  <div id="info" aria-live="polite">
+    <h2 id="iname"></h2><p id="idesc"></p>
+    <button id="close" aria-label="Close">×</button>
+  </div>
+  <footer class="float" id="foot"><ul id="list" aria-label="Machine components"></ul></footer>
+  <div id="tip"></div>
+  <div id="err">The 3D view could not start. It needs WebGL and access to cdnjs.cloudflare.com.</div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+const $ = id => document.getElementById(id);
+const canvas = $('c'), stage = $('stage');
+let renderer;
+try { renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true}); }
+catch(e){ $('err').style.display='grid'; return; }
+renderer.setPixelRatio(Math.min(devicePixelRatio||1, 2));
+renderer.outputEncoding = THREE.sRGBEncoding;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 200);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x3a3d44, 0.45));
+const key = new THREE.DirectionalLight(0xfff6ea, 0.6); key.position.set(5,14,9);
+key.target.position.set(0,5,0); scene.add(key.target);
+key.castShadow = true; key.shadow.mapSize.set(2048,2048);
+key.shadow.bias = -0.0004; key.shadow.normalBias = 0.02; key.shadow.radius = 3;
+Object.assign(key.shadow.camera, {left:-8, right:8, top:9, bottom:-9, near:1, far:32});
+scene.add(key);
+const fill = new THREE.DirectionalLight(0xdde6ff, 0.18); fill.position.set(-8,3,4); scene.add(fill);
+const back = new THREE.DirectionalLight(0xffffff, 0.2); back.position.set(0,6,-9); scene.add(back);
+
+/* studio surroundings, so that metal and paint have something to reflect */
+(function(){
+  const room = new THREE.Scene();
+  const panel = (w,h,d,x,y,z,level,side) => {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w,h,d), new THREE.MeshBasicMaterial({side:side||THREE.FrontSide}));
+    m.material.color.setScalar(level); m.position.set(x,y,z); room.add(m);
+  };
+  panel(20,20,20, 0,0,0, .32, THREE.BackSide);
+  panel(10,.2,10, 0,9.6,0, 2.2);     // ceiling softbox
+  panel(.2,12,4, -9.6,1,3, 1.6);     // left strip light
+  panel(.2,12,2, 9.6,1,-2, 1.1);     // right strip light
+  panel(6,6,.2, 3,3,9.6, .9);        // front bounce
+  panel(20,.2,20, 0,-9.6,0, .16);    // floor
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(room, 0.04).texture;
+  pmrem.dispose();
+})();
+
+/* ---------- materials ---------- */
+function mat(hex, metal=0.2, rough=0.55, extra={}){
+  const m = new THREE.MeshStandardMaterial(Object.assign({metalness:metal, roughness:rough}, extra));
+  m.color.setHex(hex).convertSRGBToLinear();
+  return m;
+}
+const M = {
+  beige: mat(0xd6cdbb,.55,.36), dark: mat(0x45474a,.35,.5), black: mat(0x191b1e,.2,.6),
+  red: mat(0xd20919,.15,.45), steel: mat(0xb9bdc1,.7,.35), steelD: mat(0x7d8287,.75,.35),
+  chrome: mat(0xd9dde0,.8,.22), yellow: mat(0xf4c20d,.1,.5), green: mat(0x4e9d62,.1,.45),
+  lime: mat(0x9bb56a,.1,.45), white: mat(0xeeeeee,0,.6), screen: mat(0x5c6f78,.1,.25),
+  glass: mat(0xaecbe0,0,.1,{transparent:true,opacity:.06,depthWrite:false,side:THREE.DoubleSide})
+};
+const ghost = mat(0x8d9096,0,1,{transparent:true,opacity:.13,depthWrite:false});
+
+/* fine grain of powder-coated paint */
+const grain = (function(){
+  const c = document.createElement('canvas'); c.width = c.height = 256;
+  const g = c.getContext('2d'), img = g.createImageData(256,256);
+  for(let i=0;i<img.data.length;i+=4){
+    img.data[i] = img.data[i+1] = img.data[i+2] = 100+Math.random()*155; img.data[i+3] = 255;
+  }
+  g.putImageData(img,0,0);
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1.5,1.5); t.anisotropy = 8;
+  return t;
+})();
+[M.dark].forEach(m=>{ m.bumpMap = grain; m.bumpScale = .004; });
+
+/* ---------- geometry helpers (coordinates follow the reference drawing, in px) ---------- */
+const X = px => (px-627)/100, Y = py => (1200-py)/100, S = v => v/100;
+let parts = [], current;
+function part(id, name, desc){
+  const g = new THREE.Group(); g.userData.id = id;
+  scene.add(g); current = {id,name,desc,group:g}; parts.push(current); return g;
+}
+function add(geo, material, x, y, z){
+  const m = new THREE.Mesh(geo, material);
+  m.position.set(x,y,z); m.userData.base = material; m.userData.id = current.id;
+  m.userData.cast = !material.transparent && !material.isMeshBasicMaterial;
+  m.castShadow = m.userData.cast; m.receiveShadow = !material.transparent;
+  current.group.add(m); return m;
+}
+/* box with chamfered edges, which catch the light like machined or folded metal */
+function chamfered(w,h,d){
+  const r = Math.min(.022, Math.min(w,h,d)*.22);
+  if(Math.min(w,h,d) < .05) return new THREE.BoxGeometry(w,h,d);
+  const x = w/2-r, y = h/2-r, s = new THREE.Shape();
+  s.moveTo(-x,-y); s.lineTo(x,-y); s.lineTo(x,y); s.lineTo(-x,y); s.closePath();
+  const g = new THREE.ExtrudeGeometry(s,{depth:d-2*r, bevelThickness:r, bevelSize:r, bevelSegments:1});
+  g.translate(0,0,r-d/2);
+  return g;
+}
+/* box from drawing rectangle, depth d and centre z (px) */
+function box(x1,y1,x2,y2,d,z,material){
+  return add(chamfered(S(x2-x1), S(y2-y1), S(d)), material, X((x1+x2)/2), Y((y1+y2)/2), S(z));
+}
+/* cylinder along axis 'x', 'y' or 'z' */
+function cyl(px,py,z,r,len,axis,material,seg=28){
+  const m = add(new THREE.CylinderGeometry(S(r),S(r),S(len),seg), material, X(px), Y(py), S(z));
+  if(axis==='x') m.rotation.z = Math.PI/2;
+  if(axis==='z') m.rotation.x = Math.PI/2;
+  return m;
+}
+function label(text, w, h, bg, fg, font){
+  const c = document.createElement('canvas'); c.width=w; c.height=h;
+  const g = c.getContext('2d');
+  g.fillStyle=bg; g.fillRect(0,0,w,h); g.fillStyle=fg; g.font=font;
+  g.textAlign='center'; g.textBaseline='middle'; g.fillText(text,w/2,h/2);
+  const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = 8;
+  return new THREE.MeshBasicMaterial({map:t});
+}
+
+/* socket-head screw facing the front; z is the surface it sits on */
+function bolt(px,py,z,r=4.5){
+  cyl(px,py,z+1,r,2,'z',M.steel,20);
+  cyl(px,py,z+2.2,r*.45,.6,'z',M.black,6);
+}
+/* slot running down an aluminium profile; z is the face it is cut into */
+function groove(px,y1,y2,z){ box(px-2,y1,px+2,y2,.8,z,M.steelD); }
+/* cable or hose through [x,y,z] drawing points */
+function cable(points, r, material=M.black){
+  const c = new THREE.CatmullRomCurve3(points.map(([x,y,z])=>new THREE.Vector3(X(x),Y(y),S(z))));
+  return add(new THREE.TubeGeometry(c,48,S(r),8,false), material, 0,0,0);
+}
+
+/* ---------- components ---------- */
+part('frame','Load frame','Two vertical columns and the top beam. It takes the reaction force so the load stays in line with the specimen.');
+box(437,62,510,783,70,0,M.beige);           // left column
+box(750,62,773,783,40,-22,M.beige);
+box(773,62,803,783,70,0,M.dark);            // right column
+box(803,62,825,783,70,0,M.beige);
+box(431,28,826,62,86,0,M.dark);             // top beam
+box(510,62,750,72,50,0,M.beige);
+box(457,88,489,760,3,36.5,M.red);           // red name strip
+const strip = add(new THREE.PlaneGeometry(S(90),S(30)), label('Z010',270,90,'#d20919','#ffffff','500 62px system-ui,sans-serif'), X(473), Y(125), S(38.4));
+strip.rotation.z = Math.PI/2;
+[446,499].forEach(px=>groove(px,66,780,35));
+[782,814].forEach(px=>groove(px,66,780,35));
+[-14,14].forEach(z=>box(824.6,66,825.8,780,4,z,M.steelD));
+box(510,72,532,783,22,0,M.black);                       // bellows over the drive
+for(let py=75; py<778; py+=9) box(510,py,542,py+5,32,4,M.black);
+box(744,66,751,780,3,34,M.steel);                       // position scale
+for(let py=72; py<776; py+=11) cyl(747.5,py,35.6,1.8,.6,'z',M.black,10);
+[195,640].forEach(py=>{ cyl(747.5,py,39,7,8,'z',M.black,20); cyl(747.5,py,44,4,3,'z',M.dark,20); });
+[448,498,762,810].forEach(px=>bolt(px,45,43,6));
+
+part('screw','Lead screw','Threaded drive spindle that moves the crosshead up and down with controlled speed and position.');
+cyl(761,422,6,7,720,'y',M.steelD);
+class Thread extends THREE.Curve {
+  getPoint(t, out=new THREE.Vector3()){
+    const py = 70+708*t, turn = 2*Math.PI*708*t/9;
+    return out.set(X(761)+S(7.6)*Math.cos(turn), Y(py), S(6)+S(7.6)*Math.sin(turn));
+  }
+}
+add(new THREE.TubeGeometry(new Thread(),1900,S(1.9),6,false), M.chrome, 0,0,0);
+[76,772].forEach(py=>{ cyl(761,py,6,13,12,'y',M.steel); cyl(761,py,6,15,4,'y',M.steelD); });
+
+part('crosshead','Crosshead','The moving beam that applies tension or compression to the specimen through the load string.');
+box(508,445,752,485,76,0,M.dark);
+box(748,455,771,483,36,24,M.steelD);
+const tri = new THREE.Shape();
+tri.moveTo(-.14,-.1); tri.lineTo(.14,-.1); tri.lineTo(0,.14); tri.closePath();
+add(new THREE.ShapeGeometry(tri), M.yellow, X(629), Y(466), S(38.6));
+box(627.5,460,630.5,470,1,39,M.black); box(627.5,472,630.5,475,1,39,M.black);
+[519,541,719,741].forEach(px=>[455,475].forEach(py=>bolt(px,py,38)));
+[443,487].forEach(py=>cyl(761,py,6,15,8,'y',M.steel));   // drive nut flanges
+
+part('loadcell','Load cell','Force sensor mounted under the crosshead. Tare it (set to zero) before a test.');
+box(586,484,674,494,66,0,M.steelD);
+cyl(630,502,0,34,17,'y',M.red,40);
+cyl(630,512,0,38,6,'y',M.steel,40);
+cyl(666,502,10,5,10,'x',M.steel,16);   // signal connector and lead
+cable([[670,502,10],[700,514,22],[728,515,4],[742,500,-20],[752,470,-30]], 2.2);
+
+function grip(top){
+  const f = py => top ? py : 1288-py;       // mirror about the specimen centre
+  const b = (x1,a,x2,c,d,z,m) => box(x1,Math.min(f(a),f(c)),x2,Math.max(f(a),f(c)),d,z,m);
+  b(617,515,643,533,30,0,M.steelD);
+  cyl(630,f(526),16,5,4,'z',M.chrome);
+  b(621,533,639,546,22,0,M.chrome);
+  b(586,545,624,606,52,0,M.steel);          // left jaw body
+  b(636,545,674,606,52,0,M.steel);          // right jaw body
+  b(624,548,636,600,30,-12,M.steelD);
+  b(622,566,628,605,24,10,M.dark);          // jaw inserts
+  b(632,566,638,605,24,10,M.dark);
+  b(582,541,625,546,58,0,M.chrome); b(635,541,678,546,58,0,M.chrome);   // end plates
+  b(582,605,625,610,58,0,M.chrome); b(635,605,678,610,58,0,M.chrome);
+  cyl(581,f(575),0,17,10,'x',M.chrome); cyl(573,f(575),0,10,7,'x',M.steelD);
+  cyl(660,f(575),29,17,5,'z',M.steel);
+  cyl(660,f(575),36,13,12,'z',M.chrome,6);              // hex clamping nut
+  cyl(660,f(575),43,7,3,'z',M.black,20);
+  [596,664].forEach(px=>[554,597].forEach(py=>bolt(px,f(py),26)));
+  for(let py=569; py<=603; py+=4)                        // serrated jaw faces
+    [622,632].forEach(px=>b(px,py,px+6,py+1.6,2,22.5,M.steel));
+}
+part('upper','Upper grip','Clamps the top end of the specimen and passes the force on to the load cell.'); grip(true);
+part('lower','Lower grip','Fixed grip on the machine base that holds the bottom end of the specimen.'); grip(false);
+box(621,757,639,769,30,0,M.steelD); cyl(630,775,0,19,13,'y',M.steel);
+
+part('specimen','Specimen','The sample under test: a flat dog-bone shape that is pulled until the end-of-test criterion is reached.');
+const sp = new THREE.Shape(), a=.045, n=.018, h=.67;
+sp.moveTo(-a,-h); sp.lineTo(a,-h); sp.lineTo(a,-.46); sp.quadraticCurveTo(n,-.40,n,-.30);
+sp.lineTo(n,.30); sp.quadraticCurveTo(n,.40,a,.46); sp.lineTo(a,h); sp.lineTo(-a,h);
+sp.lineTo(-a,.46); sp.quadraticCurveTo(-n,.40,-n,.30); sp.lineTo(-n,-.30);
+sp.quadraticCurveTo(-n,-.40,-a,-.46); sp.closePath();
+add(new THREE.ExtrudeGeometry(sp,{depth:.05,bevelEnabled:false}), M.chrome, X(630), Y(642), S(8));
+
+part('extenso','Extensometer','Clips directly onto the specimen and measures its strain, independently of crosshead travel.');
+(function(){
+  const red = mat(0xa3262c,.2,.48);
+  /* sensor housing with a rounded top corner */
+  const h = new THREE.Shape(), P=(x,y)=>[X(x)-X(694),Y(y)-Y(666)];
+  h.moveTo(...P(694,665)); h.lineTo(...P(694,617));
+  h.quadraticCurveTo(...P(695,611), ...P(702,611));
+  h.bezierCurveTo(...P(728,612), ...P(749,618), ...P(749,630));
+  h.lineTo(...P(749,660)); h.quadraticCurveTo(...P(749,665), ...P(743,665));
+  h.closePath();
+  add(new THREE.ExtrudeGeometry(h,{depth:.24,bevelEnabled:true,bevelThickness:.025,bevelSize:.02,bevelOffset:-.02,bevelSegments:3,curveSegments:24}), red, X(694), Y(666), S(-2));
+  [710,731].forEach(px=>bolt(px,660,24.5,2.2));
+  box(708,666,736,672,20,10,M.black);
+  /* two arms, each a pair of guide rods ending in a red clip on the specimen */
+  [[613,620,616.5],[668,674,671]].forEach(([a,b,mid])=>{
+    [a,b].forEach(py=>cyl(663,py,19,1.3,70,'x',M.steelD,14));
+    box(692,a-3,699,b+3,9,19,M.chrome);
+    box(626,mid-4.5,635,mid+4.5,9,19,M.chrome);
+    cyl(622.5,mid,18,4.6,7,'x',red,24);                   // clip pad
+    cyl(630,mid,24,2,2,'z',M.black,12);
+  });
+  /* clamp brackets */
+  box(636,611,653,625,8,22,M.black);
+  box(652,621.5,695,626,6,17,M.black);
+  box(649,625,654,643,6,22,M.black);
+  box(639,665,653,676,8,22,M.black);
+  box(638.5,640,645.5,667,7,23,M.black);
+  [[640,615],[649,621],[642,670],[649,670]].forEach(([px,py])=>cyl(px,py,26.5,1.6,1.5,'z',M.chrome,12));
+  /* gauge-length setting knob and pin */
+  cyl(630,641,20,5.5,6,'z',M.chrome); cyl(630,641,24,3,3,'z',M.black);
+  cyl(642,641,20,1.8,18,'x',M.steel,14);
+  cyl(649,636,26,2.2,7,'x',M.white,14);
+})();
+
+part('remote','Remote control','Handheld unit for jogging the crosshead and starting or stopping machine movements close to the test area.');
+function pill(x1,y1,x2,y2,r,depth,z,material){
+  const w=S(x2-x1)/2, hh=S(y2-y1)/2, k=S(r), s=new THREE.Shape();
+  s.moveTo(-w+k,-hh); s.lineTo(w-k,-hh); s.quadraticCurveTo(w,-hh,w,-hh+k);
+  s.lineTo(w,hh-k); s.quadraticCurveTo(w,hh,w-k,hh); s.lineTo(-w+k,hh);
+  s.quadraticCurveTo(-w,hh,-w,hh-k); s.lineTo(-w,-hh+k); s.quadraticCurveTo(-w,-hh,-w+k,-hh);
+  add(new THREE.ExtrudeGeometry(s,{depth:S(depth),bevelEnabled:false}), material, X((x1+x2)/2), Y((y1+y2)/2), S(z));
+}
+function handset(half, depth, z, material){
+  const s = new THREE.Shape(), P=(x,y)=>[X(x)-X(796),Y(y)-Y(368)];
+  const k = half/27;
+  s.moveTo(...P(796-24*k,292+(27-half)));
+  s.quadraticCurveTo(...P(796,283+(27-half)), ...P(796+24*k,292+(27-half)));
+  s.bezierCurveTo(...P(796+31*k,330), ...P(796+15*k,365), ...P(796+22*k,405));
+  s.quadraticCurveTo(...P(796+29*k,448-(27-half)), ...P(796,449-(27-half)));
+  s.quadraticCurveTo(...P(796-29*k,448-(27-half)), ...P(796-22*k,405));
+  s.bezierCurveTo(...P(796-15*k,365), ...P(796-31*k,330), ...P(796-24*k,292+(27-half)));
+  add(new THREE.ExtrudeGeometry(s,{depth:S(depth),bevelEnabled:true,bevelThickness:.025,bevelSize:.02,bevelSegments:2,curveSegments:20}), material, X(796), Y(368), S(z));
+}
+box(778,330,814,420,14,40,M.dark);                      // holder on the column
+handset(29,14,45,M.black);
+handset(24,3,61,M.steel);
+box(779,299,813,344,2,66,M.black);
+add(new THREE.PlaneGeometry(S(29),S(39)), label('Zero force',232,312,'#8fa3b3','#191b1e','500 40px system-ui,sans-serif'), X(796), Y(321.5), S(67.2));
+[783,791,801,809].forEach(px=>cyl(px,352,66,3,2,'z',M.white,12));
+cyl(796,377,66,15,3,'z',M.white); cyl(796,377,68,6,3,'z',M.steelD);
+[[0,-11],[0,11],[-11,0],[11,0]].forEach(([dx,dy])=>cyl(796+dx,377+dy,68,2.2,2,'z',M.black,10));
+box(784,399,808,410,3,66,M.red);
+cyl(796,429,66,14,3,'z',M.yellow); cyl(796,429,71,10,8,'z',M.red);
+cable([[796,450,45],[802,486,55],[822,500,62],[846,478,66],[854,455,60]], 3);
+
+part('panel','Control panel','Side-mounted electronics cabinet with the operating buttons, emergency stop and main switch.');
+box(826,300,1025,792,80,32,M.beige);                    // cabinet
+box(828,305,854,787,4,73,M.dark);                       // button strip
+box(1025,330,1058,772,56,22,M.dark);                    // rear housing
+const sideName = add(new THREE.PlaneGeometry(S(190),S(26)), label('testControl II',760,104,'#4d4f50','#ffffff','400 76px system-ui,sans-serif'), X(1042), Y(455), S(50.4));
+sideName.rotation.z = Math.PI/2;
+for(let py=655; py<755; py+=11) box(1031,py,1052,py+5,1,50,M.black);    // cooling slots
+[[425,'▸'],[451,'○'],[477,'■'],[514,'↑'],[540,'↓']].forEach(([py])=>{
+  cyl(841,py,76,10,3,'z',M.steel); cyl(841,py,78,7.5,3,'z',M.white); box(838,py-1,844,py+1,1,80,M.black);
+});
+cyl(841,575,76,2,2,'z',M.white,8);
+[610,636].forEach(py=>{ cyl(841,py,76,10,3,'z',M.steel); cyl(841,py,78,7.5,4,'z',M.steelD); });
+cyl(841,672,76,12,3,'z',M.yellow); cyl(841,672,80,7,6,'z',M.red); cyl(841,672,85,11,6,'z',M.red);  // emergency stop
+[705,732].forEach(py=>{ cyl(841,py,76,10,3,'z',M.steel); cyl(841,py,78,7.5,4,'z',M.lime); });
+cyl(841,765,76,9,3,'z',M.steel); box(839,757,843,770,9,79,M.black);
+cyl(985,745,75,23,6,'z',M.black); box(979,725,991,765,14,82,M.black);   // main switch
+
+part('guard','Safety door','Hinged guard that closes off the test area while a test runs. Shown here swung open to the left.');
+box(278,55,312,788,34,34,M.beige);
+box(276,53,314,61,38,34,M.dark); box(276,782,314,790,38,34,M.dark);
+box(312,63,432,86,22,34,M.dark); box(312,759,432,783,22,34,M.dark);
+[[430,63,505,87],[433,759,505,783]].forEach(([x1,y1,x2,y2])=>{
+  box(x1,y1,x2,y2,14,45,M.dark);
+  [x1+11,x2-18].forEach(px=>cyl(px,(y1+y2)/2,53,5,3,'z',M.chrome,16));
+});
+box(312,86,432,759,3,34,M.glass);
+groove(295,62,780,51);
+[130,700].forEach(py=>{ cyl(434,py,45,6,44,'y',M.steel,20); cyl(434,py,45,7,3,'y',M.black,20); });
+[70,775].forEach(py=>[288,302].forEach(px=>bolt(px,py,53,3.5)));
+
+part('base','Base and stand','Lower platen beams, support legs and levelling feet that carry the frame at a comfortable working height.');
+box(438,783,822,813,92,0,M.dark);
+box(438,815,822,845,80,0,M.dark);
+box(438,813,822,815,70,0,M.steelD);
+function foot(cx){
+  const s = new THREE.Shape();                           // side profile: (depth, height)
+  [[-1.25,0],[1.6,0],[1.6,.2],[.2,.48],[-.55,.48],[-1.25,.2]].forEach(([z,y],i)=> i ? s.lineTo(z,y) : s.moveTo(z,y));
+  s.closePath();
+  const m = add(new THREE.ExtrudeGeometry(s,{depth:.66,bevelEnabled:true,bevelThickness:.03,bevelSize:.025,bevelOffset:-.025,bevelSegments:2}), M.dark, X(cx)+.33, Y(1227)+.025, 0);
+  m.rotation.y = -Math.PI/2;
+  cyl(cx,1202,128,13,4,'y',M.black,24);
+}
+[[398,446],[815,863]].forEach(([x1,x2])=>{
+  box(x1,318,x2,1180,56,-16,M.beige);
+  box(x1-1,303,x2+1,318,58,-16,M.dark);
+  [x1+12,x2-12].forEach(px=>groove(px,320,1176,12));
+  [-32,0].forEach(z=>box(x2-.2,320,x2+.8,1176,4,z,M.steelD));
+  foot((x1+x2)/2);
+});
+[452,520,740,808].forEach(px=>[798,830].forEach(py=>bolt(px,py,py<815?46:40,5)));
+const floor = new THREE.Group(); floor.position.y = Y(1227); scene.add(floor);
+(function(){
+  const c = document.createElement('canvas'); c.width = c.height = 256;
+  const g = c.getContext('2d'), fade = g.createRadialGradient(128,128,0,128,128,128);
+  fade.addColorStop(0,'rgba(25,27,30,.28)'); fade.addColorStop(.6,'rgba(25,27,30,.12)'); fade.addColorStop(1,'rgba(25,27,30,0)');
+  g.fillStyle = fade; g.fillRect(0,0,256,256);
+  const soft = new THREE.Mesh(new THREE.PlaneGeometry(10.4,4.4), new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false}));
+  const cast = new THREE.Mesh(new THREE.CircleGeometry(6.5,64), new THREE.ShadowMaterial({opacity:.06,depthWrite:false}));
+  cast.receiveShadow = true;
+  [soft,cast].forEach(m=>{ m.rotation.x = -Math.PI/2; floor.add(m); });
+  cast.position.y = .002;
+})();
+
+/* ---------- camera ---------- */
+const view = {theta:.42, phi:1.45, radius:30, target:new THREE.Vector3(0,6,0)};
+const goal = {theta:.42, phi:1.45, radius:30, target:new THREE.Vector3(0,6,0)};
+const allBox = new THREE.Box3(); parts.forEach(p=>allBox.expandByObject(p.group));
+let selected = null, hovered = null;
+
+/* free area between the floating header and footer */
+function area(){
+  const w = stage.clientWidth, h = stage.clientHeight;
+  const top = $('head').offsetTop + $('head').offsetHeight, bottom = $('foot').offsetTop;
+  return {w, h, top, bottom, free:Math.max(bottom-top, 120), narrow:w<=720};
+}
+const shift = {x:0,y:0}, shiftGoal = {x:0,y:0};
+function frameBox(b, pad){
+  const A = area(), size = b.getSize(new THREE.Vector3());
+  b.getCenter(goal.target);
+  const tan = Math.tan(THREE.MathUtils.degToRad(camera.fov/2));
+  const wide = Math.max(size.x, size.z*.8);
+  /* leave room for the callout: beside the part on wide screens, under it on phones */
+  const sideRoom = selected && !A.narrow ? 300 : 0;
+  const lowRoom = selected && A.narrow ? Math.min(150, A.free*.3) : 0;
+  const usableH = A.free - lowRoom, usableW = A.w - sideRoom;
+  goal.radius = Math.max(size.y*A.h/(2*tan*usableH), wide*A.h/(2*tan*usableW))*pad + size.z/2;
+  goal.radius = Math.max(goal.radius, 4.5);
+  shiftGoal.x = sideRoom/2;
+  shiftGoal.y = A.h/2 - (A.top + usableH/2);
+}
+function reframe(){
+  if(selected){
+    const small = ['loadcell','upper','lower','specimen','extenso','crosshead','remote'].includes(selected);
+    frameBox(new THREE.Box3().setFromObject(parts.find(p=>p.id===selected).group), selected==='extenso' ? 3 : small?1.9:1.15);
+  } else frameBox(allBox, 1.08);
+}
+function setAngle(theta, phi=1.45){
+  goal.theta = theta + Math.round((view.theta-theta)/(2*Math.PI))*2*Math.PI;
+  goal.phi = phi;
+}
+
+/* ---------- callout ---------- */
+const anchors = {
+  frame:[788,200,36],
+  screw:[761,350,10],
+  crosshead:[560,465,39],
+  loadcell:[630,502,34],
+  upper:[660,575,27],
+  lower:[660,712,27],
+  specimen:[630,642,11],
+  extenso:[730,632,23],
+  remote:[796,320,61],
+  panel:[950,420,73],
+  guard:[295,400,52],
+  base:[421,950,7]
+};
+const info = $('info'), leader = $('leader'), line = $('line'), v = new THREE.Vector3();
+const clamp = THREE.MathUtils.clamp;
+function project(x,y,z,A){
+  v.set(x,y,z).project(camera);
+  return {x:(v.x+1)/2*A.w, y:(1-v.y)/2*A.h};
+}
+function placeCallout(){
+  if(!selected) return;
+  const A = area(), [px,py,pz] = anchors[selected];
+  const tip = project(X(px),Y(py),S(pz),A);
+  const b = new THREE.Box3().setFromObject(parts.find(p=>p.id===selected).group);
+  let l=1e9, r=-1e9, t=1e9, d=-1e9;
+  for(let i=0;i<8;i++){
+    const q = project(i&1?b.max.x:b.min.x, i&2?b.max.y:b.min.y, i&4?b.max.z:b.min.z, A);
+    l=Math.min(l,q.x); r=Math.max(r,q.x); t=Math.min(t,q.y); d=Math.max(d,q.y);
+  }
+  const w = info.offsetWidth, h = info.offsetHeight, gap = 56, m = 12;
+  const minY = A.top+8, maxY = Math.max(minY, A.bottom-h-8);
+  let x, y, from;
+  if(!A.narrow){
+    const right = r+gap+w <= A.w-m || (l-gap-w < m && tip.x < A.w/2);
+    x = clamp(right ? r+gap : l-gap-w, m, A.w-w-m);
+    y = clamp(tip.y-h/2-40, minY, maxY);
+    from = {x: right ? x : x+w, y: y+h/2};
+  } else {
+    x = clamp(tip.x-w/2, m, A.w-w-m);
+    const below = d+36 <= maxY || tip.y-A.top < A.bottom-tip.y;
+    y = clamp(below ? d+36 : t-36-h, minY, maxY);
+    from = {x: clamp(tip.x, x+24, x+w-24), y: y>tip.y ? y : y+h};
+  }
+  info.style.transform = 'translate('+Math.round(x)+'px,'+Math.round(y)+'px)';
+  line.setAttribute('x1',from.x); line.setAttribute('y1',from.y);
+  line.setAttribute('x2',tip.x); line.setAttribute('y2',tip.y);
+  const covered = tip.x>x && tip.x<x+w && tip.y>y && tip.y<y+h;
+  const offscreen = tip.x<0 || tip.x>A.w || tip.y<A.top || tip.y>A.bottom;
+  leader.style.display = covered||offscreen ? 'none' : 'block';
+}
+
+/* ---------- selection ---------- */
+function select(id){
+  selected = id;
+  parts.forEach(p=>{
+    const on = !id || p.id===id || (id==='extenso' && p.id==='specimen');   // clips need the specimen
+    p.group.children.slice().forEach(m=>{
+      if(!m.isMesh) return;
+      m.material = on ? m.userData.base : ghost;
+      m.renderOrder = on ? 0 : 1;
+      m.castShadow = on && m.userData.cast; m.receiveShadow = on && !m.userData.base.transparent;
+    });
+  });
+  floor.visible = !id;
+  document.querySelectorAll('#list button').forEach(b=>{
+    const on = b.dataset.id===id;
+    b.setAttribute('aria-pressed', on);
+    if(on) b.scrollIntoView({block:'nearest',inline:'nearest'});
+  });
+  const p = parts.find(q=>q.id===id);
+  info.style.display = p ? 'block' : 'none';
+  leader.style.display = 'none';
+  if(p){ $('iname').textContent = p.name; $('idesc').textContent = p.desc; }
+  $('all').disabled = !id;
+  reframe();
+}
+parts.forEach(p=>{
+  const li = document.createElement('li'), b = document.createElement('button');
+  b.dataset.id = p.id; b.setAttribute('aria-pressed','false');
+  b.textContent = p.name;
+  b.onclick = ()=>select(selected===p.id ? null : p.id);
+  li.appendChild(b); $('list').appendChild(li);
+});
+$('all').onclick = $('close').onclick = ()=>select(null);
+$('front').onclick = ()=>{setAngle(0,1.5708); reframe();};
+$('iso').onclick = ()=>{setAngle(.6,1.35); reframe();};
+$('side').onclick = ()=>{setAngle(1.5708,1.5); reframe();};
+$('rotl').onclick = ()=>goal.theta -= Math.PI/8;
+$('rotr').onclick = ()=>goal.theta += Math.PI/8;
+$('zin').onclick = ()=>zoom(.8);
+$('zout').onclick = ()=>zoom(1.25);
+
+/* ---------- pointer, wheel, keyboard ---------- */
+const ray = new THREE.Raycaster(), mouse = new THREE.Vector2();
+function pick(e){
+  const r = canvas.getBoundingClientRect();
+  mouse.set((e.clientX-r.left)/r.width*2-1, -(e.clientY-r.top)/r.height*2+1);
+  ray.setFromCamera(mouse, camera);
+  const hits = ray.intersectObjects(parts.map(p=>p.group), true).filter(h=>h.object.userData.base!==M.glass);
+  if(!hits.length) return null;
+  // the selected part stays clickable even behind ghosted parts
+  const own = selected && hits.find(h=>h.object.userData.id===selected);
+  return (own||hits[0]).object.userData.id;
+}
+const pointers = new Map(); let moved = 0, pinch = 0;
+const zoom = f => goal.radius = THREE.MathUtils.clamp(goal.radius*f, 3, 70);
+const rotate = (dx,dy) => { goal.theta -= dx; goal.phi = THREE.MathUtils.clamp(goal.phi-dy, .35, 1.75); };
+canvas.addEventListener('pointerdown', e=>{
+  canvas.setPointerCapture(e.pointerId);
+  if(!pointers.size) moved = 0; else moved = 99;
+  pointers.set(e.pointerId, [e.clientX,e.clientY]); pinch = 0;
+});
+canvas.addEventListener('pointermove', e=>{
+  const prev = pointers.get(e.pointerId);
+  if(!prev){
+    hovered = pick(e);
+    const tip = $('tip');
+    if(hovered){
+      const r = stage.getBoundingClientRect();
+      tip.textContent = parts.find(p=>p.id===hovered).name;
+      tip.style.display='block';
+      tip.style.left = Math.min(e.clientX-r.left+14, r.width-tip.offsetWidth-4)+'px';
+      tip.style.top = (e.clientY-r.top+14)+'px';
+    } else tip.style.display='none';
+    canvas.style.cursor = hovered ? 'pointer' : 'grab';
+    return;
+  }
+  const dx = e.clientX-prev[0], dy = e.clientY-prev[1];
+  pointers.set(e.pointerId, [e.clientX,e.clientY]);
+  moved += Math.abs(dx)+Math.abs(dy);
+  $('tip').style.display='none';
+  if(pointers.size===2){
+    const [p,q] = [...pointers.values()], d = Math.hypot(p[0]-q[0],p[1]-q[1]);
+    if(pinch) zoom(pinch/d);
+    pinch = d;
+  } else rotate(dx*.007, dy*.005);
+});
+canvas.addEventListener('pointerup', e=>{
+  pointers.delete(e.pointerId);
+  if(!pointers.size && moved<6) select(pick(e));
+});
+canvas.addEventListener('pointercancel', e=>pointers.delete(e.pointerId));
+canvas.addEventListener('pointerleave', ()=>$('tip').style.display='none');
+canvas.addEventListener('wheel', e=>{e.preventDefault(); zoom(Math.exp(e.deltaY*.001));}, {passive:false});
+addEventListener('keydown', e=>{
+  if(e.key==='Escape') select(null);
+  if(document.activeElement!==canvas) return;
+  const k = {ArrowLeft:[.15,0],ArrowRight:[-.15,0],ArrowUp:[0,.1],ArrowDown:[0,-.1]}[e.key];
+  if(k){ e.preventDefault(); rotate(...k); }
+  if(e.key==='+'||e.key==='=') zoom(.85);
+  if(e.key==='-') zoom(1.18);
+});
+
+/* ---------- loop ---------- */
+function resize(){
+  const w = stage.clientWidth, h = stage.clientHeight;
+  renderer.setSize(w,h,false); camera.aspect = w/h; camera.updateProjectionMatrix(); reframe();
+}
+const watcher = new ResizeObserver(resize);
+[stage,$('head'),$('foot')].forEach(el=>watcher.observe(el));
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+select(null); resize();
+view.radius = goal.radius; view.target.copy(goal.target); Object.assign(shift, shiftGoal);
+(function tick(){
+  const k = still ? 1 : .12;
+  view.theta += (goal.theta-view.theta)*k;
+  view.phi += (goal.phi-view.phi)*k;
+  view.radius += (goal.radius-view.radius)*k;
+  view.target.lerp(goal.target,k);
+  const s = Math.sin(view.phi)*view.radius;
+  camera.position.set(view.target.x+s*Math.sin(view.theta), view.target.y+Math.cos(view.phi)*view.radius, view.target.z+s*Math.cos(view.theta));
+  camera.lookAt(view.target);
+  shift.x += (shiftGoal.x-shift.x)*k; shift.y += (shiftGoal.y-shift.y)*k;
+  camera.setViewOffset(stage.clientWidth, stage.clientHeight, shift.x, shift.y, stage.clientWidth, stage.clientHeight);
+  camera.updateMatrixWorld();
+  renderer.render(scene,camera);
+  placeCallout();
+  requestAnimationFrame(tick);
+})();
+})();
+</script>
+</body>
+</html>

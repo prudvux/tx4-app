@@ -1,0 +1,128 @@
+.tooltip {
+  position: relative;
+  display: inline-flex;
+}
+
+/*
+ * The padding is the 8px gap to the trigger, with the 5px arrow inside it. It is
+ * part of the tooltip, so the pointer can move across onto the text.
+ */
+.tooltip__popup {
+  position: absolute;
+  z-index: 20;
+  width: max-content;
+  max-width: 240px; /* The design's limit; no token. */
+  --tooltip-offset: 8px;
+}
+
+.tooltip__popup[hidden] {
+  display: none;
+}
+
+.tooltip__text {
+  display: block;
+  /* 8px, less 1px above: Segoe UI draws its letters below the middle. */
+  padding: 7px var(--spacing-150) 9px;
+  border-radius: var(--radius-medium);
+  background: var(--tooltip-background);
+  color: var(--tooltip-text);
+  /* tooltip/shadow in Figma; no token. */
+  box-shadow:
+    0 2px 4px -2px #0000001a,
+    0 4px 6px -1px #0000001a;
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-label-small);
+  font-weight: var(--font-weight-regular);
+  line-height: normal;
+  text-align: start;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+/* Arrow */
+.tooltip__popup::after {
+  content: '';
+  position: absolute;
+  width: 5px;
+  height: 10px;
+  background: var(--tooltip-background);
+}
+
+.tooltip__popup--right,
+.tooltip__popup--left {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.tooltip__popup--right {
+  left: 100%;
+  padding-left: var(--tooltip-offset);
+}
+
+.tooltip__popup--left {
+  right: 100%;
+  padding-right: var(--tooltip-offset);
+}
+
+.tooltip__popup--right::after,
+.tooltip__popup--left::after {
+  top: calc(50% - 5px);
+}
+
+.tooltip__popup--right::after {
+  left: calc(var(--tooltip-offset) - 5px);
+  clip-path: polygon(0 50%, 100% 0, 100% 100%);
+}
+
+.tooltip__popup--left::after {
+  right: calc(var(--tooltip-offset) - 5px);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.tooltip__popup--down,
+.tooltip__popup--up {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.tooltip__popup--down {
+  bottom: 100%;
+  padding-bottom: var(--tooltip-offset);
+}
+
+.tooltip__popup--up {
+  top: 100%;
+  padding-top: var(--tooltip-offset);
+}
+
+.tooltip__popup--down .tooltip__text,
+.tooltip__popup--up .tooltip__text {
+  text-align: center;
+}
+
+.tooltip__popup--down::after,
+.tooltip__popup--up::after {
+  left: calc(50% - 5px);
+  width: 10px;
+  height: 5px;
+}
+
+.tooltip__popup--down::after {
+  bottom: calc(var(--tooltip-offset) - 5px);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.tooltip__popup--up::after {
+  top: calc(var(--tooltip-offset) - 5px);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+@media (forced-colors: active) {
+  .tooltip__text {
+    border: var(--border-width-default) solid CanvasText;
+  }
+
+  .tooltip__popup::after {
+    display: none;
+  }
+}

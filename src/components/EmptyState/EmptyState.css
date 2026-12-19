@@ -1,0 +1,170 @@
+.empty-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 100%;
+  padding: var(--spacing-500);
+  border-radius: var(--radius-xlarge);
+  background: var(--colour-neutral-50);
+  font-family: var(--font-family-primary);
+  text-align: center;
+}
+
+.empty-state__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-400);
+  width: 100%;
+  max-width: 500px; /* Figma: full size. */
+}
+
+.empty-state__illustration {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 360px; /* Figma: full size. */
+}
+
+.empty-state__illustration > img,
+.empty-state__illustration > svg {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+/* The Figma pictures: a 500 x 360 box; every layer is placed in it with the
+   percentages Figma gives, so the picture scales with the box. */
+.empty-state__art {
+  position: relative;
+  flex: none;
+  width: 100%;
+  max-width: 500px;
+  aspect-ratio: 500 / 360;
+}
+
+.empty-state__art video,
+.empty-state__art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.empty-state__art--loading .empty-state__art-still {
+  position: absolute;
+  inset: -2.17% 5.24% -2.17% 5.36%;
+  overflow: hidden;
+  opacity: 0.75;
+  mix-blend-mode: multiply;
+}
+
+.empty-state__art--loading .empty-state__art-still img {
+  position: absolute;
+  width: 154.03%;
+  height: 146.07%;
+  left: -27.02%;
+  top: -23.03%;
+  max-width: none;
+  object-fit: fill;
+}
+
+/* The dots video is 129 x 104 in Figma, turned -28.2deg to follow the window
+   screen. The box is the turned shape's bounding box, so it is placed to match. */
+.empty-state__art--loading .empty-state__art-dots {
+  position: absolute;
+  inset: 28.36% 32.85% 29.26% 34.56%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  mix-blend-mode: multiply;
+  container-type: size;
+}
+
+.empty-state__art--loading .empty-state__art-dots video {
+  flex: none;
+  width: 79.1%; /* 129 / 163 */
+  height: 68.2%; /* 104 / 152.5 */
+  rotate: -28.2deg;
+  opacity: 0.75;
+}
+
+.empty-state__art--zero video {
+  position: absolute;
+  left: -8.33%;
+  top: -18.07%;
+  width: 116.65%;
+  height: 130.59%;
+  opacity: 0.75;
+  mix-blend-mode: multiply;
+}
+
+.empty-state__art--empty video {
+  opacity: 0.75;
+  mix-blend-mode: multiply;
+}
+
+.empty-state__art--error video {
+  position: absolute;
+  left: 7.01%; /* 35.07 / 500 */
+  top: 6.94%; /* 25 / 360 */
+  width: 86.11%; /* 430.56 / 500 */
+  height: 86.11%; /* 310 / 360 */
+  opacity: 0.75;
+  /* Figma draws no blend here, yet its render shows no white box around the
+     picture; multiply gives the same result. */
+  mix-blend-mode: multiply;
+}
+
+.empty-state__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-100);
+  width: 100%;
+}
+
+.empty-state__title {
+  margin: 0;
+  color: var(--text-default-heading);
+  font-size: var(--font-size-display-small);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.empty-state__description {
+  margin: 0;
+  color: var(--text-default-body);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-large);
+}
+
+.empty-state--error .empty-state__title {
+  /* Figma uses the brand red here; the semantic danger text colour is a darker red. */
+  color: var(--colour-red-500);
+}
+
+/* Card size: a narrower column with smaller type. */
+.empty-state--card .empty-state__content {
+  max-width: 384px;
+}
+
+.empty-state--card .empty-state__illustration {
+  height: 260px;
+}
+
+.empty-state--card .empty-state__art {
+  max-width: 361px;
+}
+
+.empty-state--card .empty-state__title {
+  font-size: var(--font-size-h1);
+  font-weight: var(--font-weight-semi-bold);
+}
+
+.empty-state--card .empty-state__description {
+  font-size: var(--font-size-body-small);
+  line-height: var(--line-height-small);
+}

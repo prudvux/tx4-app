@@ -1,0 +1,71 @@
+.part-viewer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-100);
+  width: 100%;
+  margin: 0;
+  padding: var(--spacing-150);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-large);
+  background: var(--surface-workspace);
+  color: var(--text-default-body);
+  font-family: var(--font-family-primary);
+}
+
+.part-viewer__canvas {
+  display: block;
+  width: 100%;
+  /* No token for a viewport height; callers can override the property. */
+  height: var(--part-viewer-height, 480px);
+  cursor: grab;
+  touch-action: none;
+}
+
+.part-viewer__canvas:active {
+  cursor: grabbing;
+}
+
+.part-viewer__canvas:focus-visible {
+  outline: 2px solid var(--border-default);
+  outline-offset: -2px;
+}
+
+.part-viewer__controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--spacing-50);
+}
+
+.part-viewer__caption {
+  display: flex;
+  flex-direction: column;
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-small);
+}
+
+.part-viewer__error {
+  padding: var(--spacing-300);
+  text-align: center;
+}
+
+.part-viewer__stage {
+  position: relative;
+  overflow: hidden;
+}
+
+.part-viewer__marker {
+  position: absolute;
+  transform: translate(-25%, -50%);
+}
+
+.part-viewer__markers--static {
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-100);
+}
+
+.part-viewer__markers--static .part-viewer__marker {
+  position: static;
+  transform: none;
+}

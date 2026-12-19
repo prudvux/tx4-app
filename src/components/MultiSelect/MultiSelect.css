@@ -1,0 +1,240 @@
+/* The field, label and messages come from InputText. */
+
+.multi-select {
+  width: 100%;
+  min-width: 0;
+  font-family: var(--font-family-primary);
+}
+
+.multi-select > .input-text > .input-text__field {
+  position: relative;
+}
+
+.multi-select__value {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--spacing-100);
+  min-width: 0;
+}
+
+/* One line, cut off as designed; scrolls to reach the rest. */
+.multi-select__chips {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: var(--spacing-100);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  list-style: none;
+  scrollbar-width: none;
+}
+
+.multi-select__chip {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--spacing-50);
+  padding: var(--spacing-50) var(--spacing-100);
+  border-radius: var(--radius-small);
+  background: var(--colour-neutral-200);
+  /* chip/color in Figma; no token. */
+  color: #1e293b;
+  font-size: var(--font-size-label-small);
+  font-weight: 600;
+  line-height: 19px;
+}
+
+.multi-select__chip > svg {
+  flex: none;
+}
+
+.multi-select__chip-text {
+  position: relative;
+  top: -1px;
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.multi-select__remove {
+  display: flex;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-small);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.multi-select__remove:focus-visible {
+  outline: var(--border-width-focused) solid var(--border-focus);
+}
+
+.multi-select__trigger {
+  flex: 1;
+  min-width: 8px;
+  overflow: hidden;
+  color: var(--text-default-placeholder);
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* With chips, the trigger takes only the space left over. */
+.multi-select__chips + .multi-select__trigger {
+  min-width: 0;
+  margin-left: calc(-1 * var(--spacing-100));
+}
+
+/* Makes the whole field open the list; chips sit above it. */
+.multi-select__trigger::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.multi-select__trigger:disabled {
+  cursor: default;
+}
+
+.multi-select
+  > .input-text
+  > .input-text__field:has([aria-expanded='true'])
+  > svg:last-child {
+  transform: rotate(180deg);
+}
+
+/* Stays outlined while focus is in the list; error colour wins. */
+.multi-select
+  > .input-text:not(.input-text--error)
+  > .input-text__field:has([aria-expanded='true']) {
+  border-color: var(--input-fields-border-pressed);
+}
+
+.multi-select__panel {
+  position: absolute;
+  z-index: 10;
+  /* The design's 10px gap; no token. */
+  top: 10px;
+  left: 0;
+  right: 0;
+  padding: var(--spacing-150);
+  border: var(--border-width-default) solid var(--border-light);
+  border-radius: var(--radius-medium);
+  background: var(--actions-surface-default);
+}
+
+.multi-select__list {
+  /* Five rows, as designed, then scroll. */
+  max-height: calc(190px + 4 * var(--spacing-50));
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.multi-select__option {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-100);
+  min-height: 38px;
+  padding: var(--spacing-100) 6px;
+  /* Each level is indented a further 8px, as designed. */
+  padding-left: calc(6px + var(--level) * var(--spacing-100));
+  border-radius: var(--radius-medium);
+  color: var(--actions-text-heading);
+  font-size: var(--font-size-label-medium);
+  line-height: 22px;
+  cursor: pointer;
+}
+
+.multi-select__option--active {
+  background: var(--input-fields-surface-hovered);
+}
+
+.multi-select__option--checked {
+  background: var(--input-fields-surface-pressed);
+}
+
+/* Keyboard highlight on a checked row. */
+.multi-select__option--checked.multi-select__option--active {
+  box-shadow: inset 0 0 0 var(--border-width-focused) var(--border-focus);
+}
+
+.multi-select__toggle {
+  display: flex;
+  flex: none;
+  align-self: stretch;
+  align-items: center;
+  width: 16px;
+}
+
+.multi-select__box {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 18px;
+  height: 18px;
+  margin: 2px;
+  border: var(--border-width-default) solid var(--actions-border-default);
+  border-radius: var(--radius-small);
+  background: var(--actions-surface-default);
+  color: var(--actions-icon-default);
+}
+
+.multi-select__option--active .multi-select__box--unchecked {
+  border-color: var(--border-medium);
+}
+
+.multi-select__box--checked,
+.multi-select__box--mixed {
+  border-color: var(--border-focus);
+  background: var(--actions-surface-selected);
+}
+
+.multi-select__box--mixed::after {
+  content: '';
+  width: 8px;
+  height: 1.5px;
+  background: currentColor;
+}
+
+.multi-select__text {
+  position: relative;
+  top: -1px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.multi-select__option[aria-disabled='true'] {
+  color: var(--actions-text-disabled);
+  cursor: default;
+}
+
+.multi-select__option[aria-disabled='true'] .multi-select__box {
+  border-color: var(--actions-border-disabled);
+  background: var(--actions-surface-disabled);
+}
+
+.multi-select__empty {
+  margin: 0;
+  padding: var(--spacing-100) 6px;
+  color: var(--text-default-placeholder);
+  font-size: var(--font-size-label-medium);
+}
+
+/* Not in Figma, where rows touch: asked for so highlighted rows stay apart. */
+.multi-select__option + .multi-select__option {
+  margin-top: var(--spacing-50);
+}
+
+.multi-select__panel > .search + .multi-select__list {
+  margin-top: var(--spacing-100);
+}

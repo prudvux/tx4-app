@@ -1,0 +1,95 @@
+/* The 35px page button is Figma's paginator/nav/button size; no token has it. */
+
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-50);
+  padding: var(--spacing-100) var(--spacing-200);
+  border-radius: var(--radius-medium);
+  background: var(--button-secondary-background-on-workspace);
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-label-medium);
+  color: var(--input-fields-text-default);
+}
+
+.pagination__page,
+.pagination__gap {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 35px;
+  height: 35px;
+}
+
+.pagination__gap {
+  padding-bottom: 2px;
+}
+
+.pagination__page {
+  /* Segoe UI sits ~1px low: raise the text so it looks centred. */
+  padding: 0 var(--spacing-50) 2px;
+  border: var(--border-width-default) solid transparent;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.pagination__page:hover:not(:disabled, [aria-current]) {
+  background: var(--input-fields-surface-hovered);
+}
+
+.pagination__page:focus-visible {
+  outline: var(--border-width-default) solid var(--actions-border-focus);
+  outline-offset: 2px;
+}
+
+.pagination__page[aria-current] {
+  border-color: var(--actions-surface-selected);
+  background: var(--actions-surface-selected);
+  color: var(--input-fields-surface-default);
+}
+
+.pagination__page:disabled {
+  color: var(--actions-text-disabled);
+  cursor: default;
+}
+
+.pagination__page[aria-current]:disabled {
+  border-color: var(--actions-border-disabled);
+  background: var(--actions-surface-disabled);
+}
+
+/* The arrows are 16px here; small icon-only buttons are otherwise 24px. */
+.pagination .button--icon-only .button__icon > svg {
+  width: 16px;
+  height: 16px;
+}
+
+.pagination__size {
+  min-width: 88px;
+}
+
+.page-report {
+  margin: 0;
+  /* Figma: 16px of the container plus 7px around the text. */
+  padding: 7px 23px 9px;
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-label-medium);
+  line-height: normal;
+  color: var(--input-fields-text-default);
+}
+
+@media (forced-colors: active) {
+  .pagination__page[aria-current] {
+    forced-color-adjust: none;
+    border-color: Highlight;
+    background: Highlight;
+    color: HighlightText;
+  }
+}

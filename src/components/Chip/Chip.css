@@ -1,0 +1,98 @@
+.chip {
+  --chip-icon: 24px;
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-100);
+  box-sizing: border-box;
+  max-width: 100%;
+  /* 6px above and below; no spacing token is 6. */
+  padding: 6px var(--spacing-100);
+  border-radius: var(--radius-full);
+  background: var(--colour-neutral-100);
+  /* chip/color in Figma; no token. */
+  color: #1e293b;
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-label-medium);
+  font-weight: var(--font-weight-semi-bold);
+  line-height: normal;
+  vertical-align: middle;
+}
+
+.chip--small {
+  --chip-icon: 16px;
+
+  gap: var(--spacing-50);
+  padding-block: var(--spacing-50);
+  font-size: var(--font-size-label-small);
+}
+
+.chip__icon {
+  display: flex;
+  flex: none;
+  color: var(--icon-default);
+}
+
+.chip__icon > svg,
+.chip__image,
+.chip__remove > svg {
+  width: var(--chip-icon);
+  height: var(--chip-icon);
+}
+
+.chip__image {
+  flex: none;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.chip__label {
+  /* Segoe UI draws its letters 1px below the middle of the line. */
+  position: relative;
+  top: -1px;
+  overflow: hidden;
+  min-width: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chip__remove {
+  position: relative;
+  display: flex;
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--icon-default);
+  cursor: pointer;
+}
+
+/* A target of at least 24px around the small cross. */
+.chip__remove::before {
+  content: '';
+  position: absolute;
+  inset: min(0px, (var(--chip-icon) - 24px) / 2);
+}
+
+.chip__remove > svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+}
+
+.chip__remove:focus-visible {
+  outline: none;
+}
+
+/* The ring goes round the whole chip, 2px out. */
+.chip:has(.chip__remove:focus-visible) {
+  outline: var(--border-width-default) solid var(--actions-border-focus);
+  outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+  .chip {
+    border: var(--border-width-default) solid CanvasText;
+  }
+}

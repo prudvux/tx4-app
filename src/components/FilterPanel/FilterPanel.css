@@ -1,0 +1,135 @@
+.filter-panel {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 462px; /* Figma Detail Drawer, Size=Small; no token. */
+  max-width: 100%;
+  height: 100%;
+  min-height: 0;
+  border-radius: var(--radius-xxlarge) var(--radius-xxlarge) 0 0;
+  background: var(--drawer-surface-default);
+  font-family: var(--font-family-primary);
+}
+
+.filter-panel__header {
+  box-sizing: border-box;
+  display: flex;
+  flex: none;
+  gap: var(--spacing-200);
+  align-items: center;
+  padding: var(--spacing-300);
+  border-bottom: var(--border-width-default) solid var(--drawer-border-default);
+}
+
+.filter-panel__heading {
+  display: flex;
+  flex: 1 1 0;
+  gap: var(--spacing-200);
+  align-items: center;
+  min-width: 0;
+}
+
+.filter-panel__titles {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--spacing-50);
+  min-width: 0;
+}
+
+.filter-panel__title {
+  margin: 0;
+  /* Segoe UI sits ~1px low: raise the text so it looks centred. */
+  position: relative;
+  top: -1px;
+  color: var(--drawer-text-heading);
+  font-size: var(--font-size-h1);
+  font-weight: var(--font-weight-semi-bold);
+  line-height: normal;
+  overflow-wrap: anywhere;
+}
+
+.filter-panel__description {
+  margin: 0;
+  color: var(--drawer-text-sub-heading);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-large);
+}
+
+.filter-panel__icon-button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-small);
+  background: transparent;
+  color: var(--drawer-icon-default);
+  cursor: pointer;
+}
+
+.filter-panel__icon-button:hover {
+  background: var(--surface-navigation-hovered);
+}
+
+.filter-panel__icon-button:focus-visible {
+  outline: var(--border-width-focused) solid var(--actions-border-focus);
+  outline-offset: 2px;
+}
+
+/* The fields scroll; header and footer stay. */
+.filter-panel__body {
+  box-sizing: border-box;
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--spacing-300);
+  min-height: 0;
+  padding: var(--spacing-300);
+  overflow-y: auto;
+  background: var(--drawer-surface-default);
+}
+
+.filter-panel__footer {
+  box-sizing: border-box;
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: var(--spacing-200);
+  align-items: center;
+  justify-content: flex-end;
+  padding: var(--spacing-300);
+  border-top: var(--border-width-default) solid var(--drawer-border-default);
+}
+
+.filter-panel__main-actions {
+  display: flex;
+  gap: var(--spacing-200);
+  align-items: center;
+}
+
+.filter-panel__action {
+  min-width: 140px; /* Figma's button width in the footer; no token. */
+}
+
+/* Thin overlay-style scrollbar: 6px thumb with 8px around it. */
+.filter-panel__body::-webkit-scrollbar {
+  width: 22px;
+}
+
+.filter-panel__body::-webkit-scrollbar-thumb {
+  border: 8px solid transparent;
+  border-radius: var(--radius-small);
+  background: var(--colour-neutral-500) padding-box;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  .filter-panel__body {
+    scrollbar-color: var(--colour-neutral-500) transparent;
+    scrollbar-width: thin;
+  }
+}

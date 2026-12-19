@@ -1,0 +1,16 @@
+.table-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-100) var(--spacing-200);
+  /* Figma's line colour has no token. */
+  border-top: var(--border-width-default) solid #e2e8f0;
+  border-radius: 0 0 var(--radius-large) var(--radius-large);
+  background: var(--card-surface-default);
+}
+
+/* Keeps the pages on the right when they wrap. */
+.table-footer > .pagination {
+  margin-left: auto;
+}

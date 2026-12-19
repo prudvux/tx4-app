@@ -1,0 +1,102 @@
+/* The design is 1920 x 1080 with a 1840px card, so text sizes are written as
+   a share of the card's width (260 / 1840 = 14.13cqw) and the screen scales. */
+.screensaver {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  box-sizing: border-box;
+  /* 40px of the design's 1920 x 1080 */
+  padding: 40px;
+  background: color-mix(
+    in srgb,
+    var(--surface-scrim-base) var(--surface-scrim-opacity),
+    transparent
+  );
+  font-family: var(--font-family-primary);
+  cursor: pointer;
+}
+
+.screensaver__card {
+  container-type: size;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  /* 100px between the phase and the count */
+  gap: 5.43cqw;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--radius-xxlarge);
+  outline: none;
+}
+
+.screensaver__card:focus-visible {
+  outline: var(--border-width-focused) solid var(--border-focus);
+  outline-offset: -4px;
+}
+
+/* The design's phase colours: neutral-50 text on green and red, heading text on yellow and orange. */
+.screensaver__card--elastic {
+  background: var(--colour-green-600);
+  color: var(--colour-neutral-50);
+}
+
+.screensaver__card--yielding {
+  /* The design's yellow has no token. */
+  background: #f5bc00;
+  color: var(--text-default-heading);
+}
+
+.screensaver__card--breaking {
+  background: var(--colour-orange-500);
+  color: var(--text-default-heading);
+}
+
+.screensaver__card--fractured {
+  background: var(--colour-red-500);
+  color: var(--colour-neutral-50);
+}
+
+.screensaver__text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* 70px */
+  gap: 3.8cqw;
+  max-width: 100%;
+}
+
+.screensaver__material,
+.screensaver__phase {
+  margin: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: normal;
+}
+
+.screensaver__material {
+  font-size: 3.48cqw; /* 64px of 1840 */
+  font-weight: var(--font-weight-semi-bold);
+}
+
+.screensaver__phase {
+  font-size: 14.13cqw; /* 260px of 1840 */
+  font-weight: var(--font-weight-bold);
+  /* Trims the line box to the capital letters, as the design does. */
+  text-box: trim-both cap alphabetic;
+  text-align: center;
+}
+
+/* Count: 332px box and 120px text at the design's size. */
+.screensaver__count {
+  width: 18.04cqw;
+}
+
+.screensaver__count .count__value {
+  font-size: 6.52cqw;
+}

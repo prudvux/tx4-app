@@ -1,0 +1,105 @@
+.message {
+  box-sizing: border-box;
+  display: flex;
+  gap: var(--spacing-100);
+  align-items: flex-start;
+  width: 100%;
+  padding: var(--spacing-150) var(--spacing-200);
+  border: var(--border-width-default) solid var(--message-accent);
+  border-radius: var(--radius-large);
+  background: var(--message-surface);
+  font-family: var(--font-family-primary);
+  text-align: left;
+}
+
+.message--info {
+  --message-surface: var(--colour-blue-50);
+  --message-accent: var(--border-info);
+  --message-text: var(--text-info);
+}
+
+.message--alert {
+  --message-surface: var(--colour-orange-50);
+  --message-accent: var(--border-warning);
+  --message-text: var(--text-warning);
+}
+
+.message--error {
+  --message-surface: var(--colour-red-50);
+  --message-accent: var(--border-danger);
+  --message-text: var(--text-danger);
+}
+
+.message--success {
+  --message-surface: var(--colour-green-50);
+  --message-accent: var(--border-success);
+  --message-text: var(--text-success);
+}
+
+.message__icon {
+  display: flex;
+  flex: none;
+  color: var(--message-text);
+}
+
+/* Trim the art's padding so the glyph keeps the design's 16px inset and 8px gap. */
+.message__glyph {
+  margin: 0 -4px;
+}
+
+.message__content {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--spacing-100);
+  min-width: 0;
+}
+
+/* Segoe UI sits ~1px low: raise the text so it looks centred. */
+.message__title,
+.message__text {
+  position: relative;
+  top: -1px;
+  margin: 0;
+  line-height: normal;
+}
+
+.message__title {
+  overflow: hidden;
+  color: var(--message-text);
+  font-size: var(--font-size-label-large);
+  font-weight: var(--font-weight-semi-bold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.message__text {
+  overflow-wrap: anywhere;
+  color: var(--text-default-body);
+  font-size: var(--font-size-label-medium);
+  white-space: pre-line;
+}
+
+.message__close {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--message-text);
+  cursor: pointer;
+}
+
+.message__close:hover {
+  background: color-mix(in srgb, var(--message-accent) 12%, transparent);
+}
+
+.message__close:focus-visible {
+  outline: 2px solid var(--message-accent);
+  outline-offset: 1px;
+}

@@ -1,0 +1,31 @@
+.count {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  width: 332px;
+  max-width: 100%;
+  /* The design's 10px; no token. */
+  padding: 10px;
+  font-family: var(--font-family-primary);
+}
+
+.count__value {
+  flex: 1 0 0;
+  min-width: 0;
+  font-size: 120px; /* the design's display size; no token this large */
+  font-weight: var(--font-weight-bold);
+  line-height: normal;
+  text-align: right;
+  white-space: nowrap;
+  /* Keeps the digits from shifting while counting (not in the design). */
+  font-variant-numeric: tabular-nums;
+}
+
+/* The design's light text is #f7f8f9; its "--text-disabled" name is stale. */
+.count--light {
+  color: var(--colour-neutral-50);
+}
+
+.count--dark {
+  color: var(--text-default-heading);
+}

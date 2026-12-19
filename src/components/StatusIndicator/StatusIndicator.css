@@ -1,0 +1,52 @@
+.status-indicator {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 36px; /* The design's size; no token. */
+  height: 36px;
+  padding: 0;
+  /* 1.333px as drawn; no token. */
+  border: 1.333px solid currentColor;
+  border-radius: var(--radius-full);
+  background: none;
+  vertical-align: middle;
+}
+
+button.status-indicator {
+  cursor: pointer;
+}
+
+.status-indicator--online {
+  --status-fill: var(--surface-success-subtle);
+  color: var(--border-success);
+}
+
+.status-indicator--warning {
+  --status-fill: var(--surface-warning-subtle);
+  color: var(--border-warning);
+}
+
+.status-indicator--offline {
+  --status-fill: var(--surface-danger-subtle);
+  color: var(--border-danger);
+}
+
+.status-indicator:hover {
+  background: var(--status-fill);
+}
+
+.status-indicator > .status-indicator__hovered,
+.status-indicator:hover > .status-indicator__resting {
+  display: none;
+}
+
+.status-indicator:hover > .status-indicator__hovered {
+  display: block;
+}
+
+.status-indicator:focus-visible {
+  outline: var(--border-width-focused) solid var(--actions-border-focus);
+  outline-offset: 2px;
+}

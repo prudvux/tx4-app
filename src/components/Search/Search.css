@@ -1,0 +1,47 @@
+/* Everything else comes from InputText. */
+
+/* Replaced by our own clear button. */
+.search .input-text__control::-webkit-search-cancel-button {
+  appearance: none;
+}
+
+.search__spinner {
+  flex: none;
+}
+
+.search__clear {
+  display: flex;
+  flex: none;
+  color: var(--icon-default);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-small);
+  background: none;
+  cursor: pointer;
+}
+
+.search__spinner {
+  animation: search-spin 1s linear infinite;
+}
+
+@keyframes search-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .search__spinner {
+    animation: none;
+  }
+}
+
+/* Visually hidden, still announced. */
+.search__status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

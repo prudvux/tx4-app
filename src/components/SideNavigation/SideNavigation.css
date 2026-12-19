@@ -1,0 +1,172 @@
+.side-navigation {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-100);
+  width: 340px;
+  height: 100%;
+  min-height: 0;
+  padding: var(--spacing-300) 0;
+  background: var(--surface-canvas);
+  font-family: var(--font-family-primary);
+}
+
+.side-navigation--collapsed {
+  width: 76px;
+}
+
+.side-navigation__slot,
+.side-navigation__sub-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.side-navigation__slot {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--spacing-50);
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* Level 1 row, also used by the toggle. */
+.side-navigation__row {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 72px;
+  margin: 0;
+  padding: 0 var(--spacing-200) 0 0;
+  border: 0;
+  border-left: 4px solid var(--surface-navigation-default);
+  border-radius: 0 var(--radius-xlarge) var(--radius-xlarge) 0;
+  background: var(--surface-navigation-default);
+  color: var(--text-navigation-default);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.side-navigation--collapsed .side-navigation__row {
+  padding-right: 0;
+  border-radius: 0 var(--radius-xxlarge) var(--radius-xxlarge) 0;
+}
+
+.side-navigation__row:hover {
+  border-left-color: var(--border-pressed);
+  background: var(--surface-navigation-hovered);
+}
+
+.side-navigation__row--selected,
+.side-navigation__row[aria-expanded='true']:not(.side-navigation__toggle) {
+  border-left-color: var(--border-pressed);
+  background: var(--surface-navigation-pressed);
+}
+
+.side-navigation__row:focus-visible,
+.side-navigation__sub-row:focus-visible {
+  outline: var(--border-width-focused) solid var(--actions-border-focus);
+  outline-offset: -2px;
+}
+
+/* 72px cell around the 32px icon; width less the 4px indicator. */
+.side-navigation__icon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  color: var(--icon-navigation-default);
+}
+
+.side-navigation__text {
+  display: flex;
+  flex: 1 1 0;
+  gap: var(--spacing-200);
+  align-items: center;
+  min-width: 0;
+}
+
+.side-navigation__label,
+.side-navigation__sub-label {
+  flex: 1 1 0;
+  min-width: 0;
+  /* Segoe UI sits ~1px low: raise the text so it looks centred. */
+  position: relative;
+  top: -1px;
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-semi-bold);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.side-navigation__sub-label {
+  font-size: var(--font-size-h3);
+}
+
+/* Level 2 */
+.side-navigation__sub-item {
+  position: relative;
+  padding-top: 4px;
+}
+
+/* Vertical connector under the icon centre (36px + 4px indicator). */
+.side-navigation__sub-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 40px;
+  width: 1px;
+  background: var(--border-light);
+  z-index: 1;
+}
+
+.side-navigation__sub-item--last::before {
+  bottom: auto;
+  height: 32px;
+}
+
+.side-navigation__sub-item::after {
+  content: '';
+  position: absolute;
+  top: 32px;
+  left: 40px;
+  width: 25px;
+  height: 1px;
+  background: var(--border-light);
+  z-index: 1;
+}
+
+.side-navigation__sub-row {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 56px;
+  margin: 0;
+  padding: 0 var(--spacing-200) 0 76px;
+  border: 0;
+  border-radius: 0 var(--radius-xxlarge) var(--radius-xxlarge) 0;
+  background: var(--surface-navigation-default);
+  color: var(--text-navigation-hovered);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.side-navigation__sub-row:hover {
+  background: var(--surface-navigation-hovered);
+}
+
+.side-navigation__sub-row--selected {
+  background: var(--surface-navigation-pressed);
+  color: var(--text-navigation-pressed);
+}

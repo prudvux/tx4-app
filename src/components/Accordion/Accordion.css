@@ -1,0 +1,145 @@
+.accordion {
+  width: 100%;
+  font-family: var(--font-family-primary);
+}
+
+.accordion__heading {
+  margin: 0;
+  font: inherit;
+}
+
+.accordion__header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-100);
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--spacing-200);
+  border: 0;
+  border-radius: var(--radius-large);
+  background: var(--button-secondary-background-on-workspace);
+  color: var(--colour-neutral-800);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.accordion__titles {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--spacing-50);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.accordion__title {
+  font-size: var(--font-size-label-medium);
+  font-weight: var(--font-weight-semi-bold);
+  line-height: normal;
+}
+
+.accordion__subheading {
+  color: var(--colour-neutral-600);
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-semi-bold);
+  /* "Relaxed" in Figma; no token. */
+  letter-spacing: 0.5px;
+  line-height: normal;
+}
+
+.accordion__header > svg {
+  flex: none;
+}
+
+/* Only the closed, resting header is lighter. */
+.accordion:not(.accordion--open) .accordion__title {
+  color: var(--colour-neutral-700);
+}
+
+.accordion--open .accordion__header,
+.accordion__header:hover:not(:disabled) {
+  background: var(--colour-neutral-100);
+}
+
+.accordion .accordion__header:hover:not(:disabled) .accordion__title {
+  color: var(--colour-neutral-800);
+}
+
+.accordion--open .accordion__header {
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.accordion__header:focus-visible {
+  outline: var(--border-width-focused) solid var(--actions-border-focus);
+  outline-offset: calc(-1 * var(--border-width-focused));
+}
+
+.accordion .accordion__header:disabled {
+  background: var(--card-surface-disabled);
+  color: var(--colour-neutral-500);
+  cursor: default;
+}
+
+.accordion .accordion__header:disabled .accordion__title,
+.accordion__header:disabled .accordion__subheading {
+  color: inherit;
+}
+
+.accordion__panel {
+  padding: var(--spacing-100) var(--spacing-200) var(--spacing-200);
+  border: var(--border-width-default) solid var(--card-border-default);
+  border-top: 0;
+  border-radius: 0 0 var(--radius-large) var(--radius-large);
+  background: var(--button-secondary-background-on-workspace);
+  color: var(--card-text-body);
+  font-size: var(--font-size-label-medium);
+  line-height: normal;
+  overflow-wrap: anywhere;
+}
+
+/*
+ * Divided: a title over a line, with the content straight under it and no box.
+ * The doubled class outranks the filled variant's state rules.
+ */
+.accordion.accordion--divided .accordion__header {
+  gap: var(--spacing-200);
+  padding: var(--spacing-100) var(--spacing-200);
+  border-bottom: var(--border-width-default) solid var(--colour-neutral-200);
+  border-radius: 0;
+  background: transparent;
+}
+
+.accordion.accordion--divided .accordion__header:hover:not(:disabled) {
+  background: var(--colour-neutral-50);
+}
+
+.accordion.accordion--divided .accordion__title {
+  /* Figma's #081620 has no token. */
+  color: var(--text-default-heading);
+  font-size: var(--font-size-h3);
+  text-transform: capitalize;
+}
+
+.accordion.accordion--divided .accordion__header:disabled .accordion__title {
+  color: inherit;
+}
+
+/* The 24px chevron sits in a 48px square, as the design's icon button. */
+.accordion--divided .accordion__header > svg {
+  margin: var(--spacing-150);
+}
+
+.accordion--divided .accordion__panel {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+@media (forced-colors: active) {
+  .accordion__header {
+    border: var(--border-width-default) solid ButtonText;
+  }
+}

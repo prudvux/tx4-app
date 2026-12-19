@@ -1,0 +1,154 @@
+/* Circle and dot sizes are Figma's radiobutton variables; not in global.css. */
+
+.radio-button {
+  --radio-size: 17.5px;
+  --radio-dot: 6px;
+  --radio-dot-focus: 10.5px;
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-100);
+  min-height: 24px;
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-label-medium);
+  cursor: pointer;
+}
+
+.radio-button--small {
+  --radio-size: 14px;
+  --radio-dot: 4px;
+  --radio-dot-focus: 7px;
+
+  font-size: var(--font-size-label-small);
+}
+
+.radio-button--large {
+  --radio-size: 21px;
+  --radio-dot: 10px;
+  --radio-dot-focus: 14px;
+
+  font-size: var(--font-size-label-large);
+}
+
+.radio-button__control {
+  position: relative;
+  flex: none;
+  width: var(--radio-size);
+  height: var(--radio-size);
+}
+
+/* The real radio: invisible, on top, and larger to be easy to hit. */
+.radio-button__control > input {
+  position: absolute;
+  z-index: 1;
+  inset: -5px;
+  width: calc(100% + 10px);
+  height: calc(100% + 10px);
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.radio-button__graphic {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* The 1px line sits inside the circle's size. */
+.radio-button__circle {
+  r: calc((var(--radio-size) - var(--border-width-default)) / 2);
+  fill: var(--surface-workspace);
+  stroke: var(--actions-border-default);
+  stroke-width: var(--border-width-default);
+}
+
+.radio-button__dot,
+.radio-button__ring {
+  display: none;
+}
+
+.radio-button__dot {
+  r: calc(var(--radio-dot) / 2);
+  fill: var(--surface-workspace);
+}
+
+/* 2px gap, then a 1px ring. */
+.radio-button__ring {
+  r: calc(var(--radio-size) / 2 + 2.5px);
+  fill: none;
+  stroke: var(--actions-border-focus);
+  stroke-width: var(--border-width-default);
+}
+
+input:checked + svg .radio-button__circle {
+  fill: var(--actions-border-pressed);
+  stroke: var(--actions-border-pressed);
+}
+
+input:checked + svg .radio-button__dot,
+input:focus-visible + svg .radio-button__ring {
+  display: inline;
+}
+
+input:checked:focus-visible + svg .radio-button__dot {
+  r: calc(var(--radio-dot-focus) / 2);
+}
+
+.radio-button:hover input:not(:checked, :disabled) + svg .radio-button__circle,
+input:focus-visible:not(:checked) + svg .radio-button__circle {
+  stroke: var(--actions-border-hover);
+}
+
+.radio-button__label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--actions-text-heading);
+}
+
+.radio-button:has(input:disabled) {
+  cursor: default;
+}
+
+.radio-button:has(input:disabled) .radio-button__label {
+  color: var(--actions-text-disabled);
+}
+
+input:disabled + svg .radio-button__circle {
+  fill: var(--actions-surface-disabled);
+  stroke: var(--actions-border-disabled);
+}
+
+input:checked:disabled + svg .radio-button__circle {
+  fill: var(--actions-border-disabled);
+}
+
+/* SVG paint is not replaced in high contrast, so use system colours. */
+@media (forced-colors: active) {
+  .radio-button .radio-button__circle {
+    fill: Canvas;
+    stroke: CanvasText;
+  }
+
+  .radio-button input:checked + svg .radio-button__circle {
+    fill: Highlight;
+    stroke: Highlight;
+  }
+
+  .radio-button .radio-button__dot {
+    fill: Canvas;
+  }
+
+  .radio-button .radio-button__ring {
+    stroke: Highlight;
+  }
+
+  .radio-button input:disabled + svg .radio-button__circle {
+    stroke: GrayText;
+  }
+
+  .radio-button input:checked:disabled + svg .radio-button__circle {
+    fill: GrayText;
+  }
+}

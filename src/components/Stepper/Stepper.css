@@ -1,0 +1,198 @@
+/* Icon, dot and step sizes are from Figma; no tokens exist for them. */
+
+.stepper {
+  --stepper-icon: 32px;
+  --stepper-dot: 10px;
+
+  display: flex;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-family-primary);
+  list-style: none;
+}
+
+.stepper--sm {
+  --stepper-icon: 24px;
+  --stepper-dot: 8px;
+}
+
+.stepper--vertical {
+  flex-direction: column;
+}
+
+.stepper__step {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  gap: var(--spacing-150);
+}
+
+.stepper--horizontal .stepper__step {
+  flex: 0 1 160px;
+  flex-direction: column;
+}
+
+/* The line to the next step. A border, so high contrast keeps it. */
+.stepper__step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  border: 0 solid var(--border-light);
+}
+
+.stepper--horizontal .stepper__step:not(:last-child)::after {
+  top: calc(var(--stepper-icon) / 2 - 1px);
+  right: 0;
+  left: var(--stepper-icon);
+  border-top-width: 2px;
+}
+
+.stepper--vertical .stepper__step:not(:last-child) {
+  min-height: calc(var(--stepper-icon) + var(--spacing-500));
+}
+
+.stepper--vertical .stepper__step:not(:last-child)::after {
+  top: var(--stepper-icon);
+  bottom: 0;
+  left: calc(var(--stepper-icon) / 2 - 1px);
+  border-left-width: 2px;
+}
+
+.stepper__step--complete:not(:last-child)::after {
+  border-color: var(--colour-teal-600);
+}
+
+.stepper__icon {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--stepper-icon);
+  height: var(--stepper-icon);
+  border: 1px solid var(--border-light);
+  border-radius: 50%;
+  background: var(--colour-neutral-50);
+  color: var(--text-default-label-light);
+  font-size: var(--font-size-label-small);
+  font-weight: var(--font-weight-semi-bold);
+  line-height: var(--line-height-small);
+}
+
+.stepper--sm .stepper__icon {
+  font-size: 0.75rem;
+  line-height: 1.125rem;
+}
+
+/* Unfinished dot icons have a heavier ring than numbered ones. */
+.stepper__step--incomplete .stepper__icon--check {
+  border-width: 2px;
+  color: var(--colour-neutral-400);
+}
+
+.stepper--sm .stepper__step--incomplete .stepper__icon--check {
+  border-width: 1.5px;
+}
+
+.stepper__step--current .stepper__icon--number {
+  border-color: var(--colour-teal-600);
+  color: var(--colour-teal-700);
+}
+
+.stepper__step--current .stepper__icon--check {
+  border-color: transparent;
+  background: var(--colour-teal-600);
+  color: var(--icon-inverse);
+  /* The ring's purple is in the design only; no token has it. */
+  box-shadow:
+    0 0 0 2px var(--colour-base-white),
+    0 0 0 4px #9e77ed;
+}
+
+.stepper__step--complete .stepper__icon {
+  border-color: transparent;
+  background: var(--colour-teal-600);
+  color: var(--icon-inverse);
+}
+
+/* Sizes are of the whole circle, so the border does not shrink them. */
+.stepper__tick {
+  flex: none;
+  width: calc(var(--stepper-icon) / 2);
+  height: calc(var(--stepper-icon) / 2);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.stepper__dot {
+  flex: none;
+  width: var(--stepper-dot);
+  height: var(--stepper-dot);
+  fill: currentColor;
+}
+
+.stepper__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-50);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.stepper--horizontal .stepper__content {
+  padding-right: var(--spacing-200);
+}
+
+.stepper--vertical .stepper__content {
+  padding: var(--spacing-25) 0;
+}
+
+/* Keeps long text clear of the next step. */
+.stepper--vertical .stepper__step:not(:last-child) .stepper__content {
+  padding-bottom: var(--spacing-200);
+}
+
+.stepper__label {
+  color: var(--text-default-label-dark);
+  font-size: var(--font-size-label-medium);
+  font-weight: var(--font-weight-semi-bold);
+  line-height: var(--line-height-medium);
+}
+
+.stepper__description {
+  color: var(--text-default-label-light);
+  font-size: var(--font-size-label-small);
+  line-height: var(--line-height-small);
+}
+
+.stepper__hidden {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Fills and shadows are dropped in high contrast, so mark states with borders. */
+@media (forced-colors: active) {
+  .stepper .stepper__step--complete .stepper__icon {
+    border-color: CanvasText;
+  }
+
+  .stepper .stepper__step--current .stepper__icon {
+    border: 3px solid Highlight;
+  }
+
+  .stepper__tick {
+    stroke: CanvasText;
+  }
+
+  .stepper__dot {
+    fill: CanvasText;
+  }
+}

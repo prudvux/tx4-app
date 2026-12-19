@@ -1,0 +1,262 @@
+.test-card {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-150);
+  width: 100%;
+  /* Figma's limits; no tokens. */
+  min-width: 290px;
+  max-width: 340px;
+  min-height: 305px;
+  padding: var(--spacing-150);
+  border: var(--border-width-default) solid var(--border-light);
+  border-radius: var(--radius-xlarge);
+  background: var(--colour-base-white);
+  font-family: var(--font-family-primary);
+  text-align: left;
+
+  /* The picture's colours follow the test type. */
+  --test-card-tint: var(--colour-pink-50);
+  --test-card-fill: var(--colour-pink-200);
+  --test-card-line: var(--colour-pink-500);
+}
+
+.test-card--compression {
+  --test-card-tint: var(--colour-emerald-50);
+  --test-card-fill: var(--colour-emerald-200);
+  --test-card-line: var(--colour-emerald-500);
+}
+
+/* Not designed. */
+.test-card--flexure {
+  --test-card-tint: var(--colour-orange-50);
+  --test-card-fill: var(--colour-orange-200);
+  --test-card-line: var(--colour-orange-500);
+}
+
+/* One button covers the card; the "More" button stays above it. */
+.test-card__open {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* Hover is not designed. */
+.test-card:has(> .test-card__open:hover) {
+  box-shadow: var(--shadow-card);
+}
+
+.test-card:has(> .test-card__open:focus-visible) {
+  outline: var(--border-width-focused) solid var(--actions-border-focus);
+  outline-offset: 2px;
+}
+
+.test-card__open:focus-visible {
+  outline: none;
+}
+
+/* Header */
+.test-card__header {
+  display: flex;
+  gap: var(--spacing-150);
+  align-items: center;
+  min-height: 40px;
+}
+
+.test-card__badge {
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+
+.test-card__badge-bg {
+  fill: var(--colour-purple-100);
+}
+
+.test-card__badge-handle {
+  fill: none;
+  stroke: var(--colour-purple-600);
+}
+
+.test-card__badge-lid {
+  fill: var(--colour-purple-400);
+}
+
+.test-card__badge-box {
+  fill: var(--colour-purple-600);
+}
+
+.test-card__badge--zwickroell .test-card__badge-bg {
+  fill: var(--colour-neutral-100);
+}
+
+.test-card__badge--zwickroell .test-card__badge-handle {
+  stroke: var(--colour-neutral-900);
+}
+
+.test-card__badge--zwickroell .test-card__badge-lid {
+  fill: var(--colour-red-600);
+}
+
+.test-card__badge--zwickroell .test-card__badge-box {
+  fill: var(--colour-neutral-900);
+}
+
+/* Segoe UI sits ~1px low: raise the text so it looks centred. */
+.test-card__meta {
+  position: relative;
+  top: -1px;
+  display: flex;
+  flex: 1 1 0;
+  gap: var(--spacing-100);
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  color: var(--text-default-label-dark);
+  font-size: var(--font-size-label-medium);
+  line-height: normal;
+  white-space: nowrap;
+}
+
+/* A long author name is cut off, not the date. */
+.test-card__meta > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.test-card__lock {
+  flex: none;
+  color: var(--colour-neutral-500);
+}
+
+.test-card__more.button {
+  position: relative;
+  z-index: 2;
+  color: var(--icon-default);
+}
+
+/* Picture */
+.test-card__media {
+  position: relative;
+  aspect-ratio: 300 / 200;
+  overflow: hidden;
+  border-radius: var(--radius-medium);
+  background: var(--test-card-tint);
+}
+
+.test-card__art {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.test-card__specimen {
+  fill: var(--colour-blue-400);
+}
+
+.test-card__grip {
+  fill: var(--colour-neutral-300);
+}
+
+.test-card__arrow {
+  fill: var(--colour-neutral-900);
+}
+
+.test-card__inset-arrow {
+  fill: none;
+  stroke: var(--colour-neutral-900);
+  stroke-width: 0.5;
+  stroke-linecap: round;
+}
+
+.test-card__axes {
+  fill: var(--colour-neutral-700);
+}
+
+.test-card__curve {
+  fill: none;
+  stroke: var(--test-card-line);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.test-card__stop-top {
+  stop-color: var(--test-card-fill);
+}
+
+.test-card__stop-bottom {
+  stop-color: var(--test-card-tint);
+}
+
+.test-card__inset {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  border-radius: var(--radius-large);
+  background: rgb(255 255 255 / 90%);
+  box-shadow: 4px 4px 5px #666b701a; /* Figma's shadow; no token. */
+}
+
+/* Text */
+.test-card__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-150);
+  min-height: 87px; /* Keeps cards with one or two title lines level. */
+}
+
+.test-card__title {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  color: var(--colour-neutral-900);
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-semi-bold);
+  line-height: normal;
+  overflow-wrap: anywhere;
+  text-transform: capitalize;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.test-card__subtitle,
+.test-card__description {
+  margin: 0;
+  color: var(--actions-text-subtext);
+  font-size: var(--font-size-label-medium);
+  font-weight: var(--font-weight-semi-bold);
+  line-height: normal;
+}
+
+.test-card__subtitle {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Add card: as tall as the others at the same width. */
+.test-card--add {
+  aspect-ratio: 300 / 360;
+}
+
+.test-card__plus {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 274 / 218.67;
+  border-radius: var(--radius-xlarge);
+  background: var(--colour-neutral-50);
+  fill: var(--colour-teal-500);
+}

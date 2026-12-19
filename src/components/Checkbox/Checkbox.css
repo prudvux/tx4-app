@@ -1,0 +1,144 @@
+/* Box sizes are from Figma; no tokens exist for them. */
+
+.checkbox {
+  --checkbox-cell: 22px;
+  --checkbox-text-gap: var(--spacing-25);
+
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--spacing-100);
+  min-height: 24px;
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-label-medium);
+  line-height: normal;
+  cursor: pointer;
+}
+
+.checkbox--large {
+  --checkbox-cell: 26px;
+  --checkbox-text-gap: var(--spacing-50);
+
+  font-size: var(--font-size-label-large);
+}
+
+/* The box sits 2px inside this cell. */
+.checkbox__control {
+  position: relative;
+  flex: none;
+  width: var(--checkbox-cell);
+  height: var(--checkbox-cell);
+}
+
+/* The real checkbox: invisible, on top, and at least 24px to be easy to hit. */
+.checkbox__control > input {
+  position: absolute;
+  z-index: 1;
+  inset: -1px;
+  width: calc(100% + 2px);
+  height: calc(100% + 2px);
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.checkbox__box {
+  position: absolute;
+  inset: var(--spacing-25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: var(--border-width-default) solid var(--actions-border-default);
+  border-radius: var(--radius-small);
+  background: var(--actions-surface-default);
+  color: var(--actions-icon-default);
+}
+
+.checkbox__icon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.checkbox__check,
+.checkbox__dash {
+  display: none;
+}
+
+input:checked:not(:indeterminate) + .checkbox__box .checkbox__check,
+input:indeterminate + .checkbox__box .checkbox__dash {
+  display: inline;
+}
+
+input:is(:checked, :indeterminate) + .checkbox__box {
+  border-color: var(--actions-border-focus);
+  background: var(--actions-surface-selected);
+}
+
+.checkbox:hover input:not(:checked, :indeterminate, :disabled) + .checkbox__box,
+input:focus-visible:not(:checked, :indeterminate) + .checkbox__box {
+  border-color: var(--actions-border-hover);
+}
+
+/* 2px gap, then the ring. */
+input:focus-visible + .checkbox__box {
+  outline: var(--border-width-default) solid var(--actions-border-focus);
+  outline-offset: 2px;
+}
+
+.checkbox__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--checkbox-text-gap);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.checkbox__label {
+  color: var(--actions-text-heading);
+}
+
+.checkbox__subtext {
+  color: var(--actions-text-subtext);
+  font-size: var(--font-size-label-small);
+}
+
+.checkbox--large .checkbox__subtext {
+  font-size: var(--font-size-label-medium);
+}
+
+.checkbox:has(input:disabled) {
+  cursor: default;
+}
+
+input:disabled + .checkbox__box {
+  border-color: var(--actions-border-disabled);
+  background: var(--actions-surface-disabled);
+  color: var(--actions-text-heading);
+}
+
+/* Figma greys the text when unchecked, and keeps it dark when checked. */
+.checkbox:has(input:disabled:not(:checked, :indeterminate))
+  :is(.checkbox__label, .checkbox__subtext) {
+  color: var(--actions-text-disabled);
+}
+
+@media (forced-colors: active) {
+  .checkbox input:is(:checked, :indeterminate) + .checkbox__box {
+    forced-color-adjust: none;
+    border-color: Highlight;
+    background: Highlight;
+    color: HighlightText;
+  }
+
+  .checkbox input:disabled + .checkbox__box {
+    forced-color-adjust: none;
+    border-color: GrayText;
+    background: Canvas;
+    color: GrayText;
+  }
+}

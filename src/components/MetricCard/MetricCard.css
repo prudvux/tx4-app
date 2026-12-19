@@ -1,0 +1,184 @@
+/* Card shell: the shadow and the accent colour of the type. */
+.metric-card {
+  --metric-card-accent: var(--border-success);
+  --metric-card-marker: var(--icon-success);
+  min-height: 0;
+  box-shadow: var(--shadow-card);
+}
+
+.metric-card--warning {
+  --metric-card-accent: var(--border-warning);
+  --metric-card-marker: var(--icon-warning);
+}
+
+.metric-card--critical {
+  --metric-card-accent: var(--border-danger);
+  /* Figma colours the critical marker with the text token. */
+  --metric-card-marker: var(--text-danger);
+}
+
+.metric-card .card__strip {
+  background: var(--metric-card-accent);
+}
+
+/* Body: 16 / 12 padding, 12 gap (Card's default is 24 / 12 and 8). */
+.metric-card .card__body {
+  align-items: flex-start;
+  gap: var(--spacing-150);
+  padding: var(--spacing-200) var(--spacing-150);
+}
+
+.metric-card > .card__main > .card__body > * {
+  max-width: 100%;
+}
+
+.metric-card__icon {
+  display: flex;
+  color: var(--card-icon-default);
+}
+
+.metric-card__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-25);
+  width: 100%;
+  min-width: 0;
+}
+
+.metric-card__headline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+}
+
+/* Segoe UI sits ~1px low: raise the text so it looks centred. */
+.metric-card__title,
+.metric-card__value,
+.metric-card__subtitle {
+  position: relative;
+  top: -1px;
+  margin: 0;
+}
+
+.metric-card__title {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--card-text-heading);
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-semi-bold);
+  line-height: normal;
+  text-overflow: ellipsis;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+.metric-card__value {
+  overflow: hidden;
+  color: var(--text-default-body);
+  font-size: var(--font-size-display-medium);
+  font-weight: var(--font-weight-bold);
+  line-height: normal;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.metric-card__subtitle {
+  overflow: hidden;
+  color: var(--card-text-body);
+  font-size: var(--font-size-body-small, 1rem);
+  line-height: var(--line-height-small);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Tag */
+.metric-tag {
+  display: inline-flex;
+  flex: none;
+  gap: var(--spacing-50);
+  align-items: center;
+  padding: var(--spacing-50) var(--spacing-100);
+  border-radius: var(--radius-medium);
+  font-size: var(--font-size-label-small);
+  font-weight: var(--font-weight-regular);
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.metric-tag__icon {
+  display: flex;
+  flex: none;
+}
+
+.metric-tag--success {
+  background: var(--surface-success-subtle);
+  color: var(--text-success);
+}
+
+.metric-tag--warning {
+  background: var(--surface-warning-subtle);
+  color: var(--text-warning);
+}
+
+.metric-tag--critical {
+  background: var(--surface-danger-subtle);
+  color: var(--text-danger);
+}
+
+.metric-tag--disabled {
+  background: var(--card-surface-disabled);
+  color: var(--text-disabled);
+}
+
+/* Sparkline */
+.sparkline {
+  position: relative;
+  flex: none;
+  width: 100%;
+  height: 90px; /* Figma's chart height; no token. */
+  color: var(--icon-success);
+}
+
+.sparkline--warning {
+  color: var(--icon-warning);
+}
+
+.sparkline--critical {
+  color: var(--text-danger);
+}
+
+.sparkline__svg {
+  position: absolute;
+  inset: 22px 0 0;
+  width: 100%;
+  height: calc(100% - 22px);
+  overflow: visible;
+}
+
+/* A ring (20% opacity) round a white dot, both with a 2px border. */
+.sparkline__marker {
+  position: absolute;
+  box-sizing: border-box;
+  width: 10.5px;
+  height: 10.5px;
+  border: 2px solid currentcolor;
+  border-radius: 50%;
+  background: var(--colour-base-white);
+  transform: translate(-50%, -50%);
+}
+
+.sparkline__marker::before {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  box-sizing: border-box;
+  width: 19.25px;
+  height: 19.25px;
+  border: 2px solid currentcolor;
+  border-radius: 50%;
+  opacity: 0.2;
+  content: '';
+  transform: translate(-50%, -50%);
+}

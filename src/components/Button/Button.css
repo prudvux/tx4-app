@@ -1,0 +1,220 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-50);
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 80px; /* Figma minimum width; no token. */
+  min-height: 42px;
+  padding: var(--spacing-100) var(--spacing-200);
+  border: var(--border-width-default) solid transparent;
+  border-radius: var(--radius-medium);
+  background: transparent;
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-action-small);
+  font-weight: 600;
+  line-height: 1.25;
+  cursor: pointer;
+}
+
+/* The design's focus ring: 1.5px, 3px out from the edge; no token. */
+.button:focus-visible {
+  outline: 1.5px solid var(--border-focus);
+  outline-offset: 1.5px;
+}
+
+.button:disabled {
+  cursor: default;
+}
+
+.button__text {
+  /* Segoe UI draws its letters 1px below the middle of the line. */
+  position: relative;
+  top: -1px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.button__icon {
+  display: flex;
+  flex: none;
+}
+
+.button__icon > svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Sizes */
+
+.button--medium {
+  min-height: 50px;
+  font-size: var(--font-size-action-medium);
+}
+
+.button--medium .button__icon > svg {
+  width: 24px;
+  height: 24px;
+}
+
+.button--large {
+  min-height: 58px;
+  font-size: var(--font-size-action-large);
+}
+
+.button--large .button__icon > svg {
+  width: 32px;
+  height: 32px;
+}
+
+/* Tertiary has no border and is 2px shorter. */
+.button--tertiary.button--small {
+  min-height: 40px;
+}
+
+.button--tertiary.button--medium {
+  min-height: 48px;
+}
+
+.button--tertiary.button--large {
+  min-height: 56px;
+}
+
+/* Icon only */
+
+.button--icon-only.button {
+  flex: none;
+  width: 40px;
+  min-width: 0;
+  height: 40px;
+  min-height: 0;
+  padding: 0;
+  border-radius: var(--radius-full);
+}
+
+.button--icon-only.button--small .button__icon > svg {
+  width: 24px;
+  height: 24px;
+}
+
+.button--icon-only.button--medium {
+  width: 48px;
+  height: 48px;
+}
+
+.button--icon-only.button--large {
+  width: 56px;
+  height: 56px;
+}
+
+/* Primary */
+
+.button--primary {
+  border-color: var(--button-primary-border-default);
+  background: var(--button-primary-background-default);
+  color: var(--button-primary-text-text);
+}
+
+.button--primary:hover:not(:disabled) {
+  border-color: var(--button-primary-border-hover);
+  background: var(--button-primary-background-hover);
+}
+
+.button--primary:active:not(:disabled) {
+  border-color: var(--button-primary-border-pressed);
+  background: var(--button-primary-background-pressed);
+}
+
+.button--primary:disabled {
+  border-color: transparent;
+  background: var(--button-primary-background-disabled);
+  color: var(--button-primary-text-disabled);
+}
+
+.button--primary.button--icon-only:disabled {
+  color: var(--icon-action-disabled-light);
+}
+
+/* Secondary */
+
+.button--secondary {
+  border-color: var(--button-secondary-border-deafult);
+  color: var(--button-secondary-text-text);
+}
+
+.button--secondary:hover:not(:disabled) {
+  border-color: var(--button-secondary-border-hover);
+  background: var(--button-secondary-background-hover);
+}
+
+.button--secondary:active:not(:disabled) {
+  border-color: var(--button-secondary-border-pressed);
+  background: var(--button-secondary-background-pressed);
+}
+
+/* Tertiary */
+
+.button--tertiary {
+  color: var(--button-tertiary-text-text);
+}
+
+/* Figma uses the secondary hover and pressed fills here. */
+.button--tertiary:hover:not(:disabled) {
+  background: var(--button-secondary-background-hover);
+}
+
+.button--tertiary:active:not(:disabled) {
+  background: var(--button-secondary-background-pressed);
+}
+
+.button--tertiary.button--icon-only {
+  color: var(--button-tertiary-icon-icon-only);
+}
+
+/* Destructive */
+
+.button--destructive {
+  border-color: var(--border-danger);
+  color: var(--text-danger);
+}
+
+.button--destructive .button__icon {
+  color: var(--icon-danger);
+}
+
+/* No semantic token for this lighter red. */
+.button--destructive:hover:not(:disabled) {
+  background: var(--colour-red-50);
+}
+
+.button--destructive:active:not(:disabled) {
+  background: var(--surface-danger-subtle);
+}
+
+/* Disabled, outlined and text buttons. Destructive is not designed. */
+
+.button--secondary:disabled,
+.button--destructive:disabled {
+  border-color: var(--button-secondary-border-disabled);
+}
+
+.button--secondary:disabled,
+.button--tertiary:disabled,
+.button--destructive:disabled {
+  color: var(--button-secondary-text-disabled);
+}
+
+.button--destructive:disabled .button__icon {
+  color: inherit;
+}
+
+.button--secondary.button--icon-only:disabled,
+.button--tertiary.button--icon-only:disabled,
+.button--destructive.button--icon-only:disabled {
+  color: var(--colour-neutral-300);
+}
+
+.button--destructive.button--icon-only:disabled .button__icon {
+  color: inherit;
+}

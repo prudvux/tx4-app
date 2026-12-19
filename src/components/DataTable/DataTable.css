@@ -1,0 +1,435 @@
+.data-table {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: var(--border-width-default) solid var(--border-light);
+  border-radius: var(--radius-large);
+  background: var(--surface-workspace);
+  overflow: hidden;
+  font-family: var(--font-family-primary);
+}
+
+.data-table__scroll {
+  position: relative;
+  min-height: 0;
+  overflow: auto;
+}
+
+.data-table__table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+}
+
+.data-table__cell {
+  box-sizing: border-box;
+  height: 48px;
+  padding: 0 var(--spacing-250);
+  overflow: hidden;
+  border-bottom: var(--border-width-default) solid var(--colour-neutral-200); /* Figma #e2e8f0; no token. */
+  color: var(--text-default-body); /* Figma #334155; no token. */
+  font-size: var(--font-size-body-small);
+  line-height: var(--line-height-small);
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.data-table__cell--check {
+  padding: 0 var(--spacing-100) 0 var(--spacing-250);
+}
+
+.data-table__head {
+  overflow: visible; /* the resize edge sticks out */
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--colour-neutral-100);
+  font-size: var(--font-size-label-medium);
+  font-weight: var(--font-weight-semi-bold);
+}
+
+th.data-table__cell--check {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--colour-neutral-100);
+}
+
+.data-table__head--active {
+  background: var(--colour-neutral-200);
+}
+
+.data-table__head-text {
+  /* Segoe UI sits ~1px low: raise the text so it looks centred. */
+  position: relative;
+  top: -1px;
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: middle;
+}
+
+.data-table__sort {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-100);
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.data-table__sort svg {
+  flex: none;
+  color: var(--text-default-caption); /* Figma #64748b; no token. */
+}
+
+.data-table__sort:focus-visible,
+.data-table__resize:focus-visible {
+  outline: 1.5px solid var(--border-focus);
+  outline-offset: 1.5px;
+}
+
+.data-table tbody td {
+  /* Segoe UI sits ~1px low: raise the text so it looks centred. */
+  padding-bottom: 2px;
+}
+
+.data-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.data-table__row--selected td {
+  background: var(--colour-neutral-50);
+}
+
+.data-table__dot {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin-right: var(--spacing-200);
+  border-radius: var(--radius-full);
+  vertical-align: middle;
+}
+
+/* The edge you drag. Wider than it looks, so it is easy to hit. */
+.data-table__resize {
+  position: absolute;
+  top: 0;
+  right: -6px;
+  bottom: 0;
+  z-index: 2;
+  width: 12px;
+  cursor: col-resize;
+  touch-action: none;
+}
+
+/* The guide shown while a column edge is moved. */
+.data-table__guide {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 3;
+  width: 4px;
+  margin-left: -2px;
+  background: var(--border-focus);
+  pointer-events: none;
+}
+
+.data-table__guide-handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 41px;
+  height: 41px;
+  box-sizing: border-box;
+  border: var(--border-width-focused) solid var(--border-focus);
+  border-radius: var(--radius-full);
+  background: var(--colour-base-white);
+  color: var(--border-focus);
+  transform: translate(-50%, -50%);
+}
+
+.data-table__empty {
+  padding: var(--spacing-300);
+}
+
+.data-table__footer {
+  flex: none;
+  border-top: var(--border-width-default) solid var(--border-light);
+}
+
+/* ---- Row hover and inactive rows ---- */
+.data-table
+  tbody
+  tr:not(.data-table__row--selected, .data-table__detail):hover
+  td {
+  /* Docs: a subtle highlight, distinct from selected. No colour is drawn. */
+  background: var(--colour-teal-50);
+}
+
+.data-table__row--inactive {
+  opacity: 0.5;
+}
+
+/* ---- Reordering: the grip above a header and the drop line ---- */
+.data-table__grip {
+  position: absolute;
+  top: -1px; /* hangs from the top edge: the frame clips anything above it */
+  left: 50%;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 13px;
+  padding: 0;
+  border: 1px solid var(--border-medium);
+  border-top: 0;
+  border-radius: 0 0 var(--radius-full) var(--radius-full);
+  background: var(--colour-base-white);
+  color: var(--icon-default);
+  cursor: grab;
+  opacity: 0;
+  transform: translateX(-50%);
+  touch-action: none;
+}
+
+.data-table__grip svg {
+  width: 14px;
+  height: 6px;
+}
+
+.data-table__head:hover .data-table__grip,
+.data-table__grip:focus-visible,
+.data-table__head--active .data-table__grip {
+  opacity: 1;
+}
+
+.data-table__grip:focus-visible {
+  outline: 1.5px solid var(--border-focus);
+  outline-offset: 1.5px;
+}
+
+.data-table__head--active .data-table__grip {
+  cursor: grabbing;
+}
+
+.data-table__drop {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 3;
+  width: 4px;
+  margin-left: -2px;
+  background: var(--border-focus);
+  pointer-events: none;
+}
+
+/* ---- Tree rows and detail rows ---- */
+.data-table__first {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-100);
+  min-width: 0;
+  padding-left: calc(var(--data-table-depth, 0) * 28px);
+}
+
+.data-table__toggle {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-small);
+  background: none;
+  color: var(--icon-default);
+  cursor: pointer;
+}
+
+.data-table__toggle:hover {
+  background: var(--colour-neutral-100);
+}
+
+.data-table__toggle:focus-visible {
+  outline: 1.5px solid var(--border-focus);
+  outline-offset: 1.5px;
+}
+
+.data-table__toggle svg {
+  transition: transform 120ms ease;
+}
+
+.data-table__toggle[aria-expanded='true'] svg {
+  transform: rotate(90deg);
+}
+
+.data-table__toggle-space {
+  flex: none;
+  width: 24px;
+}
+
+.data-table__branch {
+  display: none;
+}
+
+.data-table__cell--branch {
+  position: relative;
+}
+
+/* The line from a parent to its child rows: down the side, then across. */
+.data-table__cell--branch .data-table__branch {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--spacing-250) + (var(--data-table-depth) - 1) * 28px + 12px);
+  display: block;
+  width: 12px;
+  border-left: 1px solid var(--border-medium);
+}
+
+.data-table__cell--branch .data-table__branch::after {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  border-top: 1px solid var(--border-medium);
+  content: '';
+}
+
+.data-table__cell--last-child .data-table__branch {
+  bottom: 50%;
+}
+
+.data-table__cell--last-child .data-table__branch::after {
+  top: 100%; /* the line ends at the middle of the row */
+}
+
+.data-table tbody .data-table__detail td {
+  height: auto;
+  padding: var(--spacing-200) var(--spacing-250);
+  background: var(--colour-neutral-50);
+  white-space: normal;
+}
+
+/* ---- Editing in place ---- */
+.data-table__cell--editable {
+  cursor: text;
+}
+
+.data-table__cell--editable:hover {
+  box-shadow: inset 0 0 0 1px var(--border-medium);
+}
+
+.data-table__cell--editable:focus-visible {
+  outline: 1.5px solid var(--border-focus);
+  outline-offset: -1.5px;
+}
+
+.data-table tbody .data-table__cell--editing {
+  position: relative;
+  overflow: visible;
+  padding-top: 0;
+  padding-right: var(--spacing-100);
+  padding-left: var(--spacing-100);
+}
+
+.data-table__editor {
+  box-sizing: border-box;
+  width: 100%;
+  height: 36px;
+  padding: 0 var(--spacing-100);
+  border: var(--border-width-focused) solid var(--border-focus);
+  border-radius: var(--radius-small);
+  background: var(--colour-base-white);
+  color: inherit;
+  font: inherit;
+}
+
+.data-table__editor:focus {
+  outline: none;
+}
+
+.data-table__editor[aria-invalid='true'] {
+  border-color: var(--border-danger);
+}
+
+.data-table__error {
+  position: absolute;
+  top: calc(100% - 4px);
+  left: var(--spacing-100);
+  z-index: 4;
+  padding: var(--spacing-25) var(--spacing-100);
+  border-radius: var(--radius-small);
+  background: var(--surface-danger-subtle);
+  color: var(--text-danger);
+  font-size: var(--font-size-label-small);
+  line-height: var(--line-height-xsmall);
+  white-space: nowrap;
+}
+
+.data-table__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---- Docs: alignment, keyboard focus on rows, elevation, sticky first column ---- */
+.data-table__cell--right {
+  text-align: right;
+}
+
+.data-table tbody tr:focus-visible {
+  outline: var(--border-width-focused) solid var(--border-focus);
+  outline-offset: -2px;
+}
+
+/* A shadow under the header once rows have scrolled beneath it. */
+.data-table--scrolled .data-table__head,
+.data-table--scrolled th.data-table__cell--check {
+  box-shadow: 0 2px 4px var(--colour-neutral-200);
+}
+
+.data-table__cell--sticky {
+  position: sticky;
+  z-index: 1;
+}
+
+.data-table td.data-table__cell--sticky {
+  background: var(--surface-workspace);
+}
+
+.data-table__row--selected td.data-table__cell--sticky {
+  background: var(--colour-neutral-50);
+}
+
+.data-table
+  tbody
+  tr:not(.data-table__row--selected):hover
+  td.data-table__cell--sticky {
+  background: var(--colour-teal-50);
+}
+
+th.data-table__cell--sticky {
+  z-index: 3; /* above the sticky body cells, in the corner */
+}
+
+.data-table--scrolled-x .data-table__cell--sticky:last-of-type,
+.data-table--scrolled-x .data-table__cell--sticky + .data-table__cell--sticky {
+  box-shadow: 2px 0 4px var(--colour-neutral-200);
+}

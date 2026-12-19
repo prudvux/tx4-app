@@ -1,0 +1,90 @@
+.link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-50);
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: var(--spacing-50) var(--spacing-150);
+  border-radius: var(--radius-medium);
+  color: var(--colour-blue-600);
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-label-medium);
+  line-height: 21px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.link--small {
+  padding-inline: var(--spacing-100);
+  font-size: var(--font-size-label-small);
+  line-height: 19px;
+}
+
+.link--large {
+  padding-inline: var(--spacing-200);
+  font-size: var(--font-size-label-large);
+  line-height: 24px;
+}
+
+/* A 44px touch target for the small link without changing how it looks. */
+.link--small::after {
+  content: '';
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 44px;
+  transform: translateY(-50%);
+}
+
+.link__text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.link > svg {
+  position: relative;
+  /* Letters sit below the middle of their line box; this lines the icon up. */
+  top: 1px;
+  flex: none;
+}
+
+/* Read by screen readers, not shown. */
+.link__hint {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.link--truncate .link__text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.link--visited:visited {
+  color: var(--colour-purple-800);
+}
+
+.link[href]:hover {
+  background: var(--colour-neutral-100);
+  color: var(--colour-blue-700);
+}
+
+/* Pressed, or the page you are on. Not drawn in Figma. */
+.link[href]:active,
+.link[href][aria-current]:not([aria-current='false']) {
+  color: var(--colour-blue-800);
+}
+
+.link:focus-visible {
+  outline: var(--border-width-focused) solid var(--actions-border-focus);
+  outline-offset: calc(-1 * var(--border-width-focused));
+}
+
+.link[aria-disabled='true'] {
+  color: var(--actions-text-disabled);
+  cursor: default;
+}

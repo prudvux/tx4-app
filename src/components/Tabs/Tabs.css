@@ -1,0 +1,98 @@
+/* The 58px tab height and 2px ring are Figma's; no tokens exist for them. */
+
+.tabs {
+  min-width: 0;
+  font-family: var(--font-family-primary);
+}
+
+/* One row; it scrolls instead of wrapping. */
+.tabs__list {
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.tabs__tab {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-100);
+  box-sizing: border-box;
+  /* Longer labels are cut off; more tabs than fit scroll. */
+  max-width: 240px;
+  height: 58px;
+  padding: 0 var(--spacing-300);
+  border: 0;
+  border-bottom: var(--border-width-default) solid var(--actions-border-default);
+  border-radius: var(--radius-xsmall);
+  background: transparent;
+  color: var(--text-navigation-default);
+  font: inherit;
+  font-size: var(--font-size-h3);
+  font-weight: var(--font-weight-semi-bold);
+  line-height: normal;
+  cursor: pointer;
+}
+
+.tabs__tab:hover:not([aria-selected='true'], [aria-disabled]),
+.tabs__tab:active:not([aria-selected='true'], [aria-disabled]) {
+  border-bottom-color: var(--actions-border-hover);
+  background: var(--colour-neutral-100);
+  color: var(--text-navigation-hovered);
+}
+
+.tabs__tab[aria-selected='true'] {
+  border-bottom: var(--border-width-focused) solid var(--actions-border-pressed);
+  color: var(--text-action-secondary-hover);
+}
+
+.tabs__tab[aria-disabled] {
+  border-bottom-color: var(--actions-border-disabled);
+  background: var(--actions-surface-disabled);
+  color: var(--actions-text-disabled);
+  cursor: default;
+}
+
+/* Inside the tab, where the scrolling list cannot clip it. */
+.tabs__tab:focus-visible {
+  outline: 2px solid var(--actions-border-focus);
+  outline-offset: -2px;
+}
+
+.tabs__label {
+  position: relative;
+  top: -1px;
+  overflow: hidden;
+  min-width: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tabs__icon {
+  display: flex;
+  flex: none;
+}
+
+.tabs__icon > svg {
+  width: 24px;
+  height: 24px;
+}
+
+.tabs__panel {
+  padding: var(--spacing-200) 0;
+}
+
+.tabs__panel:focus-visible {
+  outline: var(--border-width-default) solid var(--actions-border-focus);
+}
+
+@media (forced-colors: active) {
+  .tabs__tab[aria-selected='true'] {
+    border-bottom: 4px solid Highlight;
+  }
+
+  .tabs__tab[aria-disabled] {
+    color: GrayText;
+  }
+}

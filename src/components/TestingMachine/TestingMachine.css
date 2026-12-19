@@ -1,0 +1,94 @@
+.testing-machine {
+  --part-viewer-height: 640px;
+}
+
+/* The design's button is a filled 32px red circle, unlike the outlined destructive one. */
+.testing-machine__unlinked.button--icon-only.button {
+  width: 32px;
+  height: 32px;
+  border-color: var(--border-danger);
+  background: var(--border-danger);
+}
+
+.testing-machine__unlinked.button--destructive .button__icon,
+.testing-machine__unlinked.button--destructive .button__icon > svg {
+  width: 16px;
+  height: 16px;
+  color: var(--text-action-primary);
+}
+
+.testing-machine__unlinked.button--destructive:hover:not(:disabled) {
+  background: var(--action-danger);
+}
+
+.testing-machine__zoom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--spacing-200);
+}
+
+.testing-machine__zoom button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-50);
+  /* The design's pill is 150 by 40; there is no token for its width. */
+  width: 150px;
+  height: 40px;
+  border: 1px solid var(--colour-neutral-300);
+  border-radius: var(--radius-full);
+  background: var(--surface-workspace);
+  color: var(--colour-neutral-600);
+  font: var(--font-weight-semi-bold) var(--font-size-action-small) /
+    var(--line-height-medium) var(--font-family-primary);
+  cursor: pointer;
+}
+
+/* Segoe UI sits about 1px low beside an icon. */
+.testing-machine__zoom span {
+  position: relative;
+  top: -1px;
+}
+
+.testing-machine__zoom button[aria-pressed='true'] {
+  border-color: var(--colour-neutral-800);
+  background: var(--colour-neutral-800);
+  color: var(--text-action-primary);
+  box-shadow: 5px 5px 15px rgb(0 0 0 / 15%); /* from the design; no token */
+}
+
+.testing-machine button:focus-visible {
+  outline: 2px solid var(--border-default);
+  outline-offset: 2px;
+}
+
+/* The same parts that can be clicked in the view, for keyboard users. */
+.testing-machine__parts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--spacing-50);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.testing-machine__parts:not(:focus-within),
+.testing-machine__status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.testing-machine__parts button {
+  padding: var(--spacing-50) var(--spacing-100);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-medium);
+  background: var(--surface-workspace);
+  font: inherit;
+  cursor: pointer;
+}

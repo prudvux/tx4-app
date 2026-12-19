@@ -1,0 +1,212 @@
+.time-picker {
+  box-sizing: border-box;
+  max-width: 100%;
+  border: var(--border-width-default) solid var(--border-light);
+  background: var(--input-fields-surface-default);
+  color: var(--input-fields-text-default);
+  font-family: var(--font-family-primary);
+  line-height: normal;
+}
+
+.time-picker--scroll {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-50);
+  width: 731px; /* The design's width; no token. */
+  padding: var(--spacing-150) var(--spacing-200);
+  border-radius: var(--radius-medium);
+}
+
+/* Square corners, as drawn. */
+.time-picker--dropdown {
+  width: 709px; /* The design's width; no token. */
+  padding: var(--spacing-50);
+}
+
+.time-picker__header {
+  /* 4px, less 1px above: Segoe UI draws its letters below the middle. */
+  padding: 3px 0 13px;
+  border-bottom: var(--border-width-default) solid var(--border-light);
+  color: var(--colour-neutral-800);
+  font-size: var(--font-size-label-large);
+  line-height: 24px;
+  text-align: center;
+}
+
+.time-picker__columns {
+  display: flex;
+  justify-content: center;
+  gap: 48px; /* The design's gap; --spacing-600. */
+}
+
+.time-picker__column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-200);
+  width: 36px; /* No token. */
+  font-size: var(--font-size-label-small);
+}
+
+.time-picker__wheel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-100);
+}
+
+.time-picker .time-picker__arrow {
+  width: 34px; /* No token. */
+  min-width: 0;
+  height: 34px;
+  min-height: 0;
+  color: var(--icon-default);
+}
+
+.time-picker .time-picker__arrow:hover {
+  color: var(--actions-surface-selected);
+}
+
+.time-picker .time-picker__arrow .button__icon > svg {
+  width: 16px;
+  height: 16px;
+}
+
+.time-picker__values {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-25);
+  border-radius: var(--radius-medium);
+}
+
+.time-picker__value {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding-bottom: 2px; /* Text 1px up, to look centred. */
+  border-radius: var(--radius-medium);
+  cursor: pointer;
+  user-select: none;
+}
+
+.time-picker__value--2 {
+  width: 32px;
+  height: 27px;
+  font-size: var(--font-size-label-small);
+}
+
+.time-picker__value--1 {
+  width: 34px;
+  height: 29px;
+  font-size: var(--font-size-label-medium);
+}
+
+.time-picker__value--0 {
+  width: 36px;
+  height: 32px;
+  background: var(--input-fields-surface-hovered);
+  color: var(--colour-neutral-800);
+  font-size: var(--font-size-label-large);
+}
+
+.time-picker__value:hover {
+  background: var(--input-fields-surface-hovered);
+}
+
+.time-picker__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing-200);
+  padding-top: var(--spacing-100);
+  border-top: var(--border-width-default) solid var(--border-light);
+}
+
+.time-picker .time-picker__footer > button {
+  /* The design's button width, giving way when narrow; no token. */
+  flex: 0 1 139px;
+  min-height: 34px;
+  padding-block: 0;
+}
+
+.time-picker__list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-25);
+  /* Five rows, as designed, then scroll. */
+  max-height: calc(5 * 36px + 4 * var(--spacing-25));
+  overflow-y: auto;
+}
+
+.time-picker__option {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 7px; /* No token. */
+  height: 36px;
+  /* Text 1px up, to look centred. */
+  padding: 0 var(--spacing-100) 2px;
+  border: 0;
+  border-radius: var(--radius-small);
+  background: none;
+  color: inherit;
+  font-family: inherit;
+  font-size: var(--font-size-label-medium);
+  cursor: pointer;
+}
+
+/* The checkbox drawn on each row. It only shows which one is chosen. */
+.time-picker__option::before {
+  content: '';
+  flex: none;
+  box-sizing: border-box;
+  width: 17.5px;
+  height: 17.5px;
+  margin-top: 2px; /* Back to the middle of the uneven padding. */
+  border: var(--border-width-default) solid #cbd5e1; /* No token. */
+  border-radius: var(--radius-small);
+  background: var(--colour-base-white) center / 12.25px no-repeat;
+}
+
+.time-picker__option:hover {
+  background: var(--input-fields-surface-hovered);
+  color: var(--colour-neutral-900);
+}
+
+.time-picker__option:hover::before {
+  border-color: #94a3b8; /* checkbox hover border; no token. */
+}
+
+.time-picker__option[aria-selected='true'] {
+  background: var(--colour-teal-100);
+  color: var(--colour-neutral-900);
+}
+
+.time-picker__option[aria-selected='true']::before {
+  border-color: var(--actions-surface-selected);
+  background-color: var(--actions-surface-selected);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 7.5 5.5 10.5 11.5 3.5'/%3E%3C/svg%3E");
+}
+
+.time-picker__values:focus-visible,
+.time-picker__option:focus-visible {
+  outline: var(--border-width-focused) solid var(--actions-border-focus);
+  outline-offset: -2px;
+}
+
+@media (forced-colors: active) {
+  .time-picker__value--0 {
+    outline: var(--border-width-focused) solid Highlight;
+  }
+
+  .time-picker__option::before {
+    border-color: CanvasText;
+  }
+
+  .time-picker__option[aria-selected='true']::before {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+}

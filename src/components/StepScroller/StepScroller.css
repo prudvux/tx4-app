@@ -1,0 +1,132 @@
+.step-scroller {
+  /* Figma's card size; no tokens. */
+  --step-width: min(480px, calc(100% - 80px));
+  --step-height: 540px;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 640px;
+  overflow: clip;
+  touch-action: pan-x;
+}
+
+/* The outer parts fade out; the current card stays clear of the fade. */
+.step-scroller__stage {
+  position: absolute;
+  inset: 0;
+  mask-image: linear-gradient(
+    transparent,
+    #000 max(0px, calc(50% - var(--step-height) / 2 - 5px)),
+    #000 min(100%, calc(50% + var(--step-height) / 2 + 5px)),
+    transparent
+  );
+}
+
+.step-scroller__slide {
+  position: absolute;
+  top: calc(50% - var(--step-height) / 2);
+  left: calc(50% - var(--step-width) / 2);
+  width: var(--step-width);
+  height: var(--step-height);
+  transition:
+    transform 0.3s ease,
+    opacity 0.3s ease,
+    visibility 0.3s;
+}
+
+/* Half of each card (scaled 0.8 for the neighbour) and the 20px between. */
+.step-scroller__slide--previous {
+  transform: translateY(calc(var(--step-height) * -0.9 - 20px)) scale(0.8);
+}
+
+.step-scroller__slide--next {
+  transform: translateY(calc(var(--step-height) * 0.9 + 20px)) scale(0.8);
+}
+
+.step-scroller__slide--before,
+.step-scroller__slide--after {
+  visibility: hidden;
+  opacity: 0;
+}
+
+.step-scroller__slide--before {
+  transform: translateY(calc(var(--step-height) * -1.6)) scale(0.8);
+}
+
+.step-scroller__slide--after {
+  transform: translateY(calc(var(--step-height) * 1.6)) scale(0.8);
+}
+
+.step-scroller__step {
+  height: 100%;
+  border-radius: var(--radius-xlarge);
+}
+
+/* Focused only to announce the step; the card is not a control. */
+.step-scroller__step:focus {
+  outline: none;
+}
+
+.step-scroller__peek {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+}
+
+/* In the carousel every card is the same size, and long content scrolls. */
+.step-scroller .card.step-card {
+  max-width: none;
+  height: 100%;
+  min-height: 0;
+}
+
+.step-scroller .card__main {
+  min-height: 0;
+}
+
+.step-scroller .card__body {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: auto;
+}
+
+.step-scroller .card__body > * {
+  flex-shrink: 0;
+}
+
+.step-scroller__dots {
+  position: absolute;
+  top: 50%;
+  left: max(8px, calc(50% - var(--step-width) / 2 - 59px));
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-200);
+  transform: translateY(-50%);
+}
+
+.step-scroller__dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--colour-neutral-200);
+}
+
+.step-scroller__dot--active {
+  background: var(--button-primary-background-default);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .step-scroller__slide {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .step-scroller__dot {
+    border: 1px solid CanvasText;
+  }
+
+  .step-scroller__dot--active {
+    background: CanvasText;
+  }
+}

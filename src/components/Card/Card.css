@@ -1,0 +1,293 @@
+.card {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  min-width: 240px; /* Figma's card minimum; no token. */
+  min-height: 200px;
+  overflow: hidden;
+  border: var(--border-width-default) solid var(--card-border-default);
+  border-radius: var(--radius-xlarge);
+  background: var(--card-surface-default);
+  font-family: var(--font-family-primary);
+}
+
+.card--left-horizontal,
+.card--right-horizontal {
+  flex-direction: row;
+}
+
+.card--left-horizontal .card__main,
+.card--right-horizontal .card__main {
+  flex: 1 1 0;
+}
+
+.card--selectable:hover {
+  background: var(--card-surface-hover);
+}
+
+.card--selected,
+.card--selected:hover {
+  border-color: var(--card-border-pressed);
+  background: var(--card-surface-pressed);
+  box-shadow: 0 5px 15px var(--colour-neutral-100);
+}
+
+/* Half opacity on the content, not the border, as designed. */
+.card--dimmed .card__strip,
+.card--dimmed .card__main,
+.card--dimmed .card__media {
+  opacity: 0.5;
+}
+
+.card__strip {
+  flex: none;
+  align-self: stretch;
+  background: var(--card-border-stroke);
+}
+
+.card--vertical .card__strip {
+  height: 4px;
+}
+
+.card--left-horizontal .card__strip,
+.card--right-horizontal .card__strip {
+  width: 4px;
+}
+
+.card__main {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.card__body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--spacing-100);
+  padding: var(--spacing-300) var(--spacing-150);
+  color: var(--card-text-body);
+}
+
+.card--selected .card__body {
+  color: var(--card-text-body-selected);
+}
+
+.card__media {
+  position: relative;
+  flex: none;
+  overflow: hidden;
+  align-self: stretch;
+  /* Figma: a square as tall as the card, 252px in the sample. Override with --card-media-size. */
+  width: var(--card-media-size, 252px);
+  background: var(--card-surface-default);
+}
+
+/* The image fills the square; it never sets the card height. */
+.card__media > * {
+  position: absolute;
+  inset: 0;
+}
+
+/* Header */
+.card__header {
+  display: flex;
+  gap: var(--spacing-100);
+  align-items: center;
+  padding: var(--spacing-150);
+  border-bottom: var(--border-width-default) solid var(--card-border-default);
+}
+
+.card__header-icon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  color: var(--card-icon-default);
+}
+
+.card__header-text {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* Segoe UI sits ~1px low: raise the text so it looks centred. */
+.card__title,
+.card__subtitle,
+.card__metadata {
+  position: relative;
+  top: -1px;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card__title {
+  color: var(--card-text-heading);
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-semi-bold);
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.card__subtitle {
+  color: var(--card-text-sub-heading);
+  font-size: var(--font-size-label-small);
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.card__header-actions {
+  display: flex;
+  flex: none;
+  gap: var(--spacing-50);
+  align-items: center;
+}
+
+/* Toolbar and tags */
+.card__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-100);
+  align-items: center;
+  padding: var(--spacing-100) var(--spacing-150);
+}
+
+.card__tag {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 2px 12px 4px;
+  border: 0;
+  border-radius: var(--radius-small);
+  background: var(--card-surface-tag);
+  color: var(--card-text-tag);
+  font: inherit;
+  font-size: var(--font-size-label-small);
+  line-height: normal;
+}
+
+button.card__tag {
+  cursor: pointer;
+}
+
+.card__tag--selected {
+  background: var(--card-surface-tag-selected);
+}
+
+/* Status pill */
+.card__status {
+  display: inline-flex;
+  gap: var(--spacing-50);
+  align-items: center;
+  box-sizing: border-box;
+  padding: var(--spacing-50) var(--spacing-150) 6px;
+  border: var(--border-width-default) solid var(--border-success);
+  border-radius: var(--radius-full);
+  background: var(--surface-success-subtle);
+  color: var(--text-success);
+  font-size: var(--font-size-label-small);
+  line-height: normal;
+}
+
+.card__status--info {
+  border-color: var(--border-info);
+  background: var(--surface-info-subtle);
+  color: var(--text-info);
+}
+
+.card__status--warning {
+  border-color: var(--border-warning);
+  background: var(--surface-warning-subtle);
+  color: var(--text-warning);
+}
+
+.card__status--danger {
+  border-color: var(--border-danger);
+  background: var(--surface-danger-subtle);
+  color: var(--text-danger);
+}
+
+.card__status-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background: currentcolor;
+}
+
+/* Image */
+.card__image {
+  overflow: hidden;
+  background: var(--card-surface-image-bg);
+}
+
+.card__image > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Footer */
+.card__footer {
+  display: flex;
+  gap: var(--spacing-100);
+  align-items: center;
+  justify-content: flex-end;
+  padding: var(--spacing-150);
+  border-top: var(--border-width-default) solid var(--card-border-default);
+}
+
+.card__metadata {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-width: 0;
+  color: var(--card-text-meta-data);
+  font-size: var(--font-size-label-small);
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.card__footer-actions {
+  display: flex;
+  flex: none;
+  gap: var(--spacing-100);
+  align-items: center;
+}
+
+/* Selectable: one button spans the card; real controls stay on top of it. */
+.card__select {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.card--selectable a,
+.card--selectable button:not(.card__select),
+.card--selectable input,
+.card--selectable select,
+.card--selectable textarea {
+  position: relative;
+  z-index: 2;
+}
+
+.card:has(.card__select:focus-visible) {
+  outline: var(--border-width-focused) solid var(--actions-border-focus);
+  outline-offset: 2px;
+}

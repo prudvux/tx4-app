@@ -1,0 +1,285 @@
+.date-picker {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-100);
+  box-sizing: border-box;
+  /* Widths come from the design; there are no tokens. */
+  width: 474px;
+  max-width: 100%;
+  padding: var(--spacing-150);
+  border: var(--border-width-default) solid var(--border-light);
+  border-radius: var(--radius-medium);
+  background: var(--input-fields-surface-default);
+  color: var(--colour-neutral-800);
+  font-family: var(--font-family-primary);
+  line-height: normal;
+}
+
+.date-picker--range {
+  width: 722px;
+}
+
+.date-picker__months {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-200) 48px; /* The design's gap; no token. */
+}
+
+.date-picker__months > .date-picker__month {
+  flex: 1 1 280px;
+  min-width: 0;
+}
+
+.date-picker__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-100);
+  padding-bottom: var(--spacing-100);
+  border-bottom: var(--border-width-default) solid var(--border-light);
+}
+
+.date-picker .date-picker__arrow {
+  flex: none;
+  width: 34px; /* No token. */
+  min-width: 0;
+  height: 34px;
+  min-height: 0;
+  color: var(--icon-default);
+}
+
+.date-picker .date-picker__arrow:hover {
+  color: var(--actions-surface-selected);
+}
+
+.date-picker .date-picker__arrow .button__icon > svg {
+  width: 16px;
+  height: 16px;
+}
+
+.date-picker__titles {
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-100);
+}
+
+.date-picker__title,
+.date-picker__heading {
+  /* 4px, less 1px above: Segoe UI draws its letters below the middle. */
+  padding: 3px var(--spacing-100) 5px;
+  border: 0;
+  border-radius: var(--radius-medium);
+  background: none;
+  color: inherit;
+  font-family: inherit;
+  font-size: var(--font-size-label-large);
+  line-height: 24px;
+}
+
+.date-picker__title {
+  cursor: pointer;
+}
+
+.date-picker__title:hover {
+  background: var(--input-fields-surface-hovered);
+}
+
+.date-picker__grid {
+  width: 100%;
+  margin-block: var(--spacing-100) 0;
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-align: center;
+}
+
+.date-picker__grid th,
+.date-picker__grid td {
+  height: 35px; /* No token. */
+  padding: 0;
+}
+
+.date-picker__grid thead th {
+  height: 28px;
+  color: var(--colour-neutral-900);
+  font-size: var(--font-size-label-medium);
+  font-weight: var(--font-weight-regular);
+}
+
+.date-picker__grid thead .date-picker__week,
+.date-picker__grid tbody .date-picker__week {
+  color: var(--colour-neutral-600);
+  font-weight: var(--font-weight-regular);
+}
+
+.date-picker__grid tbody .date-picker__week,
+.date-picker__day,
+.date-picker__outside {
+  font-size: var(--font-size-label-small);
+}
+
+.date-picker__outside {
+  color: var(--colour-neutral-400);
+}
+
+.date-picker__day {
+  width: 28px; /* No token. */
+  height: 28px;
+  padding: 0 0 2px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.date-picker__day[aria-current='date'] {
+  background: var(--colour-neutral-200);
+}
+
+.date-picker__day:hover:not(:disabled) {
+  background: var(--input-fields-surface-hovered);
+}
+
+.date-picker__day.date-picker__day--selected {
+  background: var(--actions-surface-selected);
+  color: var(--colour-base-white);
+}
+
+.date-picker__day:disabled {
+  color: var(--colour-neutral-400);
+  cursor: default;
+}
+
+/* The 27px band behind a range. */
+.date-picker__in-range {
+  background: linear-gradient(
+    transparent 4px,
+    var(--colour-teal-50) 4px 31px,
+    transparent 31px
+  );
+}
+
+.date-picker__list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-50);
+  padding-top: var(--spacing-100);
+}
+
+.date-picker__item {
+  height: 37px; /* No token. */
+  padding: 0 var(--spacing-100) 2px;
+  border: 0;
+  border-radius: var(--radius-medium);
+  background: none;
+  color: inherit;
+  font-family: inherit;
+  font-size: var(--font-size-label-medium);
+  cursor: pointer;
+}
+
+.date-picker__item:hover:not(:disabled),
+.date-picker__item[aria-pressed='true'] {
+  background: var(--input-fields-surface-hovered);
+}
+
+.date-picker__item:disabled {
+  color: var(--colour-neutral-400);
+  cursor: default;
+}
+
+.date-picker__presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-200);
+  padding-top: var(--spacing-100);
+  border-top: var(--border-width-default) solid var(--border-light);
+}
+
+.date-picker__preset {
+  display: flex;
+  flex: 1 1 110px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-50);
+  padding: 3px var(--spacing-150) 5px;
+  border: var(--border-width-default) solid var(--border-light);
+  border-radius: var(--radius-medium);
+  background: none;
+  color: var(--text-default-label-dark);
+  font-family: inherit;
+  font-size: var(--font-size-label-small);
+  text-align: start;
+  cursor: pointer;
+}
+
+.date-picker__preset > strong {
+  font-size: var(--font-size-label-medium);
+  font-weight: var(--font-weight-semi-bold);
+}
+
+.date-picker__preset:hover:not(:disabled) {
+  background: var(--input-fields-surface-hovered);
+}
+
+/* Not drawn: shows which preset matches the choice. */
+.date-picker__preset[aria-pressed='true'] {
+  border-color: var(--actions-surface-selected);
+  background: var(--colour-teal-50);
+}
+
+.date-picker__preset:disabled {
+  color: var(--text-disabled);
+  cursor: default;
+}
+
+.date-picker__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing-200);
+  padding-top: var(--spacing-100);
+  border-top: var(--border-width-default) solid var(--border-light);
+}
+
+.date-picker .date-picker__footer > button {
+  /* The design's button width, giving way when narrow; no token. */
+  flex: 0 1 141px;
+  min-height: 34px;
+  padding-block: 0;
+}
+
+.date-picker__title:focus-visible,
+.date-picker__day:focus-visible,
+.date-picker__item:focus-visible,
+.date-picker__preset:focus-visible {
+  outline: var(--border-width-focused) solid var(--actions-border-focus);
+  outline-offset: 1px;
+}
+
+@media (forced-colors: active) {
+  .date-picker__day--selected,
+  .date-picker__item[aria-pressed='true'],
+  .date-picker__preset[aria-pressed='true'],
+  .date-picker__in-range {
+    outline: var(--border-width-focused) solid Highlight;
+    outline-offset: -2px;
+  }
+}
+
+/* Level with the day buttons, whose text is raised 1px to look centred. */
+.date-picker__grid tbody .date-picker__week {
+  padding-bottom: 2px;
+}
+
+.date-picker__outside {
+  display: inline-block;
+  height: 28px; /* As the day buttons. */
+  line-height: 26px;
+  vertical-align: middle;
+}
+
+/* A longer label widens its card rather than wrapping. */
+.date-picker__preset > strong {
+  white-space: nowrap;
+}

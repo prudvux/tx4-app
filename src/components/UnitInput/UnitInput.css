@@ -1,0 +1,89 @@
+/* The field, label and messages come from InputText. */
+
+.unit-input {
+  min-width: 128px;
+}
+
+.unit-input .input-text__control {
+  /* With the field padding, the value area keeps the design's 75px. */
+  min-width: 60px;
+}
+
+.unit-input__select {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-self: stretch;
+  align-items: center;
+  color: var(--actions-text-heading);
+  font-size: var(--font-size-label-small);
+}
+
+/* Vertical divider */
+.unit-input__select::before {
+  content: '';
+  width: 1px;
+  height: 22px;
+  background: var(--border-light);
+}
+
+.unit-input__button {
+  display: flex;
+  align-items: center;
+  /* The design's 64px selector: 11px before the unit, 23px before the chevron; no tokens. */
+  gap: 23px;
+  padding: var(--spacing-50) 1px var(--spacing-50) 11px;
+  border: 0;
+  border-radius: var(--radius-small);
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.unit-input__menu {
+  position: absolute;
+  z-index: 10;
+  /* 4px below the field, lined up with its right border. */
+  top: calc(100% + var(--spacing-50) + var(--border-width-default));
+  right: calc(-1 * (var(--spacing-100) + var(--border-width-default)));
+  min-width: 80px;
+  margin: 0;
+  padding: var(--spacing-50);
+  list-style: none;
+  border: var(--border-width-default) solid var(--border-light);
+  border-radius: var(--radius-medium);
+  background: var(--colour-neutral-50);
+}
+
+.unit-input__option {
+  display: flex;
+  align-items: center;
+  height: 34px;
+  padding-inline: 10px;
+  border-radius: 3px; /* The design's value; no token. */
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.unit-input__option:hover,
+.unit-input__option:focus {
+  background: var(--colour-neutral-200);
+}
+
+/* The design uses the border colour to fill the selected item. */
+.unit-input__option[aria-selected='true'] {
+  background: var(--border-light);
+}
+
+.input-text--error .unit-input__select {
+  color: var(--text-danger);
+}
+
+.input-text--disabled .unit-input__select {
+  color: var(--text-disabled);
+}
+
+.unit-input__button:disabled {
+  cursor: default;
+}

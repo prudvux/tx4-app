@@ -1,0 +1,156 @@
+.system-card {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-150);
+  width: 100%;
+  /* Figma draws it 332px wide; no tokens for the limits. */
+  min-width: 290px;
+  max-width: 340px;
+  padding: var(--spacing-100) var(--spacing-150) var(--spacing-150);
+  border: var(--border-width-default) solid var(--border-light);
+  border-radius: var(--radius-xlarge);
+  background: var(--card-surface-default);
+  font-family: var(--font-family-primary);
+  text-align: left;
+}
+
+/* One button covers the card; the "More" button stays above it. */
+.system-card__open {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* Hover is not designed. */
+.system-card:has(> .system-card__open:hover) {
+  box-shadow: var(--shadow-card);
+}
+
+.system-card:has(> .system-card__open:focus-visible) {
+  outline: var(--border-width-focused) solid var(--actions-border-focus);
+  outline-offset: 2px;
+}
+
+.system-card__open:focus-visible {
+  outline: none;
+}
+
+.system-card__top {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-50);
+}
+
+.system-card__header {
+  display: flex;
+  gap: var(--spacing-100);
+  align-items: center;
+  min-height: 40px;
+}
+
+/* Segoe UI sits ~1px low: raise the text so it looks centred. */
+.system-card__meta {
+  position: relative;
+  top: -1px;
+  display: flex;
+  flex: 1 1 0;
+  gap: var(--spacing-100);
+  align-items: baseline;
+  min-width: 0;
+  margin: 0;
+  color: var(--text-default-label-light);
+  font-size: var(--font-size-label-small);
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.system-card__author {
+  overflow: hidden;
+  color: var(--actions-text-subtext);
+  font-size: var(--font-size-label-medium);
+  text-overflow: ellipsis;
+}
+
+.system-card__more.button {
+  position: relative;
+  z-index: 2;
+  color: var(--icon-default);
+}
+
+.system-card__thumbnail {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border: 0.4px solid var(--border-light); /* Figma's hairline. */
+  border-radius: var(--radius-medium);
+  background: var(--colour-neutral-50);
+  color: var(--text-default-label-light);
+  font-size: var(--font-size-label-small);
+}
+
+.system-card__thumbnail img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* As designed: the rest of the machine grey and faint. */
+.system-card__thumbnail img.system-card__backdrop {
+  filter: grayscale(1);
+  opacity: 0.3;
+}
+
+.system-card__title {
+  display: -webkit-box;
+  height: 54px; /* Two lines, so that cards in a row stay level. */
+  margin: 0;
+  overflow: hidden;
+  color: var(--card-text-heading);
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-semi-bold);
+  line-height: 27px;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.system-card__specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-100);
+  align-items: baseline;
+  margin: 0;
+  color: var(--card-text-meta-data);
+  font-size: var(--font-size-label-small);
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.system-card__specs > div {
+  display: flex;
+  gap: var(--spacing-100);
+  align-items: baseline;
+}
+
+.system-card__fmax {
+  font-size: var(--font-size-body-small);
+}
+
+.system-card__specs dd {
+  margin: 0;
+  color: var(--text-default-label-dark);
+  font-size: var(--font-size-label-medium);
+  font-weight: var(--font-weight-semi-bold);
+}

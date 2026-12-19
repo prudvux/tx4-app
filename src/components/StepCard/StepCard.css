@@ -1,0 +1,19 @@
+/* Figma's card size; no tokens. It grows with its content. */
+.card.step-card {
+  width: 100%;
+  max-width: 480px;
+  min-height: 540px;
+  box-shadow: var(--shadow-card);
+}
+
+.step-card .card__header {
+  border-bottom: 0;
+}
+
+.step-card .card__title {
+  text-transform: capitalize;
+}
+
+.step-card .card__footer .button {
+  min-width: 140px; /* Figma */
+}

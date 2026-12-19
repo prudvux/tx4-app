@@ -1,0 +1,118 @@
+.divider {
+  /* Border/Medium in Figma is this grey; --border-medium is a darker one. */
+  --divider-line: var(--colour-neutral-400);
+
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.divider--horizontal {
+  width: 100%;
+  /* 14px in Figma (no token); the bottom allows for the 1px line. */
+  padding: 14px 0 13px;
+}
+
+.divider--vertical {
+  flex-direction: column;
+  flex: none;
+  align-self: stretch;
+  padding: 0 14px 0 13px;
+}
+
+/* Horizontal content takes the same 27px row whether or not there is any. */
+.divider--horizontal:has(.divider__content) {
+  padding-block: 14px;
+}
+
+.divider__line {
+  flex: 1;
+}
+
+.divider--horizontal > .divider__line {
+  height: 1px;
+}
+
+.divider--vertical > .divider__line {
+  width: 1px;
+}
+
+.divider--solid > .divider__line {
+  background: var(--divider-line);
+}
+
+/* 2px dashes, 2px apart, as drawn. */
+.divider--dotted.divider--horizontal > .divider__line {
+  background: repeating-linear-gradient(
+    to right,
+    var(--divider-line) 0 2px,
+    transparent 2px 4px
+  );
+}
+
+.divider--dotted.divider--vertical > .divider__line {
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--divider-line) 0 2px,
+    transparent 2px 4px
+  );
+}
+
+/* The short piece of line beside content at one end; no token. */
+.divider--start > .divider__line:first-child,
+.divider--end > .divider__line:last-child {
+  flex: 0 0 17.5px;
+}
+
+.divider__content {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--spacing-100);
+  padding: var(--spacing-50) var(--spacing-100);
+  color: var(--text-default-label-dark);
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-label-small);
+  font-weight: var(--font-weight-semi-bold);
+  line-height: normal;
+}
+
+.divider--horizontal > .divider__content {
+  /* Leave room for both end pieces. */
+  max-width: calc(100% - 35px);
+}
+
+.divider__icon {
+  display: flex;
+  flex: none;
+}
+
+.divider__icon > svg {
+  width: 16px;
+  height: 16px;
+}
+
+.divider__text {
+  /* Segoe UI draws its letters 1px below the middle of the line. */
+  position: relative;
+  top: -1px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Backgrounds are removed in forced colours; borders stay. */
+@media (forced-colors: active) {
+  .divider--horizontal > .divider__line {
+    height: 0;
+    border-top: 1px solid CanvasText;
+  }
+
+  .divider--vertical > .divider__line {
+    width: 0;
+    border-left: 1px solid CanvasText;
+  }
+
+  .divider--dotted > .divider__line {
+    border-style: dotted;
+  }
+}

@@ -1,0 +1,181 @@
+.input-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-50);
+  width: 100%;
+  min-width: 0;
+  font-family: var(--font-family-primary);
+  line-height: normal;
+}
+
+.input-text__label-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-25);
+}
+
+.input-text__label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--input-fields-text-label);
+  font-size: var(--font-size-label-small);
+}
+
+.input-text__asterisk {
+  flex: none;
+  margin-top: var(--spacing-50);
+  color: var(--icon-danger);
+}
+
+.input-text__field {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-100);
+  /* Field heights and the shadow come from the design; there are no tokens. */
+  height: 42px;
+  padding-inline: var(--spacing-100);
+  border: var(--border-width-default) solid var(--border-light);
+  border-radius: var(--radius-medium);
+  background: var(--colour-neutral-50);
+  box-shadow: 0 1px 2px #1212170d;
+  color: var(--icon-default);
+}
+
+.input-text__field > svg {
+  flex: none;
+}
+
+.input-text__field:hover {
+  background: var(--input-fields-surface-hovered);
+}
+
+.input-text__field:focus-within {
+  border-color: var(--input-fields-border-pressed);
+  background: var(--colour-neutral-50);
+  /* Invisible normally; shows in forced-colours mode. */
+  outline: var(--border-width-focused) solid transparent;
+}
+
+.input-text__control {
+  flex: 1;
+  align-self: stretch;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-default-body);
+  font: inherit;
+  font-size: var(--font-size-placeholder);
+  text-overflow: ellipsis;
+}
+
+/* The border of the field is the focus indicator. */
+.input-text__control:focus-visible {
+  outline: none;
+}
+
+.input-text__control::placeholder {
+  color: var(--text-default-placeholder);
+  opacity: 1;
+}
+
+.input-text__suffix {
+  max-width: 40%;
+  overflow: hidden;
+  color: var(--input-fields-text-placeholder);
+  font-size: var(--font-size-label-small);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.input-text__below {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-50);
+  color: var(--colour-neutral-500);
+  font-size: var(--font-size-label-small);
+}
+
+.input-text__below svg {
+  flex: none;
+}
+
+/* Large and textarea */
+.input-text--large > .input-text__label-row,
+.input-text--textarea > .input-text__label-row {
+  gap: var(--spacing-50);
+}
+
+.input-text--large > .input-text__label-row > .input-text__label,
+.input-text--textarea > .input-text__label-row > .input-text__label {
+  font-size: var(--font-size-label-large);
+}
+
+.input-text--large > .input-text__field {
+  height: 50px;
+}
+
+.input-text--textarea > .input-text__field {
+  align-items: flex-start;
+  height: auto;
+  min-height: 120px;
+  padding-block: var(--spacing-150);
+}
+
+.input-text--textarea > .input-text__field > .input-text__control {
+  line-height: normal;
+  resize: vertical;
+}
+
+.input-text--sharp > .input-text__field {
+  border-radius: var(--radius-none);
+}
+
+/* Error */
+.input-text--error > .input-text__field,
+.input-text--error > .input-text__field:focus-within {
+  border-color: var(--border-danger);
+}
+
+.input-text--error > .input-text__field > .input-text__control,
+.input-text--error > .input-text__field > .input-text__control::placeholder,
+.input-text--error > .input-text__field > .input-text__suffix,
+.input-text--error > .input-text__below--message {
+  color: var(--text-danger);
+}
+
+/* Success */
+.input-text--success > .input-text__field,
+.input-text--success > .input-text__field:focus-within {
+  border-color: var(--border-success);
+}
+
+.input-text--success > .input-text__below--message {
+  color: var(--text-success);
+}
+
+/* Disabled */
+.input-text--disabled > .input-text__field {
+  border-color: var(--input-fields-border-disabled);
+  background: var(--colour-neutral-100);
+  color: var(--icon-disabled);
+}
+
+.input-text--disabled > .input-text__label-row > .input-text__label,
+.input-text--disabled > .input-text__field > .input-text__control,
+.input-text--disabled > .input-text__field > .input-text__control::placeholder,
+.input-text--disabled > .input-text__field > .input-text__suffix,
+.input-text--disabled > .input-text__below {
+  color: var(--text-disabled);
+}
+
+.input-text--disabled > .input-text__field > .input-text__control {
+  resize: none;
+}
+
+/* Holds a popup just under the field without moving what follows. */
+.input-text__popup {
+  position: relative;
+  height: 0;
+  margin-top: calc(-1 * var(--spacing-50));
+}

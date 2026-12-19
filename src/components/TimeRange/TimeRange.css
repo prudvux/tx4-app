@@ -1,0 +1,235 @@
+.time-range {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px; /* The design's gap; no token. */
+  width: 720px; /* The design's width; no token. */
+  max-width: 100%;
+  font-family: var(--font-family-primary);
+}
+
+.time-range__fields {
+  container-type: inline-size;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--spacing-200);
+}
+
+.time-range__side {
+  display: flex;
+  flex: 1 1 280px;
+  flex-direction: column;
+  gap: var(--spacing-50);
+  min-width: 0;
+}
+
+.time-range__label {
+  position: relative;
+  top: -1px; /* Segoe UI draws its letters below the middle. */
+  color: var(--input-fields-text-label);
+  font-size: var(--font-size-label-medium);
+  line-height: 20px;
+}
+
+.time-range__separator {
+  color: var(--text-default-placeholder);
+  font-size: var(--font-size-label-medium);
+  line-height: 20px;
+  /* Level with the middle of the 40px fields. */
+  margin-bottom: 10px;
+}
+
+.time-range__field {
+  display: flex;
+  align-items: center;
+  gap: 10px; /* No token. */
+  box-sizing: border-box;
+  height: 40px;
+  padding: 0 7px; /* 8px with the border. */
+  border: var(--border-width-default) solid var(--input-fields-border-default);
+  border-radius: var(--radius-medium);
+  background: var(--input-fields-surface-default);
+  color: var(--colour-neutral-800);
+}
+
+.time-range__field:hover {
+  border-color: var(--input-fields-border-hovered);
+  background: var(--input-fields-surface-hovered);
+}
+
+.time-range__field:focus-within {
+  border-color: var(--input-fields-border-pressed);
+  background: var(--input-fields-surface-default);
+  /* The design's 2px focus border, without moving the content. */
+  box-shadow: 0 0 0 1px var(--input-fields-border-pressed);
+}
+
+.time-range__trigger {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--spacing-100);
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-small);
+  background: none;
+  color: inherit;
+  font-family: inherit;
+  font-size: var(--font-size-label-medium);
+  line-height: 20px;
+  text-align: start;
+  cursor: pointer;
+}
+
+.time-range__trigger > svg {
+  flex: none;
+}
+
+.time-range__value {
+  position: relative;
+  top: -1px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.time-range__value:first-child {
+  flex: 1;
+  min-width: 0;
+}
+
+/* The seconds sit against the clock, 2px after the time. */
+.time-range__trigger > .time-range__seconds {
+  flex: none;
+  margin-left: -6px;
+}
+
+.time-range__segments {
+  display: flex;
+  gap: var(--spacing-25);
+}
+
+.time-range__trigger[data-empty] > .time-range__value {
+  color: var(--text-default-placeholder);
+}
+
+/* With a date and a time, the focused half is marked. */
+.time-range--datetime .time-range__trigger:focus-visible,
+.time-range__clear:focus-visible {
+  outline: var(--border-width-focused) solid var(--actions-border-focus);
+  outline-offset: 1px;
+}
+
+/* Elsewhere the field's focus border is enough. */
+.time-range:not(.time-range--datetime) .time-range__trigger:focus-visible {
+  outline: 2px solid transparent;
+}
+
+.time-range__clear {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-small);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.time-range__clear > svg {
+  flex: none;
+  /* Draws the cross about 12px wide, as designed. */
+  width: 18px;
+  height: 18px;
+}
+
+/* A target of 24px around the small cross. */
+.time-range__clear::before {
+  content: '';
+  position: absolute;
+  inset: -5px;
+}
+
+.time-range__clear:disabled {
+  cursor: default;
+}
+
+.time-range__support {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-25);
+  color: var(--text-default-placeholder);
+  font-size: var(--font-size-label-small);
+  line-height: 16px;
+}
+
+.time-range__error {
+  color: var(--text-danger);
+}
+
+.time-range--error .time-range__label {
+  color: var(--text-danger);
+}
+
+.time-range--error .time-range__field {
+  border-color: var(--border-danger);
+}
+
+.time-range--disabled .time-range__label,
+.time-range--disabled .time-range__separator,
+.time-range--disabled .time-range__support,
+.time-range--disabled .time-range__error {
+  color: var(--text-disabled);
+}
+
+.time-range--disabled .time-range__field {
+  border-color: var(--input-fields-border-disabled);
+  background: var(--colour-neutral-100);
+  color: var(--text-disabled);
+}
+
+.time-range--disabled .time-range__trigger,
+.time-range--disabled .time-range__trigger[data-empty] > .time-range__value {
+  color: var(--text-disabled);
+  cursor: default;
+}
+
+.time-range__popover {
+  position: absolute;
+  top: calc(100% + var(--spacing-50));
+  left: 0;
+  z-index: 10;
+  max-width: 100%;
+  box-shadow:
+    0 2px 4px -2px #0000001a,
+    0 4px 6px -1px #0000001a; /* No token for this shadow. */
+}
+
+.time-range__popover--time {
+  width: 100%;
+}
+
+.time-range__popover--time > .time-picker {
+  width: 100%;
+}
+
+@media (forced-colors: active) {
+  .time-range:not(.time-range--datetime) .time-range__trigger:focus-visible {
+    outline-color: Highlight;
+  }
+}
+
+/* Stacked fields have no use for the arrow. */
+@container (max-width: 611px) {
+  .time-range__separator {
+    display: none;
+  }
+}

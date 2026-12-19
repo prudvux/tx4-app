@@ -1,0 +1,180 @@
+/* All sizes are Figma's, in the pixels of its 1200px dial; no tokens. */
+.rotator {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 480px;
+  overflow: clip;
+  touch-action: pan-x;
+  user-select: none;
+}
+
+/* A point at the centre of the dial, halfway down. */
+.rotator__stage {
+  position: absolute;
+  top: 50%;
+  width: 0;
+  height: 0;
+  transform-origin: 0 0;
+}
+
+.rotator__ring,
+.rotator__disc {
+  position: absolute;
+  box-sizing: border-box;
+  border-radius: 50%;
+  translate: -50% -50%;
+}
+
+.rotator__ring {
+  border: 2px solid var(--colour-teal-100);
+}
+
+.rotator__ring--outer {
+  width: 1500px;
+  height: 1500px;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--colour-teal-100) 50%, transparent),
+    transparent
+  );
+}
+
+.rotator__ring--inner {
+  width: 1080px;
+  height: 1080px;
+}
+
+.rotator__disc {
+  width: 840px;
+  height: 840px;
+  background: var(--surface-workspace);
+}
+
+.rotator__arc {
+  position: absolute;
+  top: -420px;
+  left: -420px;
+  width: 844px;
+  max-width: none;
+  height: 840px;
+  opacity: 0.8;
+}
+
+/* The target rings around the current dot. */
+.rotator__marker {
+  position: absolute;
+  top: -21px;
+  left: 399px;
+  box-sizing: border-box;
+  width: 42px;
+  height: 42px;
+  border: 1.66px solid var(--colour-teal-200);
+  border-radius: 50%;
+}
+
+.rotator__marker::before,
+.rotator__marker::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  box-sizing: border-box;
+  border-radius: 50%;
+  content: '';
+  translate: -50% -50%;
+}
+
+.rotator__marker::before {
+  width: 30.5px;
+  height: 30.5px;
+  border: 2.5px solid var(--colour-teal-400);
+}
+
+.rotator__marker::after {
+  width: 16.6px;
+  height: 16.6px;
+  border: 4.15px solid var(--colour-teal-500);
+  background: var(--surface-workspace);
+}
+
+/* A 44px target around a 17px dot. */
+.rotator__dot {
+  position: absolute;
+  top: -22px;
+  left: -22px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    var(--colour-teal-500) 8.6px,
+    transparent 9px
+  );
+  cursor: pointer;
+  transition:
+    transform 0.4s ease,
+    visibility 0.4s;
+}
+
+/* The marker shows this one. */
+.rotator__dot--current {
+  background: transparent;
+}
+
+.rotator__dot:focus-visible {
+  outline: 2px solid var(--colour-teal-500);
+}
+
+.rotator__item {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: max-content;
+  transition:
+    transform 0.4s ease,
+    opacity 0.4s ease,
+    visibility 0.4s;
+}
+
+.rotator__item--current {
+  z-index: 1;
+}
+
+.rotator__dot--hidden,
+.rotator__item--hidden {
+  visibility: hidden;
+  opacity: 0;
+}
+
+.rotator__peek {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+}
+
+/* Read out on change; not drawn. */
+.rotator__status {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rotator__dot,
+  .rotator__item {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .rotator__dot,
+  .rotator__dot--current {
+    border: 2px solid ButtonText;
+  }
+}

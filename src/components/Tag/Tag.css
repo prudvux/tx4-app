@@ -1,0 +1,86 @@
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-50);
+  box-sizing: border-box;
+  max-width: 100%;
+  height: var(--spacing-400);
+  padding: var(--spacing-50) var(--spacing-100);
+  border-radius: var(--radius-medium);
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-label-small);
+  font-weight: var(--font-weight-regular);
+  line-height: normal;
+  vertical-align: middle;
+}
+
+.tag--large {
+  height: var(--spacing-500);
+  font-size: var(--font-size-label-medium);
+}
+
+.tag--orange {
+  background: var(--colour-orange-100);
+  color: var(--colour-orange-800);
+}
+
+.tag--blue {
+  background: var(--colour-blue-100);
+  color: var(--colour-blue-800);
+}
+
+.tag--cyan {
+  background: var(--colour-cyan-200);
+  color: var(--colour-cyan-800);
+}
+
+.tag--pink {
+  background: var(--colour-fuchsia-200);
+  color: var(--colour-pink-800);
+}
+
+.tag--purple {
+  background: var(--colour-fuchsia-100);
+  color: var(--colour-purple-800);
+}
+
+.tag--red {
+  background: var(--colour-red-100);
+  color: var(--colour-red-800);
+}
+
+.tag--neutral {
+  background: var(--colour-neutral-200);
+  color: var(--colour-neutral-800);
+}
+
+.tag--green {
+  background: var(--colour-green-200);
+  color: var(--colour-green-800);
+}
+
+.tag__icon {
+  display: flex;
+  flex: none;
+}
+
+.tag__icon > svg {
+  width: 24px;
+  height: 24px;
+}
+
+.tag__text {
+  /* Segoe UI draws its letters 1px below the middle of the line. */
+  position: relative;
+  top: -1px;
+  overflow: hidden;
+  min-width: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (forced-colors: active) {
+  .tag {
+    border: var(--border-width-default) solid CanvasText;
+  }
+}

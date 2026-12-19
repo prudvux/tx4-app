@@ -1,0 +1,161 @@
+/* The field and list come from Select; these are Time Preset's own sizes. */
+
+.time-preset > .input-text > .input-text__label-row > .input-text__label {
+  font-size: var(--font-size-label-medium);
+  line-height: 20px;
+}
+
+.time-preset
+  > .input-text--error
+  > .input-text__label-row
+  > .input-text__label {
+  color: var(--text-danger);
+}
+
+.time-preset > .input-text > .input-text__field {
+  gap: 10px; /* No token. */
+  height: 40px;
+  padding-inline: 9px; /* 10px with the border. */
+  border-color: var(--input-fields-border-default);
+  background: var(--colour-base-white);
+  box-shadow: none;
+}
+
+.time-preset > .input-text > .input-text__field:hover {
+  border-color: var(--input-fields-border-hovered);
+  background: var(--input-fields-surface-hovered);
+}
+
+.time-preset > .input-text > .input-text__field:focus-within {
+  border-color: var(--input-fields-border-pressed);
+  background: var(--colour-base-white);
+  /* The design's 2px focus border, without moving the content. */
+  box-shadow: 0 0 0 1px var(--input-fields-border-pressed);
+}
+
+.time-preset > .input-text--error > .input-text__field {
+  border-color: var(--border-danger);
+}
+
+.time-preset > .input-text--disabled > .input-text__field {
+  border-color: var(--input-fields-border-disabled);
+  background: var(--colour-neutral-100);
+}
+
+/* Segoe UI draws its letters 1px below the middle of the line. */
+.time-preset .select__value {
+  position: relative;
+  top: -1px;
+}
+
+.time-preset > .input-text--error .select__trigger[data-empty] {
+  /* The design keeps the placeholder grey; the border and label show the error. */
+  color: var(--text-default-placeholder);
+}
+
+.time-preset__clear {
+  position: relative;
+  z-index: 1; /* Above the area that opens the list. */
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-small);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.time-preset__clear > svg {
+  flex: none;
+  /* Draws the cross 12px wide, as designed. */
+  width: 18px;
+  height: 18px;
+}
+
+/* A target of 24px around the small cross. */
+.time-preset__clear::before {
+  content: '';
+  position: absolute;
+  inset: -5px;
+}
+
+.time-preset__clear:focus-visible {
+  outline: var(--border-width-focused) solid var(--actions-border-focus);
+  outline-offset: 2px;
+}
+
+.time-preset .select__panel {
+  top: var(--spacing-50);
+  padding: var(--spacing-50);
+  /* multiselect/overlay in Figma; no tokens. */
+  border-color: #e2e8f0;
+  box-shadow:
+    0 2px 4px -2px #0000001a,
+    0 4px 6px -1px #0000001a;
+  background: var(--colour-base-white);
+}
+
+.time-preset .select__list {
+  /* Five rows, as designed, then scroll. */
+  max-height: calc(5 * 36px + 4 * var(--spacing-25));
+}
+
+.time-preset .select__option {
+  display: flex;
+  align-items: center;
+  gap: 7px; /* No token. */
+  min-height: 36px;
+  /* 8px, less 1px above so the text sits in the middle. */
+  padding: 7px var(--spacing-100) 9px;
+  border-radius: var(--radius-small);
+  color: var(--input-fields-text-default);
+  line-height: 20px;
+}
+
+.time-preset .select__option + .select__option {
+  margin-top: var(--spacing-25);
+}
+
+.time-preset .select__option--active,
+.time-preset .select__option[aria-selected='true'] {
+  color: var(--colour-neutral-900);
+}
+
+/* The checkbox drawn on each row. It only shows which one is chosen. */
+.time-preset .select__option::before {
+  content: '';
+  flex: none;
+  box-sizing: border-box;
+  width: 17.5px;
+  height: 17.5px;
+  margin-top: 2px; /* Back to the middle of the uneven padding. */
+  border: var(--border-width-default) solid #cbd5e1; /* No token. */
+  border-radius: var(--radius-small);
+  background: var(--colour-base-white) center / 12.25px no-repeat;
+}
+
+.time-preset .select__option--active::before {
+  border-color: #94a3b8; /* checkbox hover border; no token. */
+}
+
+.time-preset .select__option[aria-selected='true']::before {
+  border-color: var(--actions-surface-selected);
+  background-color: var(--actions-surface-selected);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 7.5 5.5 10.5 11.5 3.5'/%3E%3C/svg%3E");
+}
+
+@media (forced-colors: active) {
+  .time-preset .select__option::before {
+    border-color: CanvasText;
+  }
+
+  .time-preset .select__option[aria-selected='true']::before {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+}

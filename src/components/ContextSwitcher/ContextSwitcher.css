@@ -1,0 +1,177 @@
+.context-switcher {
+  position: relative;
+  display: inline-block;
+  font-family: var(--font-family-primary);
+}
+
+.context-switcher__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px; /* No token. */
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full, 999px);
+  background: none;
+  cursor: pointer;
+}
+
+.context-switcher__trigger > svg {
+  width: 36px; /* The icon is drawn with its own 8px margin. */
+  height: 36px;
+}
+
+.context-switcher__trigger:hover {
+  background: var(--surface-navigation-hovered);
+}
+
+.context-switcher__trigger:active,
+.context-switcher__trigger[aria-expanded='true'] {
+  background: var(--surface-navigation-pressed);
+}
+
+/* The squares turn teal; the fifth, in the middle, stays red. */
+.context-switcher__trigger:active path:not(:nth-child(5)),
+.context-switcher__trigger[aria-expanded='true'] path:not(:nth-child(5)) {
+  fill: var(--colour-teal-700);
+}
+
+.context-switcher__panel {
+  position: absolute;
+  top: calc(100% + var(--spacing-50));
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-100);
+  box-sizing: border-box;
+  width: 392px; /* The design's width; no token. */
+  max-width: calc(100vw - var(--spacing-200) * 2);
+  max-height: min(424px, 80vh); /* Five rows, then scroll. */
+  overflow-y: auto;
+  padding: var(--spacing-200);
+  border-radius: var(--radius-large);
+  background: var(--colour-base-white);
+  box-shadow: var(--shadow-workspace);
+}
+
+.context-switcher__panel--start {
+  left: 0;
+}
+
+.context-switcher__panel--end {
+  right: 0;
+}
+
+.context-switcher__item {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--spacing-150);
+  min-height: 72px; /* No token. */
+  padding: var(--spacing-150);
+  border: 0;
+  border-radius: var(--radius-medium);
+  background: var(--input-fields-surface-default);
+  color: var(--input-fields-text-default);
+  font-family: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.context-switcher__item:hover:not(:disabled) {
+  background: var(--input-fields-surface-hovered);
+}
+
+.context-switcher__item[aria-checked='true'] {
+  background: var(--colour-teal-100);
+}
+
+.context-switcher__item:focus-visible,
+.context-switcher__trigger:focus-visible {
+  outline: var(--border-width-focused) solid var(--actions-border-focus);
+  outline-offset: -2px;
+}
+
+.context-switcher__logo {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  width: 48px; /* No token. */
+  height: 48px;
+  border-radius: 999px;
+}
+
+.context-switcher__logo > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding-bottom: 2px; /* Text 1px up, to look centred. */
+  box-sizing: border-box;
+  background: var(--colour-neutral-800);
+  color: var(--colour-neutral-50);
+  font-size: 1.5rem; /* 24px; no token. */
+  font-weight: var(--font-weight-semi-bold);
+}
+
+.context-switcher__text {
+  position: relative;
+  top: -1px; /* Segoe UI draws its letters below the middle. */
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.context-switcher__name {
+  color: var(--colour-neutral-900);
+  font-size: var(--font-size-h3);
+  font-weight: var(--font-weight-semi-bold);
+  line-height: 24px;
+}
+
+.context-switcher__accent {
+  color: var(--surface-brand-red);
+}
+
+.context-switcher__description {
+  font-size: var(--font-size-label-medium);
+  line-height: 20px;
+}
+
+/* A picture of a radio button; the row itself is the control. */
+.context-switcher__radio {
+  flex: none;
+  align-self: flex-start;
+  box-sizing: border-box;
+  width: 21px; /* No token. */
+  height: 21px;
+  margin-top: 2px; /* Level with the name. */
+  border: var(--border-width-default) solid var(--border-light);
+  border-radius: 50%;
+  background: var(--colour-base-white);
+}
+
+.context-switcher__item:hover:not(:disabled) .context-switcher__radio {
+  border-color: var(--input-fields-border-default);
+}
+
+.context-switcher__item[aria-checked='true'] .context-switcher__radio {
+  border: 5.5px solid var(--input-fields-border-pressed);
+}
+
+.context-switcher__item:disabled {
+  opacity: 0.5; /* Not designed. */
+  cursor: default;
+}
+
+@media (forced-colors: active) {
+  .context-switcher__item[aria-checked='true'] .context-switcher__radio {
+    border-color: Highlight;
+  }
+}
