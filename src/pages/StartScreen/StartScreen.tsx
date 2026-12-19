@@ -14,9 +14,9 @@ export function StartScreen() {
     <AppLayout
       breadcrumb={[{ label: 'Home' }]}
       contentLabel="Start"
-      onCreateNew={notBuiltYet}
+      onCreate={notBuiltYet}
     >
-      <div className="start-screen">
+      <div className="start-screen layout-grid">
         <div className="start-screen__greeting">
           <h1 className="start-screen__title text-display-large">
             Hello {userName}

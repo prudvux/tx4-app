@@ -10,6 +10,7 @@ import {
   HeaderIconButton,
 } from '@/components/Header'
 import { Icon } from '@/components/Icon'
+import { OptionsMenu } from '@/components/OptionsMenu'
 import {
   SideNavigation,
   SideNavigationItem,
@@ -18,13 +19,21 @@ import {
 import { StatusIndicator } from '@/components/StatusIndicator'
 import './AppLayout.css'
 
+export type CreateOption = 'test-series' | 'test-program'
+
+const createOptions: { id: CreateOption; label: string }[] = [
+  { id: 'test-series', label: 'Create new test series' },
+  { id: 'test-program', label: 'Create new test program' },
+]
+
 export type AppLayoutProps = {
   /** Where the user is, from the top level down. */
   breadcrumb: readonly BreadcrumbItem[]
   /** Names the main landmark. */
   contentLabel: string
   defaultNavigationCollapsed?: boolean
-  onCreateNew?: () => void
+  /** A choice from the Create New menu. */
+  onCreate?: (option: CreateOption) => void
   children: ReactNode
 }
 
@@ -33,7 +42,7 @@ export function AppLayout({
   breadcrumb,
   contentLabel,
   defaultNavigationCollapsed = true,
-  onCreateNew,
+  onCreate,
   children,
 }: AppLayoutProps) {
   const [collapsed, setCollapsed] = useState(defaultNavigationCollapsed)
@@ -57,21 +66,29 @@ export function AppLayout({
       navigation={
         <SideNavigation collapsed={collapsed} onCollapsedChange={setCollapsed}>
           <li className="app-layout__create">
-            {collapsed ? (
-              <SideNavigationTooltip label="Create New">
-                <Button
-                  iconOnly
-                  size="medium"
-                  icon={plus}
-                  aria-label="Create New"
-                  onClick={onCreateNew}
-                />
-              </SideNavigationTooltip>
-            ) : (
-              <Button size="medium" leftIcon={plus} onClick={onCreateNew}>
-                Create New
-              </Button>
-            )}
+            <OptionsMenu
+              label="Create New"
+              options={createOptions}
+              onSelect={(id) => onCreate?.(id as CreateOption)}
+            >
+              {(trigger, open) =>
+                collapsed ? (
+                  <SideNavigationTooltip label="Create New" disabled={open}>
+                    <Button
+                      {...trigger}
+                      iconOnly
+                      size="medium"
+                      icon={plus}
+                      aria-label="Create New"
+                    />
+                  </SideNavigationTooltip>
+                ) : (
+                  <Button {...trigger} size="medium" leftIcon={plus}>
+                    Create New
+                  </Button>
+                )
+              }
+            </OptionsMenu>
           </li>
           <SideNavigationItem icon="documents/folder-open" label="Open" />
           <li className="app-layout__divider">

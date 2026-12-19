@@ -1,16 +1,22 @@
-/* Centred in the content body, and scrolling from the top when too tall. */
+/*
+ * Laid out on the OneX grid (`.layout-grid`): 12 fluid columns, with the margin
+ * and gutter of the window's breakpoint. How many columns each part spans
+ * follows the width of the content body, which the side navigation changes.
+ */
 .start-screen {
   box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-400);
-  justify-content: safe center;
-  align-items: center;
+  align-content: safe center;
   min-height: 100%;
-  padding: var(--spacing-300);
+  padding-block: var(--spacing-300);
+  row-gap: var(--spacing-400);
   font-family: var(--font-family-primary);
+}
 
-  --start-card-width: 300px; /* Figma's card width; no token. */
+.start-screen__greeting,
+.start-screen__search,
+.start-screen__recent {
+  grid-column: 1 / -1;
+  min-width: 0;
 }
 
 .start-screen__greeting {
@@ -31,15 +37,10 @@
   color: var(--text-default-label-light);
 }
 
-/* The left padding matches the button, so the field itself is centred. */
 .start-screen__search {
-  box-sizing: border-box;
   display: flex;
   gap: var(--spacing-200);
   align-items: center;
-  width: 100%;
-  max-width: 862px; /* Figma's 734px field with a 48px button each side. */
-  padding-left: calc(48px + var(--spacing-200));
 }
 
 .start-screen__field {
@@ -49,27 +50,22 @@
   box-shadow: var(--shadow-level-3-dropdown);
 }
 
-.start-screen__recent {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-200);
-  width: 100%;
-  /* Four cards in a row, at most. */
-  max-width: calc(4 * var(--start-card-width) + 3 * var(--spacing-200));
+/* Passes the page's columns down, so that the cards sit on them. */
+.start-screen__recent,
+.start-screen__cards {
+  display: grid;
+  grid-template-columns: subgrid;
+  row-gap: var(--spacing-200);
 }
 
 .start-screen__more {
-  align-self: flex-end;
+  grid-column: 1 / -1;
+  justify-self: end;
 }
 
 .start-screen__cards {
-  display: grid;
-  grid-template-columns: repeat(
-    auto-fit,
-    minmax(min(var(--start-card-width), 100%), var(--start-card-width))
-  );
-  gap: var(--spacing-200);
-  justify-content: center;
+  grid-column: 1 / -1;
+  row-gap: var(--layout-gutter);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -77,10 +73,67 @@
 
 .start-screen__cards > li {
   display: flex;
+  grid-column: span 12;
+  min-width: 0;
 }
 
-@media (max-width: 800px) {
+/* The grid sets the card's width, in place of the card's own 290 to 340px. */
+.start-screen__cards .test-card {
+  min-width: 0;
+  max-width: none;
+}
+
+/* A column-sized card can be under 290px: tighten its header to fit. */
+.start-screen__cards .test-card__header {
+  gap: var(--spacing-100);
+}
+
+.start-screen__cards .test-card__meta {
+  gap: var(--spacing-50);
+}
+
+.start-screen__cards .test-card__more.button {
+  margin-inline: calc(-1 * var(--spacing-100)) calc(-1 * var(--spacing-50));
+}
+
+/* Two cards to a row. */
+@container app-content (width >= 600px) {
+  .start-screen__cards > li {
+    grid-column: span 6;
+  }
+}
+
+/* Four to a row, and the search field centred on eight columns. */
+@container app-content (width >= 1040px) {
   .start-screen__search {
-    padding-left: 0;
+    grid-column: 3 / span 8;
+    /* Matches the button, so that the field itself is centred. */
+    padding-left: calc(48px + var(--spacing-200));
+  }
+
+  .start-screen__cards > li {
+    grid-column: span 3;
+  }
+}
+
+/* The design's frame: cards on the middle eight columns, search on six. */
+@container app-content (width >= 1600px) {
+  .start-screen__search {
+    grid-column: 4 / span 6;
+  }
+
+  .start-screen__recent {
+    grid-column: 3 / span 8;
+  }
+
+  /* Of those eight columns, two each. */
+  .start-screen__cards > li {
+    grid-column: span 2;
+  }
+}
+
+@container app-content (width >= 2300px) {
+  .start-screen__search {
+    grid-column: 5 / span 4;
   }
 }

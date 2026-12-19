@@ -33,9 +33,12 @@ function place(element: HTMLElement) {
  */
 export function SideNavigationTooltip({
   label,
+  disabled = false,
   children,
 }: {
   label: string
+  /** Keeps the tooltip away, as when a menu is open from the control. */
+  disabled?: boolean
   children: ReactElement<{ 'aria-describedby'?: string }>
 }) {
   const { collapsed } = useContext(SideNavigationContext)
@@ -43,7 +46,7 @@ export function SideNavigationTooltip({
     <Tooltip
       className="side-navigation__tooltip"
       text={collapsed ? label : null}
-      open={collapsed ? undefined : false}
+      open={collapsed && !disabled ? undefined : false}
       onPointerEnter={(event) => place(event.currentTarget)}
       onFocus={(event) => place(event.currentTarget)}
     >

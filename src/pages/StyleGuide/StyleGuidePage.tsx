@@ -33,6 +33,7 @@ import { liveValueStory } from './liveValueStory'
 import { cardStory } from './cardStory'
 import { testCardStory } from './testCardStory'
 import { toolbarStory } from './toolbarStory'
+import { optionsMenuStory } from './optionsMenuStory'
 import { systemConfigurationCardStory } from './systemConfigurationCardStory'
 import { detailDrawerStory } from './detailDrawerStory'
 import { messageStory } from './messageStory'
@@ -226,6 +227,10 @@ const groups = {
           story={systemConfigurationCardStory}
         />
       ),
+    },
+    'options-menu': {
+      name: optionsMenuStory.name,
+      Page: () => <StoryView key="options-menu" story={optionsMenuStory} />,
     },
     toolbar: {
       name: toolbarStory.name,

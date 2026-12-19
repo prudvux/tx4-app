@@ -4,6 +4,15 @@
   height: 100dvh;
 }
 
+/*
+ * Screens lay themselves out on `.layout-grid`, which brings the side margins.
+ * They can query the width of the body as `app-content`.
+ */
+.app-layout .app-shell__content {
+  padding-inline: 0;
+  container: app-content / inline-size;
+}
+
 .app-layout__create {
   display: flex;
   justify-content: center;
@@ -20,4 +29,45 @@
 
 .app-layout__divider {
   padding: var(--spacing-100) var(--spacing-200);
+}
+
+/* The grid starts at 840px. Below it is not designed: keep everything usable. */
+@media (width < 840px) {
+  .app-layout .header {
+    gap: var(--spacing-200);
+    padding-inline: var(--spacing-200);
+  }
+
+  .app-layout .header__end {
+    gap: var(--spacing-100);
+  }
+
+  .app-layout .app-shell__body {
+    position: relative;
+  }
+
+  /* The open navigation lies over the content instead of squeezing it. */
+  .app-layout .side-navigation:not(.side-navigation--collapsed) {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 30;
+    max-width: 100%;
+    box-shadow: var(--shadow-level-3-dropdown);
+  }
+
+  .app-layout
+    .app-shell__body:has(> .side-navigation:not(.side-navigation--collapsed)) {
+    padding-left: calc(var(--layout-side-nav-collapsed) + var(--spacing-200));
+  }
+}
+
+/* A phone has no room for the breadcrumb, dividers or organisation logo. */
+@media (width < 600px) {
+  .app-layout .header__breadcrumb,
+  .app-layout .header-divider,
+  .app-layout .header__end > :last-child {
+    display: none;
+  }
 }

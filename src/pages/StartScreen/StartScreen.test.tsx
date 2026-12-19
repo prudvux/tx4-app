@@ -32,3 +32,21 @@ test('expands and collapses the side navigation', () => {
   fireEvent.click(nav.getByRole('button', { name: 'Collapse' }))
   expect(item).not.toHaveTextContent('System configuration')
 })
+
+test('offers what can be created from the plus button', () => {
+  render(<StartScreen />)
+  const create = screen.getByRole('button', { name: 'Create New' })
+  fireEvent.pointerEnter(create.parentElement!)
+  fireEvent.click(create)
+
+  const menu = within(screen.getByRole('menu', { name: 'Create New' }))
+  expect(menu.getAllByRole('menuitem').map((item) => item.textContent)).toEqual(
+    ['Create new test series', 'Create new test program'],
+  )
+  // The button's tooltip would sit on top of the menu.
+  expect(screen.queryByRole('tooltip')).not.toBeInTheDocument()
+
+  fireEvent.click(menu.getByRole('menuitem', { name: /series/ }))
+  expect(screen.queryByRole('menu')).not.toBeInTheDocument()
+  expect(create).toHaveFocus()
+})
