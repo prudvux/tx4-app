@@ -18,6 +18,7 @@ import { systemConfigurations } from '@/pages/SystemConfigurations/systemConfigu
 import { ConfigurationDrawer, type DrawerContext } from './ConfigurationDrawer'
 import { newConfigurationTitle } from './configurationTitle'
 import { InlineTitle } from './InlineTitle'
+import settingsIcon from './settings.svg'
 import './NewSystemConfigurationScreen.css'
 
 // `parts` are what the parameter is about: the machine zooms to them.
@@ -124,20 +125,23 @@ export function NewSystemConfigurationScreen() {
                   onClick={notBuiltYet}
                 />
               </Tooltip>
-              <Button
-                severity="tertiary"
-                size="large"
-                iconOnly
-                icon={<Icon name="system/settings" />}
-                aria-label="Configuration settings"
-                aria-expanded={periphery}
-                onClick={() => {
-                  releaseFocus()
-                  setSelected(null)
-                  setZoom('full')
-                  setPeriphery(!periphery)
-                }}
-              />
+              <Tooltip text="Periphery Setup" direction="up">
+                <Button
+                  severity="tertiary"
+                  size="large"
+                  iconOnly
+                  // The design's own gear: the icon set's is drawn smaller and heavier.
+                  icon={<img src={settingsIcon} alt="" />}
+                  aria-label="Periphery Setup"
+                  aria-expanded={periphery}
+                  onClick={() => {
+                    releaseFocus()
+                    setSelected(null)
+                    setZoom('full')
+                    setPeriphery(!periphery)
+                  }}
+                />
+              </Tooltip>
               <Button
                 severity="tertiary"
                 size="large"

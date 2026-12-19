@@ -99,7 +99,7 @@ describe('NewSystemConfigurationScreen', () => {
 
     press('Crosshead')
     expect(drawer('Crosshead')).toBeTruthy()
-    press('Configuration settings')
+    press('Periphery Setup')
     expect(drawer('Periphery Setup')).toBeTruthy()
     expect(drawer('Crosshead')).toBeNull()
     press('Close')
