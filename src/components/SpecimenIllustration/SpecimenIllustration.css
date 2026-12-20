@@ -1,0 +1,8 @@
+/* The drawings keep the design's own colours, like the brand logos. */
+.specimen-illustration {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+}

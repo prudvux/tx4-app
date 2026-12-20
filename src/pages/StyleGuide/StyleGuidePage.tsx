@@ -61,6 +61,7 @@ import { radioButtonStory } from './radioButtonStory'
 import { toggleStory } from './toggleStory'
 import { linkStory } from './linkStory'
 import { machinePartStories } from './machinePartStories'
+import { specimenIllustrationStories } from './specimenIllustrationStories'
 import { testingMachineStory } from './testingMachineStory'
 import { unitInputStory } from './unitInputStory'
 import './StyleGuide.css'
@@ -92,6 +93,15 @@ const groups = {
     ]),
   ) as Record<
     keyof typeof machinePartStories,
+    { name: string; Page: () => ReactElement }
+  >,
+  'Specimen illustrations': Object.fromEntries(
+    Object.entries(specimenIllustrationStories).map(([key, story]) => [
+      key,
+      { name: story.name, Page: () => <StoryView key={key} story={story} /> },
+    ]),
+  ) as Record<
+    keyof typeof specimenIllustrationStories,
     { name: string; Page: () => ReactElement }
   >,
   Components: {
@@ -310,6 +320,7 @@ const pages = {
   ...groups.Machine,
   ...groups.Components,
   ...groups['Machine parts'],
+  ...groups['Specimen illustrations'],
 }
 
 export default function StyleGuidePage({ section }: { section: string }) {
