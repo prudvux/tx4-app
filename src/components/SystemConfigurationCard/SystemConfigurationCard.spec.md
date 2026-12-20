@@ -65,3 +65,7 @@ semibold on two lines; date 14px, author and values 16px.
 | Test area: lower beam in colour | Differs | The 3D model has no dark lower beam, unlike Figma's picture |
 | Machine appearance              | Differs | Our 3D model, not Figma's photo                             |
 | "More" menu                     | Missing | Supplied by the app through `onMore`                        |
+
+## Long text
+
+The title and the author stay on one line and end in an ellipsis. Only when cut off, hovering shows the whole text in a tooltip; the title's also shows while the card has keyboard focus. This replaces the earlier two-line title.

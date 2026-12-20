@@ -13,6 +13,8 @@ export type ScrollerStep = {
   id: string
   title: string
   content: ReactNode
+  /** Trailing actions in the card's header. */
+  actions?: ReactNode
   /** Holds the person on this step until it is complete. */
   nextDisabled?: boolean
 }
@@ -152,6 +154,7 @@ export function StepScroller({
                 <StepCard
                   title={step.title}
                   headingLevel={headingLevel}
+                  actions={step.actions}
                   onPrevious={index > 0 ? () => go(index - 1) : undefined}
                   onNext={() => (index === last ? onFinish?.() : go(index + 1))}
                   previousLabel={previousLabel}

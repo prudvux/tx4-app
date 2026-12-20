@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useState, type ReactNode } from 'react'
 import { Button } from '@/components/Button'
 import { Icon } from '@/components/Icon'
 import { PartViewer, type PartViewerProps } from '@/components/PartViewer'
@@ -34,6 +34,8 @@ export type TestingMachineProps = Omit<
      * which report the user moving on.
      */
     focusedParts?: MachinePartId[]
+    /** Parts that need attention: each gets a warning sign beside it. */
+    warnings?: LinkablePart[]
     /** The unlink button next to a part was pressed. */
     onUnlinkedClick?: (part: LinkablePart) => void
   }
@@ -55,6 +57,7 @@ export function TestingMachine({
   defaultSelected = null,
   onSelectedChange,
   focusedParts,
+  warnings = [],
   onUnlinkedClick,
   view = 'front',
   controls = false,
@@ -65,15 +68,15 @@ export function TestingMachine({
   const [ownZoom, setOwnZoom] = useState<MachineZoom>(
     defaultZoom ?? (defaultSelected ? 'focus' : 'full'),
   )
+  // By value, so that a new array does not rebuild the model.
+  const warningKey = warnings.join(' ')
   const part = useMemo(
     () =>
-      testingMachine({
-        specimen,
-        loadCell,
-        extensometer,
-        extensometerState,
-      }),
-    [specimen, loadCell, extensometer, extensometerState],
+      testingMachine(
+        { specimen, loadCell, extensometer, extensometerState },
+        warningKey ? (warningKey.split(' ') as LinkablePart[]) : [],
+      ),
+    [specimen, loadCell, extensometer, extensometerState, warningKey],
   )
 
   const fitted: MachinePartId[] = [
@@ -131,7 +134,7 @@ export function TestingMachine({
           ? { frame: [current], solid: withSpecimen }
           : { frame: testArea, solid: null }
 
-  const markers = unlinked.map((id) => {
+  const markers: { id: string; content: ReactNode }[] = unlinked.map((id) => {
     const label = `${allParts[id].name} is not linked`
     return {
       id,
@@ -151,6 +154,21 @@ export function TestingMachine({
       ),
     }
   })
+
+  for (const id of warnings) {
+    if (!fitted.includes(id) || unlinked.includes(id)) continue
+    markers.push({
+      id: `${id}:warning`,
+      content: (
+        <span className="testing-machine__warning">
+          <Icon
+            name="symbols/exclamation-triangle"
+            label={`${allParts[id].name} requires attention`}
+          />
+        </span>
+      ),
+    })
+  }
 
   return (
     <PartViewer

@@ -15,6 +15,7 @@ import {
   type ConfigurationHighlight,
   type Thumbnail,
 } from './thumbnail'
+import { TruncatedText } from './TruncatedText'
 import './SystemConfigurationCard.css'
 
 export type SystemConfigurationCardProps = Omit<
@@ -104,6 +105,9 @@ export function SystemConfigurationCard({
     return () => clearTimeout(timer)
   }, [key, specimen, loadCell, extensometer, highlight])
 
+  // The keyboard reaches the card, not its texts.
+  const [focused, setFocused] = useState(false)
+
   const thumbnail = drawn?.key === key ? drawn.thumbnail : undefined
   const moreLabel = `More actions for ${title}`
   const more = (trigger?: OptionsMenuTriggerProps) => (
@@ -129,6 +133,10 @@ export function SystemConfigurationCard({
           className="system-card__open"
           aria-label={`Open ${title}`}
           onClick={onOpen}
+          onFocus={(event) =>
+            setFocused(event.target.matches(':focus-visible'))
+          }
+          onBlur={() => setFocused(false)}
         />
       )}
       <div className="system-card__top">
@@ -136,7 +144,13 @@ export function SystemConfigurationCard({
           <p className="system-card__meta">
             <span>{date}</span>
             <span aria-hidden="true">•</span>
-            <span className="system-card__author">{author}</span>
+            <TruncatedText
+              className="system-card__author"
+              // Below: above it, the top row's would be cut off by the list.
+              direction="up"
+              text={author}
+              onClick={onOpen}
+            />
           </p>
           {menu ? (
             <OptionsMenu {...menu} label={moreLabel} placement="bottom-end">
@@ -165,8 +179,13 @@ export function SystemConfigurationCard({
           {thumbnail === null && <span>No 3D preview</span>}
         </div>
       </div>
-      <Heading className="system-card__title" title={title}>
-        {title}
+      <Heading className="system-card__title">
+        <TruncatedText
+          className="system-card__name"
+          text={title}
+          focused={focused}
+          onClick={onOpen}
+        />
       </Heading>
       <dl className="system-card__specs">
         <div>

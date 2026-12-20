@@ -107,7 +107,11 @@ function floorShadow({ add }: Kit) {
   floor.rotation.x = -Math.PI / 2
 }
 
-export function testingMachine(states: MachineStates): MachinePart {
+export function testingMachine(
+  states: MachineStates,
+  /** Parts that get an anchor for a warning sign, as `<id>:warning`. */
+  warnings: readonly LinkablePart[] = [],
+): MachinePart {
   return {
     id: 'machine',
     name: 'Universal testing machine',
@@ -141,13 +145,24 @@ export function testingMachine(states: MachineStates): MachinePart {
         extra?.()
         meshes.push(...(group.children.slice(before) as THREE.Mesh[]))
         nameMeshes(group, first, id)
-        if (state !== 'unlinked') return
-        tint(meshes)
+        const warned = warnings.includes(id)
+        if (state !== 'unlinked' && !warned) return
+        if (state === 'unlinked') tint(meshes)
         const bounds = new THREE.Box3()
         meshes.forEach((mesh) => bounds.expandByObject(mesh))
         const [px, py] = buttonAt[id]
         // At the front of the part, so perspective keeps the button on it.
-        anchors[id] = new THREE.Vector3(X(px), Y(py), bounds.max.z)
+        if (state === 'unlinked') {
+          anchors[id] = new THREE.Vector3(X(px), Y(py), bounds.max.z)
+        }
+        // A warning goes on the other side of the machine's centre line (630).
+        if (warned) {
+          anchors[`${id}:warning`] = new THREE.Vector3(
+            X(1230 - px),
+            Y(py),
+            bounds.max.z,
+          )
+        }
       }
 
       attach('specimen', states.specimen)

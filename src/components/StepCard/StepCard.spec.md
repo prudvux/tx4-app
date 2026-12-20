@@ -16,7 +16,7 @@ One step of a task, or a short form with its own buttons. Use `StepScroller` whe
 
 ## Sizes
 
-Up to 480px wide, at least 540px high and taller with its content (no scrolling). Radius 12, shadow `--shadow-card`, header padding 12, body 24 / 12 with gap 8, footer padding 12, large buttons at least 140px wide.
+Up to 480px wide, at least 540px high and taller with its content (no scrolling). Radius 12, shadow `--shadow-card`, header 73 high with padding 16 and a divider, body padding 24 (16 below) with gap 8, footer padding 12, large buttons at least 140px wide.
 
 ## Colours
 

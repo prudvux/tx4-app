@@ -228,14 +228,11 @@
   container: system-card / inline-size;
 }
 
-/* A column-sized card can be under Figma's width: stack what will not fit. */
+/*
+ * A column-sized card can be under Figma's width: the specs stack. The header
+ * stays on one line, and the author's name is cut off.
+ */
 @container system-card (width < 310px) {
-  .configurations__cards .system-card__meta {
-    flex-direction: column;
-    gap: 0;
-  }
-
-  .configurations__cards .system-card__meta > [aria-hidden],
   .configurations__cards .system-card__specs > [aria-hidden] {
     display: none;
   }

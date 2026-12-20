@@ -6,8 +6,15 @@
   box-shadow: var(--shadow-card);
 }
 
+/* 73px with or without actions, as in Figma. */
 .step-card .card__header {
-  border-bottom: 0;
+  box-sizing: border-box;
+  min-height: 4.5625rem;
+  padding: var(--spacing-200);
+}
+
+.step-card .card__body {
+  padding: var(--spacing-300) var(--spacing-300) var(--spacing-200);
 }
 
 .step-card .card__title {

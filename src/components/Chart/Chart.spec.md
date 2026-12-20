@@ -164,3 +164,7 @@ Common: legend entries 40px apart (`--spacing-500`), value-label column 42px wid
 | Bubble: both grids, x -1,000 to 1,000, y 0 to 1,000           | Done    |                                                                                         |
 | Bubble: two series, legend per series                         | Done    | Colours as designed                                                                     |
 | Bubble: size from data, edge bubbles overhang                 | Done    | Size rule assumed                                                                       |
+
+## Added for the machine overview
+
+`actionIcon` changes the header action's icon (default chevron right), and `legendTitle` puts a heading over the legend.

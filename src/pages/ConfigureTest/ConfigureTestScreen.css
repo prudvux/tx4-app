@@ -1,0 +1,581 @@
+/*
+ * The page is exactly as tall as the window, on the 12-column grid: live
+ * values, the panel (with the drawer beside it) and the toolbar.
+ */
+.configure {
+  height: 100%;
+  grid-template-rows: auto minmax(20rem, 1fr) auto; /* No token. */
+  font-family: var(--font-family-primary);
+}
+
+.app-layout .app-shell__content:has(> .configure) {
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.configure.layout-grid {
+  gap: 1rem;
+  padding-inline: 0;
+}
+
+.configure > * {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+.configure__values.live-value-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.configure > .configure__panel,
+.configure > .configure__drawer {
+  grid-row: 2;
+}
+
+.configure > .configure__toolbar {
+  grid-row: 3;
+}
+
+.configure__panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-radius: var(--radius-xxlarge);
+  background: var(--surface-workspace);
+}
+
+.configure__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-200);
+  padding: var(--spacing-150) var(--spacing-200);
+  border-bottom: var(--border-width-default) solid var(--card-border-default);
+}
+
+.configure__title {
+  flex: 1 1 12rem;
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: var(--text-default-heading);
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-semi-bold);
+  line-height: normal;
+}
+
+/* A warning, in the button's own shape. */
+.configure__system.button--secondary {
+  border-color: var(--border-warning);
+  color: var(--text-warning);
+}
+
+/* The small button draws it at 16px, mostly padding: too faint to read. */
+.configure__system .button__icon,
+.configure__system .button__icon > svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.parameter-search {
+  position: relative;
+  flex: 0 1 21rem;
+  min-width: 10rem;
+}
+
+.parameter-search__popup {
+  position: absolute;
+  z-index: 10;
+  top: calc(100% + var(--spacing-50));
+  right: 0;
+  box-sizing: border-box;
+  width: max(100%, min(30rem, 80vw));
+  max-height: 60vh;
+  overflow: auto;
+  padding: var(--spacing-100);
+  border-radius: var(--radius-large);
+  background: var(--card-surface-default);
+  box-shadow: var(--shadow-level-3-dropdown);
+}
+
+.parameter-search__popup ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.parameter-search__heading,
+.parameter-search__none {
+  margin: 0;
+  padding: var(--spacing-100);
+  font-size: var(--font-size-label-small);
+  font-weight: var(--font-weight-semi-bold);
+}
+
+.parameter-search__heading {
+  text-transform: uppercase;
+}
+
+.parameter-search__option {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--spacing-25) var(--spacing-200);
+  padding: var(--spacing-100);
+  border-radius: var(--radius-medium);
+  cursor: pointer;
+}
+
+.parameter-search__option:hover,
+.parameter-search__option[aria-selected='true'] {
+  background: var(--colour-neutral-100);
+}
+
+.parameter-search__path,
+.parameter-search__why {
+  color: var(--text-default-label-light);
+  font-size: var(--font-size-label-small);
+}
+
+.parameter-search__why {
+  grid-column: 1 / -1;
+  color: var(--text-warning);
+}
+
+.configure__content {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+/* Figma's "Jump to list": 88px closed, 289px open. Its sizes have no tokens. */
+.step-rail {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--spacing-300);
+  box-sizing: border-box;
+  width: 5.5rem;
+  min-height: 0;
+  border-right: var(--border-width-default) solid var(--actions-border-default);
+}
+
+.step-rail--expanded {
+  width: min(18.0625rem, 50%);
+}
+
+.step-rail__header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-50);
+  padding-block: var(--spacing-200);
+  border-bottom: var(--border-width-default) solid var(--actions-border-default);
+  background: var(--colour-neutral-50);
+}
+
+.step-rail--expanded .step-rail__header {
+  padding-inline: var(--spacing-300) var(--spacing-150);
+}
+
+.step-rail__title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  color: var(--text-default-heading);
+  font-size: var(--font-size-h3);
+  font-weight: var(--font-weight-semi-bold);
+}
+
+/* The rows give up height before the last step drops out of sight. */
+.step-rail__list {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--spacing-100);
+  min-height: 0;
+  margin: 0;
+  padding: 0 var(--spacing-200) var(--spacing-100);
+  list-style: none;
+}
+
+.step-rail--expanded .step-rail__list {
+  overflow: auto;
+  padding-inline: var(--spacing-300);
+}
+
+.step-rail__list li {
+  flex: 0 1 3.5rem;
+  min-height: 1.75rem;
+}
+
+.step-rail--expanded .step-rail__list li {
+  flex-shrink: 0;
+  flex-basis: auto;
+}
+
+.step-rail__list .tooltip,
+.step-rail__step {
+  width: 100%;
+  height: 100%;
+}
+
+.step-rail__step {
+  position: relative;
+  display: flex;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-100);
+  min-height: 0;
+  padding: 0 var(--spacing-200);
+  border: 0;
+  border-radius: var(--radius-medium);
+  background: transparent;
+  color: var(--text-default-body);
+  font: inherit;
+  font-size: var(--font-size-label-medium);
+  text-align: left;
+  cursor: pointer;
+}
+
+.step-rail--expanded .step-rail__step {
+  justify-content: flex-start;
+  min-height: 3.5rem;
+}
+
+.step-rail__step img {
+  flex: none;
+}
+
+.step-rail__step:hover {
+  background: var(--colour-neutral-100);
+}
+
+.step-rail__step[aria-current='step'] {
+  background: var(--button-secondary-background-pressed);
+}
+
+.step-rail__problem {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  color: var(--text-danger);
+}
+
+/* The cards shrink with the panel, so the neighbours stay in sight. */
+.configure__content .step-scroller.configure__steps {
+  flex: 1 1 0;
+  min-width: 0;
+  height: auto;
+  min-height: 0;
+  container-type: size;
+}
+
+.configure__steps .step-scroller__stage {
+  --step-height: min(540px, calc(100cqh - 8rem));
+  --step-width: min(480px, calc(100cqw - 3rem));
+}
+
+.configure__steps .step-scroller__dots {
+  display: none;
+}
+
+.configure-field,
+.configure-switch {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 14rem);
+  align-items: center;
+  gap: var(--spacing-200);
+}
+
+.configure-switch {
+  grid-template-columns: minmax(0, 1fr) auto;
+  min-height: 2rem;
+}
+
+.configure-field__control,
+.configure-field__control .input-text__control {
+  min-width: 0;
+}
+
+.configure-field__note {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-50);
+  margin: var(--spacing-50) 0 0;
+  color: var(--text-default-label-light);
+  font-size: var(--font-size-label-small);
+}
+
+/*
+ * The cards' rows, from Figma: 58px each and touching, a 164px control at the
+ * right (232px on the first card). The widths have no tokens.
+ */
+.configure__steps .card__body {
+  --row-space: var(--spacing-100);
+  --control-width: 10.25rem;
+
+  gap: 0;
+  padding-bottom: var(--spacing-100);
+}
+
+.configure__steps .card__body:has([data-parameter='curveType']) {
+  --control-width: 14.5rem;
+}
+
+.configure__steps .configure-field {
+  grid-template-columns: minmax(0, 1fr) minmax(0, var(--control-width));
+  gap: var(--spacing-100);
+}
+
+.configure__steps .configure-field__label {
+  padding-block: calc(2 * var(--row-space));
+  line-height: var(--line-height-small);
+}
+
+.configure__steps .configure-field__control {
+  padding-block: var(--row-space);
+}
+
+/* With a message under the control, the name stays level with the control. */
+.configure__steps .configure-field:has(.configure-field__note) {
+  align-items: start;
+}
+
+.configure__steps .configure-switch {
+  min-height: calc(2.625rem + 2 * var(--row-space));
+  padding-right: var(--spacing-100);
+  line-height: var(--line-height-small);
+}
+
+/* Here the chosen chips wrap onto more lines, not scroll. */
+.configure__steps .multi-select .input-text__field {
+  height: auto;
+  min-height: 2.625rem;
+}
+
+.configure__steps .multi-select__chips {
+  flex-wrap: wrap;
+  padding-block: var(--spacing-100);
+  overflow: visible;
+}
+
+.step-visual {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-200);
+  min-width: 0;
+  min-height: 0;
+  padding: var(--spacing-300);
+  container-type: size;
+}
+
+.step-visual img {
+  min-width: 0;
+  max-width: min(36rem, 100%);
+  height: min(34rem, 100cqh);
+  object-fit: contain;
+}
+
+.step-visual__note {
+  flex: 0 1 14rem;
+  margin: 0;
+  padding: var(--spacing-150);
+  border: var(--border-width-default) solid var(--colour-blue-400);
+  border-radius: var(--radius-large);
+  background: var(--colour-blue-50);
+  font-size: var(--font-size-label-small);
+  line-height: var(--line-height-small);
+}
+
+.configure > .configure__drawer.detail-drawer {
+  grid-column: 10 / -1;
+  width: auto;
+  border: 0;
+  border-radius: var(--radius-xxlarge);
+}
+
+.configure--drawer > .configure__panel {
+  grid-column: span 9;
+}
+
+/*
+ * The drawer's rows, from Figma: touching, the name 16px above and below, the
+ * 164px control at the right. A checkbox row is 52px.
+ */
+.configure__drawer .configure-field {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 10.25rem); /* No token. */
+}
+
+.configure__drawer .configure-field__label {
+  padding-block: var(--spacing-200);
+  line-height: var(--line-height-small);
+}
+
+.configure__drawer .configure-field__control {
+  padding-block: var(--spacing-100);
+}
+
+.configure__drawer .configure-check {
+  display: flex;
+  padding-block: var(--spacing-200);
+}
+
+.configure__drawer .checkbox {
+  align-items: center;
+  line-height: var(--line-height-small);
+}
+
+/* The panel's own 16px is the space above the first row and below the last. */
+.configure__drawer .accordion__panel > :first-child,
+.configure__drawer .accordion__panel > :first-child > * {
+  padding-top: 0;
+}
+
+.configure__drawer .accordion__panel > :last-child,
+.configure__drawer .accordion__panel > :last-child > * {
+  padding-bottom: 0;
+}
+
+.configure__toolbar.toolbar {
+  z-index: 5;
+}
+
+@container app-content (width < 1360px) {
+  .configure--drawer > .configure__panel {
+    grid-column: span 8;
+  }
+
+  .configure > .configure__drawer.detail-drawer {
+    grid-column: 9 / -1;
+  }
+}
+
+/* No room beside the panel: the drawer lies over its right side. */
+@container app-content (width < 1000px) {
+  .configure--drawer > .configure__panel {
+    grid-column: 1 / -1;
+  }
+
+  .configure > .configure__drawer.detail-drawer {
+    grid-column: 1 / -1;
+    justify-self: end;
+    z-index: 4;
+    width: min(100%, 462px);
+    box-shadow: var(--shadow-level-3-dropdown);
+  }
+
+  .step-visual {
+    flex-direction: column;
+  }
+
+  .step-visual img {
+    height: min(24rem, 75cqh);
+  }
+
+  .step-visual__note {
+    flex: none;
+  }
+}
+
+/* Too narrow for two: the step card has the width. */
+@container app-content (width < 700px) {
+  .step-visual {
+    display: none;
+  }
+}
+
+/* A short window: less air, so the card keeps its height. */
+@media (height < 900px) {
+  .configure__values .live-value {
+    min-height: 0;
+    padding-block: var(--spacing-50);
+  }
+
+  .configure__values .live-value__value {
+    font-size: var(--font-size-h1);
+  }
+
+  .configure__header {
+    padding-block: var(--spacing-50);
+  }
+
+  .configure__steps .step-scroller__stage {
+    --step-height: min(540px, calc(100cqh - 2rem));
+  }
+
+  .configure__steps .card__body {
+    --row-space: var(--spacing-50);
+  }
+}
+
+/* Lower still, as on a small laptop: all seven steps and the fields stay. */
+@media (height < 800px) {
+  .step-rail {
+    gap: var(--spacing-100);
+  }
+
+  .step-rail__header {
+    padding-block: var(--spacing-50);
+  }
+
+  .step-rail__list {
+    gap: var(--spacing-50);
+  }
+
+  .configure__steps .step-scroller__stage {
+    --step-height: min(540px, calc(100cqh - 1rem));
+  }
+
+  .configure__steps .card__header,
+  .configure__steps .card__footer {
+    min-height: 0;
+    padding-block: var(--spacing-100);
+  }
+
+  .configure__steps .card__body {
+    --row-space: var(--spacing-25);
+
+    padding-block: var(--spacing-100);
+  }
+
+  /* Six switches have to fit. */
+  .configure__steps .configure-switch {
+    min-height: 2.25rem;
+  }
+
+  .configure__steps .multi-select__chips {
+    padding-block: var(--spacing-25);
+  }
+}
+
+/* Figma's 32px icon; the button would draw it at 24px. */
+.configure__steps .card__header-actions .button svg {
+  width: 2rem;
+  height: 2rem;
+}
+
+/*
+ * Beside the open drawer the panel has no room for both: the card keeps its
+ * width and the picture steps aside, and the header stays on one line.
+ */
+@container app-content (width < 1500px) {
+  .configure--drawer .step-visual {
+    display: none;
+  }
+
+  .configure--drawer .parameter-search {
+    flex-basis: 14rem;
+  }
+}
+
+/* A step's full name, on two lines rather than cut off. */
+.configure__drawer .detail-drawer__title {
+  white-space: normal;
+}

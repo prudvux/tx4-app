@@ -1,0 +1,378 @@
+.app-layout .app-shell__content:has(> .machine-overview) {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+}
+
+.machine-overview {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  font-family: var(--font-family-primary);
+  color: var(--text-default-body);
+}
+
+.machine-overview h1,
+.machine-overview h2,
+.machine-overview h3,
+.machine-overview p,
+.machine-overview dl,
+.machine-overview dd {
+  margin: 0;
+}
+
+.machine-overview h2,
+.machine-overview h3 {
+  color: var(--text-default-heading);
+  font-size: var(--font-size-h3);
+  font-weight: var(--font-weight-semi-bold);
+  line-height: normal;
+}
+
+/* Figma's header is 93px; no token. */
+.machine-overview__header {
+  display: flex;
+  flex-wrap: wrap;
+  flex: none;
+  align-items: center;
+  gap: var(--spacing-100);
+  box-sizing: border-box;
+  min-height: 5.8125rem;
+  padding: var(--spacing-150) var(--spacing-300) var(--spacing-150)
+    var(--spacing-200);
+  border-bottom: var(--border-width-default) solid var(--card-border-default);
+}
+
+.machine-overview__title {
+  flex: 1 1 16rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--text-default-heading);
+  font-size: var(--font-size-h1);
+  font-weight: var(--font-weight-semi-bold);
+  line-height: normal;
+}
+
+.machine-overview__actions {
+  display: flex;
+  gap: var(--spacing-200);
+}
+
+/*
+ * Only the body scrolls, below the title. Its columns are ruled off from each
+ * other, so the grid has no gaps and each cell pads itself.
+ */
+.machine-overview__body.layout-grid {
+  flex: 1;
+  grid-template-rows: auto 1fr;
+  align-content: start;
+  gap: 0;
+  min-height: 0;
+  padding: 0;
+  overflow: auto;
+}
+
+.machine-overview__system,
+.machine-overview__chart,
+.machine-overview__method,
+.machine-overview__standard {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: var(--spacing-300);
+}
+
+.machine-overview__system {
+  display: flex;
+  flex-direction: column;
+  grid-column: span 5;
+  align-items: center;
+  gap: var(--spacing-200);
+}
+
+.machine-overview__system > h2 {
+  align-self: stretch;
+  padding-inline: var(--spacing-300);
+}
+
+.machine-overview__chart {
+  grid-column: span 4;
+  border-left: var(--border-width-default) solid var(--card-border-default);
+}
+
+.machine-overview__method {
+  display: flex;
+  flex-direction: column;
+  grid-column: span 3;
+  grid-row: span 2;
+  gap: var(--spacing-300);
+  border-left: var(--border-width-default) solid var(--card-border-default);
+}
+
+.machine-overview__standard {
+  display: flex;
+  flex-direction: column;
+  grid-column: span 9;
+  gap: var(--spacing-300);
+  border-top: var(--border-width-default) solid var(--card-border-default);
+}
+
+.machine-overview__standard h2 {
+  font-size: var(--font-size-h2);
+}
+
+/* A picture of the linked machine: nothing on it is picked or zoomed here. */
+.machine-overview__machine.part-viewer {
+  align-self: stretch;
+  height: clamp(20rem, 58vh, 40rem); /* No token. */
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.machine-overview__machine .testing-machine__zoom {
+  display: none;
+}
+
+/* The canvas takes its size from the stage, so the whole machine stays in it. */
+.machine-overview__machine .part-viewer__stage {
+  flex: 1;
+  min-height: 0;
+}
+
+.machine-overview__machine .part-viewer__canvas {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+
+.machine-overview__tile {
+  padding: var(--spacing-150);
+  border: var(--border-width-default) solid var(--card-border-default);
+  border-radius: var(--radius-large);
+  background: var(--card-surface-default);
+}
+
+.machine-overview__devices {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-self: stretch;
+  gap: var(--spacing-200);
+}
+
+.machine-overview__devices .machine-overview__tile {
+  flex: 1 1 9rem;
+  max-width: 13.0625rem; /* Figma's 209px; no token. */
+  padding: var(--spacing-100) var(--spacing-200);
+  box-shadow: var(--shadow-card);
+}
+
+.machine-overview__devices dt {
+  color: var(--text-default-heading);
+  font-size: var(--font-size-label-large);
+}
+
+.machine-overview__devices dd {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-100);
+  color: var(--text-default-heading);
+  font-size: 2rem; /* Figma's display small; no token. */
+  font-weight: var(--font-weight-bold);
+}
+
+.machine-overview__state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border: var(--border-width-default) solid transparent;
+  border-radius: var(--radius-full);
+}
+
+.machine-overview__state svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.machine-overview__state--info {
+  border-color: var(--border-info);
+  background: var(--surface-info-subtle);
+  color: var(--text-info);
+}
+
+.machine-overview__state--success {
+  border-color: var(--border-success);
+  background: var(--surface-success-subtle);
+  color: var(--text-success);
+}
+
+.machine-overview__state--warning {
+  color: var(--text-warning);
+}
+
+.machine-overview__state--warning svg {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+/* Figma's warning banner: tinted, unruled, all in the warning colour. */
+.machine-overview .message--alert {
+  max-width: 41.1875rem; /* Figma's 659px; no token. */
+  align-items: center;
+  border-color: transparent;
+  background: var(--surface-warning-subtle);
+}
+
+.machine-overview__toast {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--spacing-50);
+  color: var(--text-warning);
+  font-size: var(--font-size-label-small);
+}
+
+.machine-overview__toast > span {
+  flex: 1 1 14rem;
+}
+
+.machine-overview__toast .button {
+  padding-inline: var(--spacing-100);
+  color: var(--text-warning);
+}
+
+.machine-overview__plot {
+  position: relative;
+}
+
+.machine-overview__plot .chart {
+  width: 100%;
+  height: clamp(24rem, 74vh, 50rem); /* No token. */
+  padding: 0;
+}
+
+.machine-overview__plot .chart__legend {
+  justify-content: space-between;
+  padding-inline: var(--spacing-150);
+}
+
+.machine-overview__plot .chart__legend-title {
+  margin: 0;
+  color: var(--text-default-heading);
+  font-size: var(--font-size-h3);
+  font-weight: var(--font-weight-semi-bold);
+}
+
+.machine-overview__no-results {
+  position: absolute;
+  top: 45%;
+  right: 0;
+  left: 0;
+  color: var(--card-text-sub-heading);
+  font-size: var(--font-size-h3);
+  text-align: center;
+  pointer-events: none;
+}
+
+.machine-overview__subtitle {
+  margin-top: var(--spacing-50);
+  color: var(--text-default-label-light);
+}
+
+.machine-overview__settings {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-300);
+}
+
+.machine-overview__settings dt,
+.machine-overview__settings dd {
+  font-size: var(--font-size-label-small);
+}
+
+.machine-overview__settings dd {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-50);
+  margin-top: var(--spacing-50);
+}
+
+.machine-overview__settings strong {
+  color: var(--text-default-heading);
+  font-size: var(--font-size-label-large);
+  font-weight: var(--font-weight-semi-bold);
+}
+
+.machine-overview__details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-200);
+}
+
+.machine-overview__details dt {
+  color: var(--text-default-label-light);
+  font-size: var(--font-size-label-small);
+}
+
+.machine-overview__details dd {
+  overflow-wrap: anywhere;
+  font-weight: var(--font-weight-semi-bold);
+}
+
+.machine-overview__points {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-300);
+  font-size: var(--font-size-label-small);
+}
+
+.machine-overview__points .machine-overview__tile {
+  box-shadow: var(--shadow-card);
+}
+
+.machine-overview__points dt {
+  margin-bottom: var(--spacing-50);
+  color: var(--text-default-heading);
+  font-weight: var(--font-weight-semi-bold);
+}
+
+/* Less room: the machine and the chart share a row, the method goes below. */
+@container app-content (width < 1100px) {
+  .machine-overview__body.layout-grid {
+    grid-template-rows: none;
+  }
+
+  .machine-overview__system,
+  .machine-overview__chart {
+    grid-column: span 6;
+  }
+
+  .machine-overview__system > h2 {
+    padding-inline: 0;
+  }
+
+  .machine-overview__method,
+  .machine-overview__standard {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    border-top: var(--border-width-default) solid var(--card-border-default);
+    border-left: 0;
+  }
+}
+
+@container app-content (width < 700px) {
+  .machine-overview__system,
+  .machine-overview__chart {
+    grid-column: 1 / -1;
+    border-left: 0;
+  }
+
+  .machine-overview__points {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

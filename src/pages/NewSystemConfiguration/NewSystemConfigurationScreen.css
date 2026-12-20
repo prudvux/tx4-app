@@ -221,12 +221,11 @@
   border-radius: var(--radius-xxlarge);
 }
 
-/* 8px under each accordion's title, 16px between what it holds. */
+/* 16px between what each accordion holds. */
 .new-configuration__drawer .accordion__panel:not([hidden]) {
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  padding-block: 0.5rem;
 }
 
 .new-configuration__drawer .accordion__panel p {

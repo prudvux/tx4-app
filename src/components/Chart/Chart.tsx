@@ -17,7 +17,7 @@ import {
 import { useEffect, useRef, type ComponentProps, type ReactNode } from 'react'
 import { Button } from '@/components/Button'
 import { EmptyState, type EmptyStateType } from '@/components/EmptyState'
-import { Icon } from '@/components/Icon'
+import { Icon, type IconName } from '@/components/Icon'
 import {
   buildConfig,
   resolveColour,
@@ -73,6 +73,10 @@ export type ChartProps = Omit<ComponentProps<'figure'>, 'title'> & {
   onAction?: () => void
   /** The name of that button. Default: "Open <title>". */
   actionLabel?: string
+  /** The action's icon. */
+  actionIcon?: IconName
+  /** A heading over the legend. */
+  legendTitle?: string
 }
 
 const states: Record<Exclude<ChartState, 'ready'>, EmptyStateType> = {
@@ -106,6 +110,8 @@ export function Chart({
   stateContent,
   onAction,
   actionLabel,
+  actionIcon = 'arrows/chevron-right',
+  legendTitle,
   className,
   ...rest
 }: ChartProps) {
@@ -189,7 +195,7 @@ export function Chart({
             severity="tertiary"
             size={size === 'm' ? 'small' : size === 'l' ? 'medium' : 'large'}
             aria-label={actionLabel ?? `Open ${title}`}
-            icon={<Icon name="arrows/chevron-right" size={iconSize[size]} />}
+            icon={<Icon name={actionIcon} size={iconSize[size]} />}
             onClick={onAction}
           />
         )}
@@ -265,6 +271,9 @@ export function Chart({
         )}
       </div>
 
+      {ready && legendTitle && (
+        <p className="chart__legend-title">{legendTitle}</p>
+      )}
       {ready && (
         <ul className="chart__legend" aria-label="Legend">
           {legend.map((item) => (

@@ -89,3 +89,20 @@ describe('SystemConfigurationCard', () => {
     expect(framing('testArea').solid).toContain('specimen')
   })
 })
+
+it('shows the whole title in a tooltip only when it is cut off', () => {
+  render(<SystemConfigurationCard {...card} />)
+  const name = screen.getByText(card.title, {
+    selector: '.system-card__name',
+  })
+  const trigger = name.parentElement!
+
+  fireEvent.pointerEnter(trigger)
+  expect(screen.queryByRole('tooltip')).not.toBeInTheDocument()
+
+  fireEvent.pointerLeave(trigger)
+  Object.defineProperty(name, 'scrollWidth', { value: 500 })
+  Object.defineProperty(name, 'clientWidth', { value: 300 })
+  fireEvent.pointerEnter(trigger)
+  expect(screen.getByRole('tooltip')).toHaveTextContent(card.title)
+})

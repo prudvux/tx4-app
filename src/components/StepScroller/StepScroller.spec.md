@@ -57,18 +57,18 @@ The position decides the footer; it is not a prop.
 
 ## Component API
 
-| Prop          | Type                                      | Default    | Description                           |
-| ------------- | ----------------------------------------- | ---------- | ------------------------------------- |
-| steps         | `{ id, title, content, nextDisabled? }[]` | -          |                                       |
-| activeStep    | number                                    | -          | Controlled position, from 0           |
-| defaultStep   | number                                    | 0          | Starting position when not controlled |
-| onStepChange  | `(index) => void`                         | -          |                                       |
-| onFinish      | `() => void`                              | -          | The last step's button                |
-| finishLabel   | string                                    | "Save"     |                                       |
-| nextLabel     | string                                    | "Next"     |                                       |
-| previousLabel | string                                    | "Previous" |                                       |
-| headingLevel  | `2 \| 3 \| 4`                             | 3          |                                       |
-| aria-label    | string (required)                         | -          | Names the whole flow                  |
+| Prop          | Type                                                | Default    | Description                           |
+| ------------- | --------------------------------------------------- | ---------- | ------------------------------------- |
+| steps         | `{ id, title, content, actions?, nextDisabled? }[]` | -          |                                       |
+| activeStep    | number                                              | -          | Controlled position, from 0           |
+| defaultStep   | number                                              | 0          | Starting position when not controlled |
+| onStepChange  | `(index) => void`                                   | -          |                                       |
+| onFinish      | `() => void`                                        | -          | The last step's button                |
+| finishLabel   | string                                              | "Save"     |                                       |
+| nextLabel     | string                                              | "Next"     |                                       |
+| previousLabel | string                                              | "Previous" |                                       |
+| headingLevel  | `2 \| 3 \| 4`                                       | 3          |                                       |
+| aria-label    | string (required)                                   | -          | Names the whole flow                  |
 
 ## Open questions
 

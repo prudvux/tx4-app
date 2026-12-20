@@ -92,3 +92,8 @@
   font: inherit;
   cursor: pointer;
 }
+
+.testing-machine__warning {
+  display: flex;
+  color: var(--text-warning);
+}

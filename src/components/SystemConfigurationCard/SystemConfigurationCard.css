@@ -72,11 +72,28 @@
   white-space: nowrap;
 }
 
-.system-card__author {
+/* Above the card's button, so it can be hovered; a click still opens. */
+.system-card__truncated {
+  z-index: 2;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.system-card__truncated:hover {
+  z-index: 3;
+}
+
+.system-card__author,
+.system-card__name {
+  min-width: 0;
   overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.system-card__author {
   color: var(--actions-text-subtext);
   font-size: var(--font-size-label-medium);
-  text-overflow: ellipsis;
 }
 
 .system-card__more.button {
@@ -113,17 +130,13 @@
 }
 
 .system-card__title {
-  display: -webkit-box;
-  height: 54px; /* Two lines, so that cards in a row stay level. */
+  display: flex;
+  min-width: 0;
   margin: 0;
-  overflow: hidden;
   color: var(--card-text-heading);
   font-size: var(--font-size-h2);
   font-weight: var(--font-weight-semi-bold);
   line-height: 27px;
-  overflow-wrap: anywhere;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
 }
 
 .system-card__specs {

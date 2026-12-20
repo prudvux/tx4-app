@@ -143,3 +143,11 @@ test('names every mesh of a part, for picking and framing', () => {
   expect(named).toContain('videoXtens')
   expect(named).toContain('loadFrame')
 })
+
+test('puts a warning sign beside a part that needs attention', () => {
+  render(<TestingMachine extensometer="none" warnings={['loadCell']} />)
+
+  expect(
+    screen.getByRole('img', { name: /requires attention/ }),
+  ).toBeInTheDocument()
+})

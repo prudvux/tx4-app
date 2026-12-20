@@ -68,7 +68,12 @@ export function StartScreen() {
                 <TestCard
                   {...test}
                   headingLevel={2}
-                  onOpen={notBuiltYet}
+                  // Only the tensile series has its screens so far.
+                  onOpen={
+                    id === 'series-261108'
+                      ? () => (window.location.hash = '#/test-series/tensile')
+                      : notBuiltYet
+                  }
                   onMore={notBuiltYet}
                 />
               </li>

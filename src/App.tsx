@@ -1,4 +1,6 @@
 import { lazy, Suspense, useSyncExternalStore } from 'react'
+import { ConfigureTestScreen } from '@/pages/ConfigureTest'
+import { MachineOverviewScreen } from '@/pages/MachineOverview'
 import { NewSystemConfigurationScreen } from '@/pages/NewSystemConfiguration'
 import { StartScreen } from '@/pages/StartScreen'
 import { SystemConfigurationsScreen } from '@/pages/SystemConfigurations'
@@ -20,6 +22,12 @@ export default function App() {
         <StyleGuidePage section={route[1] ?? ''} />
       </Suspense>
     )
+  }
+  if (hash === '#/test-series/tensile') {
+    return <MachineOverviewScreen />
+  }
+  if (hash === '#/test-series/tensile/configure') {
+    return <ConfigureTestScreen />
   }
   if (hash === '#/system-configurations/new') {
     return <NewSystemConfigurationScreen />

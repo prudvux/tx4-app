@@ -35,7 +35,7 @@ export type AppLayoutProps = {
   contentLabel: string
   defaultNavigationCollapsed?: boolean
   /** The side navigation entry of this screen. */
-  current?: 'system-configurations'
+  current?: 'continue' | 'system-configurations'
   /** A choice from the Create New menu. */
   onCreate?: (option: CreateOption) => void
   children: ReactNode
@@ -113,6 +113,7 @@ export function AppLayout({
           <SideNavigationItem
             icon="navigation/editor-configuration"
             label="Continue"
+            selected={current === 'continue'}
           />
           <SideNavigationItem
             // The large system-testing art is broken; this is the same drawing.

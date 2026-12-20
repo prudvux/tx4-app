@@ -79,3 +79,7 @@ Source: frame 1163:115473 and its click interaction to 1163:115635.
 | Red unlink button beside the part   | Done    | Tested; position checked by eye          |
 | Matches the full-machine screen     | Differs | Model is drawn in 3D; no logo            |
 | Rotate and zoom                     | Partial | Not covered by tests: jsdom has no WebGL |
+
+## Warning signs
+
+`warnings` takes linkable parts that need attention. Each gets a warning triangle beside it, as on the machine overview screen. It is not interactive.
