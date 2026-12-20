@@ -16,23 +16,46 @@
   font-family: var(--font-family-primary);
   text-align: left;
 
-  /* The picture's colours follow the test type. */
+  /* The picture's colours follow the test type; pink is tensile. */
   --test-card-tint: var(--colour-pink-50);
+  --test-card-tag: var(--colour-pink-100);
   --test-card-fill: var(--colour-pink-200);
   --test-card-line: var(--colour-pink-500);
+  --test-card-dot: var(--colour-pink-600);
 }
 
-.test-card--compression {
+.test-card--compression,
+.test-card--metal-compression,
+.test-card--edge-crush {
   --test-card-tint: var(--colour-emerald-50);
+  --test-card-tag: var(--colour-emerald-100);
   --test-card-fill: var(--colour-emerald-200);
   --test-card-line: var(--colour-emerald-500);
+  --test-card-dot: var(--colour-emerald-600);
 }
 
-/* Not designed. */
 .test-card--flexure {
-  --test-card-tint: var(--colour-orange-50);
-  --test-card-fill: var(--colour-orange-200);
-  --test-card-line: var(--colour-orange-500);
+  --test-card-tint: var(--colour-violet-50);
+  --test-card-tag: var(--colour-violet-100);
+  --test-card-fill: var(--colour-violet-200);
+  --test-card-line: var(--colour-violet-500);
+  --test-card-dot: var(--colour-violet-600);
+}
+
+.test-card--bursting-strength {
+  --test-card-tint: var(--colour-fuchsia-50);
+  --test-card-tag: var(--colour-fuchsia-100);
+  --test-card-fill: var(--colour-fuchsia-200);
+  --test-card-line: var(--colour-fuchsia-500);
+  --test-card-dot: var(--colour-fuchsia-600);
+}
+
+.test-card--shear-strength {
+  --test-card-tint: var(--colour-sky-blue-50);
+  --test-card-tag: var(--colour-sky-blue-100);
+  --test-card-fill: var(--colour-sky-blue-200);
+  --test-card-line: var(--colour-sky-blue-500);
+  --test-card-dot: var(--colour-sky-blue-600);
 }
 
 /* One button covers the card; the "More" button stays above it. */
@@ -161,19 +184,22 @@
   fill: var(--colour-blue-400);
 }
 
+.test-card__specimen-line {
+  fill: none;
+  stroke: var(--colour-blue-400);
+}
+
+/* The lit end of a cylinder. */
+.test-card__specimen-cap {
+  fill: var(--colour-blue-300);
+}
+
 .test-card__grip {
   fill: var(--colour-neutral-300);
 }
 
 .test-card__arrow {
   fill: var(--colour-neutral-900);
-}
-
-.test-card__inset-arrow {
-  fill: none;
-  stroke: var(--colour-neutral-900);
-  stroke-width: 0.5;
-  stroke-linecap: round;
 }
 
 .test-card__axes {
@@ -185,6 +211,11 @@
   stroke: var(--test-card-line);
   stroke-width: 3;
   stroke-linejoin: round;
+}
+
+.test-card__curve--filled {
+  fill: var(--test-card-line);
+  stroke: none;
 }
 
 .test-card__stop-top {
@@ -207,6 +238,55 @@
   border-radius: var(--radius-large);
   background: rgb(255 255 255 / 90%);
   box-shadow: 4px 4px 5px #666b701a; /* Figma's shadow; no token. */
+}
+
+/* Variant 2: a grey picture with the test's name on it. */
+.test-card--tagged .test-card__media {
+  background: var(--colour-neutral-50);
+}
+
+.test-card--tagged .test-card__specimen {
+  fill: var(--colour-blue-300);
+}
+
+.test-card--tagged .test-card__specimen-line {
+  stroke: var(--colour-blue-300);
+}
+
+.test-card--tagged .test-card__specimen-cap {
+  fill: var(--colour-blue-400);
+}
+
+.test-card--tagged .test-card__stop-top {
+  stop-color: var(--test-card-tag);
+}
+
+.test-card--tagged .test-card__stop-bottom {
+  stop-color: var(--test-card-dot);
+}
+
+.test-card--tagged .test-card__area {
+  opacity: 0.1;
+}
+
+.test-card__type.tag {
+  position: absolute;
+  top: 7px;
+  left: 10px;
+  gap: 6px; /* Figma's; no token. */
+  height: auto;
+  padding: 3px var(--spacing-100);
+  border-radius: var(--radius-xlarge);
+  background: var(--test-card-tag);
+  color: var(--colour-neutral-900);
+  font-weight: var(--font-weight-semi-bold);
+}
+
+.test-card__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background: var(--test-card-dot);
 }
 
 /* Text */

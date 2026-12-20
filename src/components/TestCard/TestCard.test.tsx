@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 import { TestCard } from './TestCard'
+import { testTypeLabels, type TestType } from './testTypes'
 
 const series = {
   variant: 'series',
@@ -123,5 +124,59 @@ describe('TestCard', () => {
       screen.getByRole('img', { name: 'ZwickRoell test program' }),
     ).toBeInTheDocument()
     expect(screen.getByRole('img', { name: 'Locked' })).toBeInTheDocument()
+  })
+})
+
+describe('TestCard test types and appearances', () => {
+  const types = Object.keys(testTypeLabels) as TestType[]
+
+  it.each(types)('draws the specimen, graph and inset for %s', (testType) => {
+    const name = testTypeLabels[testType].toLowerCase()
+    const program = render(
+      <TestCard
+        variant="program"
+        testType={testType}
+        title="Program"
+        standard="ISO"
+        date="Today"
+        author="You"
+      />,
+    )
+    const drawing = screen.getByRole('img', { name: `Specimen, ${name} test` })
+    expect(drawing.querySelectorAll('path, rect').length).toBeGreaterThan(1)
+    program.unmount()
+
+    const { container } = render(<TestCard {...series} testType={testType} />)
+    expect(curveOf(container)).toBeTruthy()
+    expect(
+      container.querySelector('.test-card__inset svg')?.childElementCount,
+    ).toBeGreaterThan(0)
+  })
+
+  it('is tinted by default, with no label on the picture', () => {
+    const { container } = render(<TestCard {...series} />)
+    expect(container.querySelector('article')).toHaveClass('test-card--tinted')
+    expect(screen.queryByText('Tensile')).not.toBeInTheDocument()
+  })
+
+  it('tagged names the test on the picture', () => {
+    const { container } = render(
+      <TestCard {...series} testType="shear-strength" appearance="tagged" />,
+    )
+    expect(container.querySelector('article')).toHaveClass('test-card--tagged')
+    expect(screen.getByText('Shear Strength')).toBeVisible()
+  })
+
+  it('draws a measured curve instead of the typical one', () => {
+    const { container } = render(
+      <TestCard
+        {...series}
+        curve={[
+          { strain: 0, stress: 0 },
+          { strain: 1, stress: 1 },
+        ]}
+      />,
+    )
+    expect(curveOf(container)).toBe('M22 167L242 94')
   })
 })

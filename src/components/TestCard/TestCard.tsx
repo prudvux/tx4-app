@@ -1,6 +1,7 @@
 import { Fragment, type ComponentProps, type ReactNode } from 'react'
 import { Button } from '@/components/Button'
 import { Icon } from '@/components/Icon'
+import { Tag } from '@/components/Tag'
 import {
   ProgramBadge,
   SeriesBadge,
@@ -8,8 +9,12 @@ import {
   SpecimenInset,
   StressStrainGraph,
   type CurvePoint,
-  type TestType,
 } from './illustrations'
+import {
+  testTypeLabels,
+  type TestCardAppearance,
+  type TestType,
+} from './testTypes'
 import './TestCard.css'
 
 type BaseProps = Omit<
@@ -30,6 +35,8 @@ export type AddTestCardProps = BaseProps & {
 type ContentProps = BaseProps & {
   /** Sets the drawing, the graph shape and the colour of the picture. */
   testType: TestType
+  /** `tinted` is the design's variant 1, `tagged` its variant 2. */
+  appearance?: TestCardAppearance
   /** Makes the whole card a button that opens it. */
   onOpen?: () => void
   /** Shows the "More" button. */
@@ -105,7 +112,12 @@ export function TestCard(props: TestCardProps) {
       badge={<ProgramBadge source={source} />}
       meta={source === 'zwickroell' ? ['ZwickRoell'] : [date!, author!]}
       subtitle={standard}
-      media={<SpecimenDrawing testType={testType} />}
+      media={
+        <SpecimenDrawing
+          testType={testType}
+          appearance={rest.appearance ?? 'tinted'}
+        />
+      }
     />
   )
 }
@@ -162,6 +174,7 @@ function ContentCard({
   onOpen,
   onMore,
   locked = false,
+  appearance = 'tinted',
   headingLevel = 3,
   className,
   ...props
@@ -174,6 +187,7 @@ function ContentCard({
         'test-card',
         `test-card--${variant}`,
         `test-card--${testType}`,
+        `test-card--${appearance}`,
         className,
       )}
     >
@@ -209,7 +223,17 @@ function ContentCard({
           />
         )}
       </div>
-      <div className="test-card__media">{media}</div>
+      <div className="test-card__media">
+        {media}
+        {appearance === 'tagged' && (
+          <Tag
+            className="test-card__type"
+            icon={<span className="test-card__dot" />}
+          >
+            {testTypeLabels[testType]}
+          </Tag>
+        )}
+      </div>
       <div className="test-card__text">
         <Heading className="test-card__title" title={title}>
           {title}

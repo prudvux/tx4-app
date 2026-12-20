@@ -1,33 +1,37 @@
-import { TestCard, type TestType } from '@/components/TestCard'
+import {
+  TestCard,
+  testTypeLabels,
+  type TestCardAppearance,
+  type TestType,
+} from '@/components/TestCard'
 import type { Story } from './story'
 
-const titles: Record<TestType, string> = {
-  tensile: 'Tensile tests on plastic materials',
-  compression: 'Compression tests on plastic materials',
-  flexure: 'Flexure tests on plastic materials',
-}
+const testTypes = Object.keys(testTypeLabels) as TestType[]
 
-const standards: Record<TestType, string> = {
-  tensile: 'ISO 527-2 (2019)',
-  compression: 'ISO 604 (2002)',
-  flexure: 'ISO 178 (2019)',
-}
+const titleOf = (testType: TestType) =>
+  `${testTypeLabels[testType]} tests on plastic materials`
+
+const standardOf = (testType: TestType) =>
+  testType === 'flexure' ? 'ISO 527-1 (2019)' : 'ISO 527-2 (2019)'
 
 function Demo({
   variant,
   testType,
+  appearance,
   source,
   locked,
   log,
 }: {
   variant: string
   testType: TestType
+  appearance: TestCardAppearance
   source: string
   locked: boolean
   log: (message: string) => void
 }) {
   const actions = {
     testType,
+    appearance,
     locked,
     onOpen: () => log('open'),
     onMore: () => log('more'),
@@ -45,7 +49,7 @@ function Demo({
         <TestCard
           {...actions}
           variant="series"
-          title={`${titles[testType].split(' ')[0]} Tests_261108_${standards[testType]}`}
+          title={`${testTypeLabels[testType]} Tests_261108_${standardOf(testType)}`}
           date="Yesterday, 16:25"
           author="You"
           specimenCount={4}
@@ -55,15 +59,15 @@ function Demo({
           {...actions}
           variant="program"
           source="zwickroell"
-          title={titles[testType]}
-          standard={standards[testType]}
+          title={titleOf(testType)}
+          standard={standardOf(testType)}
         />
       ) : (
         <TestCard
           {...actions}
           variant="program"
-          title={titles[testType]}
-          standard={standards[testType]}
+          title={titleOf(testType)}
+          standard={standardOf(testType)}
           date="15 Nov, 10:42"
           author="R. Steiger"
         />
@@ -71,8 +75,6 @@ function Demo({
     </div>
   )
 }
-
-const testTypes: TestType[] = ['tensile', 'compression', 'flexure']
 
 export const testCardStory: Story = {
   name: 'Test card',
@@ -85,6 +87,11 @@ export const testCardStory: Story = {
       options: ['add', 'series', 'program'],
     },
     testType: { type: 'select', initial: 'tensile', options: testTypes },
+    appearance: {
+      type: 'select',
+      initial: 'tinted',
+      options: ['tinted', 'tagged'],
+    },
     source: {
       type: 'select',
       initial: 'user',
@@ -96,6 +103,7 @@ export const testCardStory: Story = {
     <Demo
       variant={String(args.variant)}
       testType={testTypes.find((t) => t === args.testType) ?? 'tensile'}
+      appearance={args.appearance === 'tagged' ? 'tagged' : 'tinted'}
       source={String(args.source)}
       locked={Boolean(args.locked)}
       log={log}
@@ -104,7 +112,7 @@ export const testCardStory: Story = {
   code: (args) =>
     args.variant === 'add'
       ? '<TestCard variant="add" title="Create New Test Series" description="…" onClick={create} />'
-      : `<TestCard\n  variant="${args.variant}"\n  testType="${args.testType}"${args.variant === 'program' && args.source === 'zwickroell' ? '\n  source="zwickroell"' : ''}${args.locked ? '\n  locked' : ''}\n  title="…"\n  ${args.variant === 'series' ? 'date="…" author="You" specimenCount={4}' : 'standard="ISO 527-2 (2019)"'}\n  onOpen={open}\n  onMore={showMenu}\n/>`,
+      : `<TestCard\n  variant="${args.variant}"\n  testType="${args.testType}"${args.appearance === 'tagged' ? '\n  appearance="tagged"' : ''}${args.variant === 'program' && args.source === 'zwickroell' ? '\n  source="zwickroell"' : ''}${args.locked ? '\n  locked' : ''}\n  title="…"\n  ${args.variant === 'series' ? 'date="…" author="You" specimenCount={4}' : 'standard="ISO 527-2 (2019)"'}\n  onOpen={open}\n  onMore={showMenu}\n/>`,
   examples: [
     { name: 'add', args: { variant: 'add' } },
     { name: 'series', args: { variant: 'series', testType: 'tensile' } },
@@ -118,13 +126,13 @@ export const testCardStory: Story = {
         locked: true,
       },
     },
-    {
-      name: 'compression series',
-      args: { variant: 'series', testType: 'compression' },
-    },
-    {
-      name: 'flexure program',
-      args: { variant: 'program', testType: 'flexure' },
-    },
+    ...(['tinted', 'tagged'] as const).flatMap((appearance) =>
+      testTypes.flatMap((testType) =>
+        (['program', 'series'] as const).map((variant) => ({
+          name: `${testTypeLabels[testType]} ${variant}, ${appearance}`,
+          args: { variant, testType, appearance },
+        })),
+      ),
+    ),
   ],
 }

@@ -10,6 +10,10 @@ The cards on the start screen: create a test series, open a recent test series, 
 pick a test program. It is separate from `Card`, whose colour strip and divided
 header and footer these do not have.
 
+Updated 2026-12-20 from
+https://www.figma.com/design/ioHlEhe3OU0ezR3pD7puQf/second-file: frames 1:1783
+(variant 1, the default) and 1:2348 (variant 2).
+
 ## Anatomy
 
 - Add: plus preview, title, description. The whole card is one button.
@@ -17,15 +21,17 @@ header and footer these do not have.
   (stress–strain graph with a specimen inset), title, specimen count.
 - Program: the same header, picture (specimen drawing), title, standard. A
   ZwickRoell program shows "ZwickRoell" in place of date and author.
+- Variant 2 adds a label with the test type at the top left of the picture.
 
 ## Variants
 
-| Property | Values                              | Default  |
-| -------- | ----------------------------------- | -------- |
-| variant  | `add`, `series`, `program`          | required |
-| testType | `tensile`, `compression`, `flexure` | required |
-| source   | `user`, `zwickroell` (program only) | `user`   |
-| locked   | boolean                             | `false`  |
+| Property   | Values                                                                                                        | Default  |
+| ---------- | ------------------------------------------------------------------------------------------------------------- | -------- |
+| variant    | `add`, `series`, `program`                                                                                    | required |
+| testType   | `tensile`, `compression`, `metal-compression`, `flexure`, `edge-crush`, `bursting-strength`, `shear-strength` | required |
+| appearance | `tinted` (variant 1), `tagged` (variant 2)                                                                    | `tinted` |
+| source     | `user`, `zwickroell` (program only)                                                                           | `user`   |
+| locked     | boolean                                                                                                       | `false`  |
 
 ## Sizes
 
@@ -45,9 +51,15 @@ regular; subtitle and description the same size, semibold.
 | Meta                  | `--text-default-label-dark`                  |
 | Subtitle, description | `--actions-text-subtext`                     |
 | Specimen / grips      | `--colour-blue-400` / `--colour-neutral-300` |
-| Tensile picture       | pink 50, 200, 500                            |
-| Compression picture   | emerald 50, 200, 500                         |
-| Flexure picture       | orange 50, 200, 500 (not designed)           |
+| Tensile               | pink 50, 100, 200, 500, 600                  |
+| Compression types     | emerald (also metal compression, edge crush) |
+| Flexure               | violet                                       |
+| Bursting strength     | fuchsia                                      |
+| Shear strength        | sky blue                                     |
+
+`tinted` pictures use the 50 shade behind and blue 400 specimens. `tagged`
+pictures are neutral 50 with blue 300 specimens, and a 100-shade label with a
+600-shade dot.
 
 ## Behaviour and accessibility
 
@@ -80,20 +92,21 @@ Other `<article>` props and `className` pass through.
 
 ## Open questions
 
-- Flexure is not in the design; its drawing, curve and orange colour are assumed.
-- Compression graphs are not designed; the curve shape is assumed.
-- Is the picture colour tied to the test type, as assumed?
+- The design spells one variant "Sheer Strength"; its label says "Shear
+  Strength", which the component uses.
+- Metal compression is drawn larger in variant 1 than in variant 2. Both are
+  kept as designed.
 - What opens from "More"? The menu is not designed here.
 - Should the subtitle read "4 Specimens"? Figma says "4 Specimen".
 
 ## Gap analysis
 
-| Requirement                        | Status  | Note                                                                            |
-| ---------------------------------- | ------- | ------------------------------------------------------------------------------- |
-| Add, series, program, ZwickRoell   | Done    |                                                                                 |
-| Dynamic graph and specimen         | Done    | By `testType` and `curve`                                                       |
-| Sizes, type and colours            | Done    |                                                                                 |
-| Badges, axes, arrows, tensile art  | Done    | Geometry taken from Figma's vectors, drawn inline so colours and shape can vary |
-| Grips centred in the large drawing | Differs | Figma has them about 4px left of centre                                         |
-| "More" menu and click destination  | Missing | The app supplies them through `onMore` and `onOpen`                             |
-| Flexure                            | Differs | Added, not designed                                                             |
+| Requirement                      | Status  | Note                                                           |
+| -------------------------------- | ------- | -------------------------------------------------------------- |
+| Add, series, program, ZwickRoell | Done    |                                                                |
+| Variant 1 and variant 2          | Done    | `appearance`                                                   |
+| Seven test types                 | Done    | Drawings and typical curves generated from Figma's SVG exports |
+| Measured curve                   | Done    | `curve` replaces the typical one                               |
+| Sizes, type and colours          | Done    |                                                                |
+| "More" hover                     | Done    | From the shared Button                                         |
+| "More" menu, click destination   | Missing | The app supplies them through `onMore` and `onOpen`            |
